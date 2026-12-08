@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Is My Paycheck Different Every Month? (2026 Guide)</title>
+<meta name="description" content="Why does your paycheck change every month? Overtime, three-paycheck months and the Social Security cap — explained with real numbers.">
+<link rel="canonical" href="https://paycheckscalculators.com/blog/why-is-my-paycheck-different-every-month">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Is My Paycheck Different Every Month?",
+  "description": "Why does your paycheck change every month? Overtime, three-paycheck months and the Social Security cap — explained with real numbers.",
+  "mainEntityOfPage": "https://paycheckscalculators.com/blog/why-is-my-paycheck-different-every-month",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": { "@type": "Organization", "name": "PaychecksCalculators.com", "url": "https://paycheckscalculators.com/" },
+  "publisher": { "@type": "Organization", "name": "PaychecksCalculators.com", "url": "https://paycheckscalculators.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://paycheckscalculators.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Why Is My Paycheck Different Every Month?", "item": "https://paycheckscalculators.com/blog/why-is-my-paycheck-different-every-month" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is my paycheck less this month than last month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common reasons are fewer hours, a month with two paydays instead of three, a new deduction starting, or heavier withholding on a big check last month that has now gone back to normal. On a $65,000 Texas salary, a three-paycheck month nets $6,277.80 and a two-paycheck month nets $4,185.20 \u2014 the same salary, $2,092.60 apart. Check the hours and deduction lines on your pay stub first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does overtime get taxed more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no special overtime tax rate \u2014 overtime is taxed exactly like regular pay. But withholding is estimated from each check as if that check were typical, so a $1,375 overtime week is withheld as if you earn $71,500 a year, and more tax is held back from that one check. The true tax is settled when you file your return, and any extra withholding comes back as a refund."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my December paycheck bigger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you earn over $184,500 a year, your Social Security tax stops once your wages pass that line \u2014 6.2% of pay, capped at $11,439.00 for 2026. On a $200,000 salary paid monthly, December's Social Security is only $72.33 instead of $1,033.33, so the December check is $961.00 higher from this line alone. The tax starts again in January."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my paycheck change after open enrollment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new health plan, dental plan, or 401(k) amount starts with the new benefits year, usually in January. A deduction that starts takes that amount straight out of the check, and a pre-tax deduction also lowers your federal taxable income a little, so the federal tax line moves too. Compare the deduction lines on the December and January pay stubs \u2014 the change is usually sitting right there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I worry if my paycheck is different every month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not usually. Paychecks vary because hours vary, the calendar puts two or three paydays in a month, and withholding is only an estimate. Worry when a change has no explanation on the stub \u2014 a deduction you never chose, hours that do not match what you worked, or a tax line for a place you do not live or work in. Then ask payroll, with the pay stub in hand."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog" class="active">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/blog">Blog</a> › Why Is My Paycheck Different Every Month?</p>
+<h1>Why Is My Paycheck Different Every Month?</h1>
+<p class="small">By the PaychecksCalculators team · Updated November 30, 2026</p>
+<p class="lede">Last month your paycheck was $2,092.60. This month it is $2,500 — or $1,800. Same job, same salary, same hours on paper. So where did the difference come from? The short answer is that a paycheck is not one number. It is a pile of small numbers — hours, taxes, deductions, and the calendar itself — and when any one of them moves, your check moves with it. This guide walks through the seven real reasons a paycheck changes from month to month, with real numbers, so you can tell the difference between a normal change and a mistake.</p>
+
+<h2>The short answer</h2>
+<p>In most cases, a different paycheck is <strong>normal</strong>. Your salary is fixed for the year, but your pay is cut into pieces by the calendar, and the tax on each piece is only an estimate. A month with three paydays pays more than a month with two. A week with overtime pays more than a week without it — but the tax withheld from that big check is also estimated higher. A new deduction, a bonus, or the month your Social Security tax runs out can each move a check by hundreds of dollars. None of that means your employer made a mistake. The time to ask questions is when a check changes and <strong>none</strong> of the reasons below fits — or when the same change repeats every month without explanation.</p>
+
+<h2>1. The calendar: three-paycheck months</h2>
+<p>This is the biggest and most innocent reason of all, and it only affects people paid every two weeks. Biweekly pay means 26 paychecks a year. Twelve months cannot share 26 paydays evenly, so ten months get two paydays and <strong>two months get three</strong>. In a three-paycheck month you simply get one whole extra check.</p>
+<p>Take a single worker in <a href="/paycheck-calculator/texas">Texas</a> earning $65,000 a year. Each biweekly check is $2,092.60 after tax. In a normal month, with two paydays, that is $4,185.20 in the bank. In a three-paycheck month it is $6,277.80 — exactly $2,092.60 more, one full check. The salary did not rise. The tax did not fall. The calendar just put three paydays in one month. Our <a href="/blog/biweekly-vs-monthly-pay">guide to biweekly vs monthly pay</a> works through this in full, including the rare years when biweekly pay gives 27 paychecks instead of 26.</p>
+<p>If you are paid monthly, this reason never applies to you: twelve checks a year, one a month, every month the same size. If you are paid semi-monthly — twice a month on fixed dates — it never applies either. So the first question to ask about a strange month is always: how many paydays fell in it?</p>
+
+<h2>2. Your hours changed — overtime, extra shifts, time off</h2>
+<p>If you are paid by the hour, your gross pay follows your hours, and hours are rarely identical from month to month. Overtime is the most common swing. A worker paid $25 an hour earns $1,000 for a normal 40-hour week. Add 10 overtime hours in that week and the week pays $1,375: the 10 hours at time-and-a-half ($37.50 an hour) add $375, of which $125 is the overtime premium — the extra "half" on top of the normal rate. Over a two-week pay period with overtime in both weeks, gross pay jumps from $2,000 to $2,750. That is $750 more before tax.</p>
+<p>The same works in reverse. Unpaid time off, a short week, a public holiday you did not work, or fewer shifts all cut the gross pay for that period, dollar for dollar. Salaried workers usually do not see this — their gross pay is the same every period — but hourly workers live it every month. If your check dropped, look first at the hours line on the pay stub. It tells you the story before the tax lines do.</p>
+
+<h2>3. The tax on a big check is only an estimate</h2>
+<p>Here is the reason that confuses people the most. Your employer does not know your final tax bill for the year, so payroll software treats each check as if it were typical: it multiplies the check by the number of pay periods in a year and withholds tax at the rate that annual income would attract. A normal $1,000 week is withheld as if you earn $52,000 a year. A $1,375 overtime week is withheld as if you earn $71,500 a year. At that higher assumed income, a bigger share of the check falls into higher brackets — on paper — so more tax is withheld from that one check.</p>
+<p>Two things follow. First, the effect is real on that check: an overtime check genuinely does lose a bigger percentage to federal withholding than a regular check. Second, it is temporary. Withholding is only a prepayment. When you file your tax return, your real tax is figured on your real annual income, and if too much was withheld, the difference comes back as a refund. You have not lost the money; it took a detour. Our <a href="/blog/is-overtime-taxed-more">article on whether overtime is taxed more</a> explains this in detail, and the <a href="/overtime-calculator">overtime calculator</a> shows the gross side of the math.</p>
+<p>The same annualizing effect applies to bonuses. A bonus lands in one check, the software treats that check as if every check were that big, and the withholding jumps. The true tax on the bonus is settled at filing time, like everything else. So a bonus month can look heavily taxed and still be perfectly correct.</p>
+
+<h2>4. A deduction started, stopped, or changed</h2>
+<p>The last layer of a paycheck is the one you control — and it is also the one that changes most quietly. A 401(k) contribution, a health insurance premium, a dental plan, a flexible spending account: each one comes out of the check before you see it, and each one can start, stop, or change amount during the year. Open enrollment in the autumn is the usual moment: a new health plan with a higher premium starts in January, and the January check is smaller than the December one, even though the salary never moved.</p>
+<p>The arithmetic is simple: if a deduction of $150 a check starts, that check is $150 smaller, all else being equal. Pre-tax deductions have a second effect, because they come out before income tax is figured — a traditional 401(k) contribution lowers your federal taxable income, so the federal tax line falls a little too, while FICA is still charged on the money. That is why a 401(k) change never moves the check by exactly the contribution amount. If a check changed in the same month as a benefits change, compare the deduction lines first. The answer is usually sitting right there.</p>
+
+<h2>5. Your Social Security tax ran out for the year</h2>
+<p>This one surprises high earners every December. Social Security tax is 6.2% of your wages, but only up to a wage base — <strong>$184,500 in 2026</strong>. Once your earnings for the year pass that line, the Social Security deduction stops. Medicare, at 1.45%, keeps going on every dollar.</p>
+<p>Picture a worker earning $200,000 a year, paid monthly. Each month's gross pay is $16,666.67, and Social Security takes $1,033.33 of it. After eleven months, $11,366.67 of Social Security has been paid. The year's maximum is $11,439.00, so December's Social Security is only $72.33 — and the December check is $961.00 higher than November's, from this line alone. Nothing went wrong. The tax simply finished for the year, and it starts again in January. (At exactly $200,000 the extra 0.9% Medicare tax does not apply — it starts on wages above $200,000.)</p>
+
+<h2>6. A state or local line appeared — or disappeared</h2>
+<p>State and local taxes are the layer that makes the same salary look different in different places, and they can change mid-year too. Nine states charge no broad income tax on wages at all — Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming — so a move to one of them removes a whole line from the check. In the other direction, a move to a new state, or a new city with its own tax, adds one: Philadelphia's wage tax is 3.735% for residents, New York City adds its own income tax of 3.078% to 3.876% on top of the state tax, and many Ohio cities charge 1% to 2.5%.</p>
+<p>Smaller payroll lines can move as well. California takes 1.3% for state disability insurance from every wage dollar, with no cap. Washington has no income tax but charges 0.58% for WA Cares and an employee Paid Leave premium. New York takes 0.432% for Paid Family Leave, capped at $411.91 a year. If your pay stub shows a small new tax line you do not recognize, a state or local line is the usual explanation — and our <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">guide to how much tax is taken out of a paycheck</a> walks through every layer, one by one.</p>
+
+<h2>7. Your W-4 changed, or the year changed</h2>
+<p>The Form W-4 you filled in when you started your job guides how much federal tax is withheld from every check. Change it — a new filing status, a dependent added or removed, extra withholding requested — and every check after that changes, even though the salary is the same. Two people with the same salary can have very different amounts taken out, because their W-4s differ.</p>
+<p>January brings its own changes. Tax tables, standard deductions and payroll rates are updated every year: the standard deduction for a single filer is $16,100 in 2026, the Social Security wage base is $184,500, and state rates move too — New Jersey's disability rates, for example, changed from 2025 to 2026. So a January check that differs from a December check is often just the new year's tables doing their job.</p>
+
+<h2>How to check your own paycheck</h2>
+<p>Do not guess — read the stub, line by line, in this order. First, the <strong>gross pay</strong>: did your hours, your pay period, or a bonus change it? Second, the <strong>number of paydays</strong> in the month: two, or three? Third, the <strong>deduction lines</strong>: did anything start, stop, or change amount? Fourth, the <strong>tax lines</strong>: is the federal withholding bigger because one check was bigger, and is a state or local line new? If every line has an explanation, the check is correct, even if it looks strange. Run your own numbers on the <a href="/">paycheck calculator</a> — change the pay period and watch the check change while the yearly total stays put.</p>
+<p>Ask your payroll department if a line changed with no explanation, if the same deduction appears twice, if the gross pay does not match the hours you worked, or if a tax line appears for a state or city you do not live or work in. Bring the pay stub with you. Payroll can fix a real mistake quickly — but only if you can point to the line.</p>
+
+<h2>Frequently asked questions about changing paychecks</h2>
+<div class="faq">
+<details><summary>Why is my paycheck less this month than last month?</summary><p>The most common reasons are fewer hours, a month with two paydays instead of three, a new deduction starting, or heavier withholding on a big check last month that has now gone back to normal. On a $65,000 Texas salary, a three-paycheck month nets $6,277.80 and a two-paycheck month nets $4,185.20 — the same salary, $2,092.60 apart. Check the hours and deduction lines on your pay stub first.</p></details>
+<details><summary>Does overtime get taxed more?</summary><p>No. There is no special overtime tax rate — overtime is taxed exactly like regular pay. But withholding is estimated from each check as if that check were typical, so a $1,375 overtime week is withheld as if you earn $71,500 a year, and more tax is held back from that one check. The true tax is settled when you file your return, and any extra withholding comes back as a refund.</p></details>
+<details><summary>Why is my December paycheck bigger?</summary><p>If you earn over $184,500 a year, your Social Security tax stops once your wages pass that line — 6.2% of pay, capped at $11,439.00 for 2026. On a $200,000 salary paid monthly, December's Social Security is only $72.33 instead of $1,033.33, so the December check is $961.00 higher from this line alone. The tax starts again in January.</p></details>
+<details><summary>Why did my paycheck change after open enrollment?</summary><p>A new health plan, dental plan, or 401(k) amount starts with the new benefits year, usually in January. A deduction that starts takes that amount straight out of the check, and a pre-tax deduction also lowers your federal taxable income a little, so the federal tax line moves too. Compare the deduction lines on the December and January pay stubs — the change is usually sitting right there.</p></details>
+<details><summary>Should I worry if my paycheck is different every month?</summary><p>Not usually. Paychecks vary because hours vary, the calendar puts two or three paydays in a month, and withholding is only an estimate. Worry when a change has no explanation on the stub — a deduction you never chose, hours that do not match what you worked, or a tax line for a place you do not live or work in. Then ask payroll, with the pay stub in hand.</p></details>
+</div>
+
+<h2>Keep reading</h2>
+<div class="state-cards">
+  <a class="state-card" href="/"><h3>Paycheck Calculator</h3><p>Estimate your own take-home pay after federal tax, FICA and state tax — free, with 2026 tables.</p></a>
+  <a class="state-card" href="/blog/is-overtime-taxed-more"><h3>Is Overtime Taxed More?</h3><p>The overtime myth, the withholding effect, and the new 2025–2028 deduction.</p></a>
+  <a class="state-card" href="/blog/biweekly-vs-monthly-pay"><h3>Biweekly vs Monthly Pay</h3><p>Same salary, same annual tax — but very different paychecks, check by check.</p></a>
+  <a class="state-card" href="/how-we-calculate"><h3>How We Calculate</h3><p>The full method behind our calculators: annualization, the 2026 tables, and what we do and do not model.</p></a>
+</div>
+</div>
+</main>
+
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+</body>
+</html>

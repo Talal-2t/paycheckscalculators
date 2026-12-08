@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does Paying Extra on a Loan Really Save Money? (2026 Guide)</title>
+<meta name="description" content="Paying $100 extra a month on a $25,000 loan saves $865.40 and ends it 11 months early. See the real numbers — and when extra payments do not help.">
+<link rel="canonical" href="https://paycheckscalculators.com/blog/does-paying-extra-on-a-loan-save-money">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Does Paying Extra on a Loan Really Save Money?",
+  "description": "Paying $100 extra a month on a $25,000 loan saves $865.40 and ends it 11 months early. See the real numbers \u2014 and when extra payments do not help.",
+  "mainEntityOfPage": "https://paycheckscalculators.com/blog/does-paying-extra-on-a-loan-save-money",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "author": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://paycheckscalculators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://paycheckscalculators.com/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Does Paying Extra on a Loan Really Save Money?",
+      "item": "https://paycheckscalculators.com/blog/does-paying-extra-on-a-loan-save-money"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does paying extra on a loan really save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Extra payments go straight to principal, so the balance falls faster and less interest is charged. On a $25,000 loan at 6.5% for 5 years, $100 extra a month saves $865.40 and ends the loan 11 months early. The saving is biggest on large, long, high-rate loans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does paying extra lower my monthly payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your monthly payment stays the same \u2014 $489.15 on the $25,000 loan in this guide. The loan simply ends sooner, with fewer payments and less interest in total. If you want a lower monthly payment, that is a different step: refinancing, not extra payments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to pay extra monthly, or one lump sum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both work the same way, and early beats late either way. A lump sum of $1,000 in the first month of the $25,000 loan saves $368.37 and finishes it 2 months early. But a steady $100 a month from the start saves more \u2014 $865.40 \u2014 because it keeps cutting the balance every single month. Use a lump sum when you get one; use a monthly extra when you can afford one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I pay extra on my loan or save the money instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pay the loan first if it is your most expensive debt and you already have a small emergency cushion. Paying extra earns you a guaranteed return equal to your loan's rate \u2014 6.5% on the loan in this guide \u2014 because that is interest you never pay. But money in a loan is hard to get back, so keep cash for surprises first, and pay the most expensive debt first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can paying extra hurt me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only in the cases in section 6: a prepayment penalty in your loan agreement, a more expensive debt that should come first, or no emergency cash. There is no penalty for paying extra on most ordinary loans, and extra payments do not hurt your credit \u2014 but check your agreement before you start, and never miss the normal payment to make an extra one."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog" class="active">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/blog">Blog</a> › Does Paying Extra on a Loan Really Save Money?</p>
+<h1>Does Paying Extra on a Loan Really Save Money?</h1>
+<p class="small">By the PaychecksCalculators team · Updated December 1, 2026</p>
+<p class="lede">You owe $25,000 on a loan. Your payment is $489.15 a month. Someone tells you to pay $100 extra every month — $589.15 instead of $489.15 — and you will save real money. Is that true, or is it just money you could have kept in your pocket? The short answer is yes, it really does save money — $865.40 on this exact loan, and the loan ends 11 months early. But the saving is not magic, and it is not the same for every loan. This guide shows the real numbers, explains why the saving happens, and covers the times when paying extra is the wrong move.</p>
+
+<h2>The short answer</h2>
+<p>Yes — paying extra on a loan saves money, because the extra money goes straight to the principal (the amount you borrowed), and every dollar of principal you pay off early is a dollar that stops collecting interest. On a $25,000 loan at 6.5% for 5 years, paying $100 extra a month saves <strong>$865.40</strong> in interest and finishes the loan <strong>11 months sooner</strong>. Paying $50 extra saves $481.38 and 6 months. Even $25 extra saves $254.95 and 3 months.</p>
+<p>Two things surprise most people. First, your monthly payment does <strong>not</strong> go down — it stays $489.15. The loan just ends sooner. Second, the saving is biggest on long, expensive loans: $100 extra a month on a $300,000 mortgage at 6% for 30 years saves <strong>$53,346.83</strong>. The rest of this guide shows exactly how that works — and when you should not do it.</p>
+
+<h2>1. Where does the extra money actually go?</h2>
+<p>A loan payment has two parts: interest and principal. In the early months, most of your payment is interest, because the balance is at its biggest. On the $25,000 loan, the first month's interest is about $135.42, so only about $353.73 of the $489.15 payment cuts the balance. As the balance falls, the interest part shrinks and the principal part grows. By the last year, almost the whole payment is principal.</p>
+<p>An extra payment skips the interest part entirely. It goes straight to principal, in full. Pay $100 extra and the balance drops by an extra $100 that month. Next month, the interest is figured on a balance that is $100 lower — so a little less of your normal payment is interest, and a little more is principal. That small change repeats every month after that. Month by month, the effect snowballs: the balance falls faster, the interest shrinks faster, and the loan ends sooner than the original 60 months.</p>
+<p>This is also why the monthly payment does not change. The loan agreement fixed it at $489.15. Paying extra does not rewrite the agreement — it just pays the loan off ahead of schedule. The reward comes at the end: fewer payments, and less interest paid in total.</p>
+
+<h2>2. The $25,000 loan: what $25, $50 and $100 extra really save</h2>
+<p>Here is the same loan — $25,000 at 6.5% for 5 years — four ways. The normal payment is $489.15 a month, 60 payments, $4,349.20 of interest, $29,349.20 in total.</p>
+<p>Pay $25 extra a month ($514.15 in total) and the loan ends in 57 months instead of 60. Interest falls to $4,094.25. You save <strong>$254.95</strong> and finish 3 months early. That is a small dinner out each month, buying back a whole season of payments.</p>
+<p>Pay $50 extra a month ($539.15 in total) and it ends in 54 months. Interest falls to $3,867.82. You save <strong>$481.38</strong> and finish 6 months early — half a year of your life without this loan.</p>
+<p>Pay $100 extra a month ($589.15 in total) and it ends in 49 months. Interest falls to $3,483.80. You save <strong>$865.40</strong> and finish 11 months early — nearly a full year sooner, and almost nine hundred dollars that stays with you instead of going to the lender.</p>
+<p>Notice the pattern: doubling the extra payment more than doubles the saving at first, because each extra dollar also kills the interest that dollar would have collected for the rest of the loan. And notice what the saving costs you in cash: you pay $100 extra for 48 full months — $4,800 in extra cash — and in return the loan ends 11 months early and $865.40 of interest never gets charged. Try your own numbers on the <a href="/loan-payment-calculator">loan payment calculator</a>: change the extra payment box and watch the payoff date and the interest saved move.</p>
+
+<h2>3. A smaller loan: the saving is smaller, but still real</h2>
+<p>Not every loan is $25,000. Take a $10,000 loan at 5% for 3 years — the kind of loan people take for a used car or a small personal loan. The normal payment is $299.71 a month, 36 payments, $789.54 of interest, $10,789.54 in total.</p>
+<p>Pay $50 extra a month ($349.71 in total) and it ends in 31 months. Interest falls to $670.07. You save <strong>$119.47</strong> and finish 5 months early. That is a smaller saving than on the big loan, because there is less interest to kill in the first place — the loan is smaller, the rate is lower, and it only runs for 3 years. But $119.47 is still $119.47, and five months without a car payment is five months of breathing room. On a small, short loan, extra payments help — just do not expect them to work miracles.</p>
+<p>The rule is simple: extra payments save the most where the interest is biggest — a big balance, a high rate, a long term. On a small, cheap, short loan there is simply less interest to save.</p>
+
+<h2>4. A mortgage: where $100 a month saves $53,346.83</h2>
+<p>Now the big one. A $300,000 mortgage at 6% for 30 years has a normal payment of $1,798.65 a month. Over 360 payments you would pay <strong>$347,515.44</strong> in interest — more than the house loan itself — for a total of $647,515.44. That number shocks people, and it is the reason extra payments matter most on a mortgage.</p>
+<p>Pay $100 extra a month ($1,898.65 in total) and the mortgage ends in 313 months instead of 360. Interest falls to $294,168.61. You save <strong>$53,346.83</strong> and finish 47 months early — nearly four years sooner. Pay $200 extra a month ($1,998.65 in total) and it ends in 279 months. Interest falls to $256,341.57. You save <strong>$91,173.87</strong> and finish 81 months early — almost seven years sooner.</p>
+<p>Two warnings belong here. First, these totals are principal and interest only. A real mortgage payment also includes taxes, insurance and sometimes PMI, and <a href="/loan-payment-calculator">our calculator</a> does not model those — the extra-payment saving applies to the loan part, not to the tax and insurance part. Second, a mortgage is a 30-year promise, and $100 a month for 26 years is a real commitment. The saving is genuine, but only if you can keep it up without missing the normal payment. A missed payment costs far more than an extra payment saves.</p>
+
+<h2>5. Starting early beats paying more later</h2>
+<p>The extra dollar that saves the most interest is the earliest one, because it has the longest time to kill interest. The same $100 a month, started in month 25 instead of month 1 on the $25,000 loan, saves only <strong>$302.80</strong> and finishes 6 months early — barely a third of the $865.40 you save by starting at once. Waiting two years to start cost $562.60 of saving.</p>
+<p>Even a short burst early helps more than people expect. Pay $100 extra for only the first 12 months, then go back to the normal $489.15, and you still save <strong>$392.34</strong> and finish 3 months early. Those twelve early payments keep working for the whole life of the loan, because the balance they cut never grows back.</p>
+<p>The lesson is not "pay as much as possible." It is "start with what you can, as soon as you can." If $100 a month feels too much today, $25 a month started now beats $100 a month started in two years. And if you get a tax refund or a bonus, a one-time lump sum works the same way: $1,000 extra in the very first month of the $25,000 loan saves <strong>$368.37</strong> and finishes it 2 months early. The calculator's extra-payment box is monthly, but the math is the same for a one-off payment — extra principal, early, is what does the work.</p>
+
+<h2>6. When paying extra is the wrong move</h2>
+<p>Extra payments are not always smart. Check these four things first.</p>
+<p><strong>A prepayment penalty.</strong> Some loans charge a fee if you pay them off early. The fee can eat the whole saving. Our loan page notes that penalties exist — your loan agreement says whether yours has one, and how much it is. If there is a penalty, do the math with the fee included before you pay a dollar extra.</p>
+<p><strong>A more expensive debt comes first.</strong> If you also carry a credit card or another loan with a much higher rate, extra money saves more there. Every extra dollar should go to the most expensive debt first, because that is where each dollar kills the most interest. Paying extra on a 6.5% loan while a far more expensive debt sits unpaid is paying the wrong bill first.</p>
+<p><strong>No emergency fund.</strong> Money you put into a loan is hard to get back. If your car breaks down or your hours get cut next month, the lender will not hand the extra payments back. Keep a small cushion of cash first — enough to cover a surprise — and only then send extra money to the loan.</p>
+<p><strong>The loan is nearly done.</strong> In the last year of a loan, almost the whole payment is principal already, and there is very little interest left to save. Extra payments still help, but the saving is small. At that point, the money may do more good in savings or against another debt.</p>
+<p>If none of these four apply — no penalty, no more expensive debt, a cushion in place, and years left on the loan — then paying extra is one of the simplest money wins there is. It needs no new account, no investment knowledge, and no risk. It is a guaranteed return equal to your loan's interest rate, because every dollar of interest you never pay is a dollar you keep.</p>
+
+<h2>How to check your own loan</h2>
+<p>Take your loan statement and find four numbers: the balance you still owe, the annual interest rate, the monthly payment, and how many months are left. Put them into the <a href="/loan-payment-calculator">loan payment calculator</a>, then try an extra payment — $25, $50, $100, whatever fits your budget — and read three numbers back: the new payoff date, the interest saved, and the months saved. If the saving is worth it to you, set the extra payment up to go out automatically with the normal payment, so you never have to remember it. Then check once a year: is the loan still the most expensive debt you have, and is the cushion still in place? If the answer to both is yes, keep going.</p>
+
+<h2>Frequently asked questions about paying extra on a loan</h2>
+<div class="faq">
+<details><summary>Does paying extra on a loan really save money?</summary><p>Yes. Extra payments go straight to principal, so the balance falls faster and less interest is charged. On a $25,000 loan at 6.5% for 5 years, $100 extra a month saves $865.40 and ends the loan 11 months early. The saving is biggest on large, long, high-rate loans.</p></details>
+<details><summary>Does paying extra lower my monthly payment?</summary><p>No. Your monthly payment stays the same — $489.15 on the $25,000 loan in this guide. The loan simply ends sooner, with fewer payments and less interest in total. If you want a lower monthly payment, that is a different step: refinancing, not extra payments.</p></details>
+<details><summary>Is it better to pay extra monthly, or one lump sum?</summary><p>Both work the same way, and early beats late either way. A lump sum of $1,000 in the first month of the $25,000 loan saves $368.37 and finishes it 2 months early. But a steady $100 a month from the start saves more — $865.40 — because it keeps cutting the balance every single month. Use a lump sum when you get one; use a monthly extra when you can afford one.</p></details>
+<details><summary>Should I pay extra on my loan or save the money instead?</summary><p>Pay the loan first if it is your most expensive debt and you already have a small emergency cushion. Paying extra earns you a guaranteed return equal to your loan's rate — 6.5% on the loan in this guide — because that is interest you never pay. But money in a loan is hard to get back, so keep cash for surprises first, and pay the most expensive debt first.</p></details>
+<details><summary>Can paying extra hurt me?</summary><p>Only in the cases in section 6: a prepayment penalty in your loan agreement, a more expensive debt that should come first, or no emergency cash. There is no penalty for paying extra on most ordinary loans, and extra payments do not hurt your credit — but check your agreement before you start, and never miss the normal payment to make an extra one.</p></details>
+</div>
+
+<h2>Keep reading</h2>
+<div class="state-cards">
+  <a class="state-card" href="/loan-payment-calculator"><h3>Loan Payment Calculator</h3><p>Work out your own monthly payment, total interest, and what an extra payment saves — free.</p></a>
+  <a class="state-card" href="/blog/biweekly-vs-monthly-pay"><h3>Biweekly vs Monthly Pay</h3><p>Same salary, same annual tax — but very different paychecks, check by check.</p></a>
+  <a class="state-card" href="/blog/how-much-tax-is-taken-out-of-my-paycheck"><h3>How Much Tax Is Taken Out of My Paycheck?</h3><p>Every layer of your paycheck, explained with real numbers.</p></a>
+  <a class="state-card" href="/how-we-calculate"><h3>How We Calculate</h3><p>The full method behind our calculators: the loan formula, the 2026 tax tables, and what we do and do not model.</p></a>
+</div>
+</div>
+</main>
+
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+</body>
+</html>

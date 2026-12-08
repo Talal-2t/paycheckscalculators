@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virginia Paycheck Calculator — Take-Home Pay (2026)</title>
+<meta name="description" content="Free Virginia paycheck calculator for 2026. Estimate take-home pay after federal tax and Virginia's 2% to 5.75% state tax, per paycheck and per year.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator/virginia">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Virginia Paycheck Calculator",
+  "url": "https://paycheckscalculators.com/paycheck-calculator/virginia",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free paycheck calculator for Virginia workers. Estimate take-home pay after federal income tax, FICA and Virginia's 2% to 5.75% state income tax using 2026 tax tables, the $8,750 standard deduction and the $930 personal exemption."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Virginia Paycheck Calculator", "item": "https://paycheckscalculators.com/paycheck-calculator/virginia" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What taxes are taken out of a Virginia paycheck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Virginia state income tax at rates from 2% to 5.75% on your pay after the Virginia standard deduction ($8,750 single / married filing separately / head of household, $17,500 married filing jointly in 2026) and the $930 personal exemption. There is no local income tax and no SDI-style or paid-leave deduction in Virginia. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your Virginia tax, because Virginia starts from federal adjusted gross income."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Virginia's income tax brackets for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Virginia has four brackets, and the same ladder applies to every filing status: 2% on the first $3,000 of taxable income, 3% on income from $3,001 to $5,000, 5% on income from $5,001 to $17,000, and 5.75% on everything above $17,000. The brackets have not changed since 1990, so almost all working income lands in the top 5.75% band — but the standard deduction and the $930 personal exemption come off first. On a $65,000 salary, a single filer owes $2,923.40 a year of Virginia tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Virginia standard deduction and personal exemption for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard deduction is $8,750 for single filers, married taxpayers filing separately and heads of household, and $17,500 for married couples filing jointly. On top of that you get a $930 personal exemption for yourself, your spouse and each dependent ($800 extra each for age 65 or older, or blindness). Virginia does not follow the federal standard deduction — it sets its own by law (Va. Code § 58.1-322.03). One warning: the $8,750 figure is scheduled to fall back to $3,000 after tax year 2026 unless the law is extended, so check again in January."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Richmond, Virginia Beach or any Virginia city take a local income tax out of paychecks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Virginia law forbids any county, city or town from taxing income (Va. Code § 58.1-300), so there is no local wage tax anywhere in the state — unlike Ohio, where most workers also pay a city tax, or Pennsylvania, where workers pay a local earned income tax. Richmond, Virginia Beach, Norfolk and every other Virginia city can set local rules and fees, but they cannot tax your wages. The only state-level line on a Virginia pay stub is the Virginia income tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a Virginia paycheck smaller than a Texas paycheck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One line: the Virginia income tax. On a $65,000 salary, a single Virginia worker takes home about $51,484 a year in 2026, versus about $54,408 in Texas — a difference of $2,923.40, which is exactly the Virginia tax after the standard deduction and the personal exemption. Federal tax and FICA are identical in both states."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia" class="active">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › Virginia Paycheck Calculator</p>
+<h1>Virginia Paycheck Calculator</h1>
+<p class="lede">If you are searching for a <strong>virginia paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator virginia</strong> — you need one that handles Virginia's four tax brackets: rates from <strong>2% to 5.75%</strong>, after a <strong>standard deduction of $8,750</strong> for single filers ($17,500 married filing jointly) and a <strong>$930 personal exemption</strong>. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and Virginia tax.</p>
+
+<section class="calculator" id="paycheck-calculator" data-state="VA" data-lock-state="true" aria-label="Virginia paycheck calculator">
+  <div class="calc-grid">
+    <form id="calc-form" novalidate>
+      <div class="locked-note">State is set to <strong>Virginia</strong> on this page. Need a different state? Try the <a href="/paycheck-calculator/texas">Texas</a>, <a href="/paycheck-calculator/florida">Florida</a>, <a href="/paycheck-calculator/ohio">Ohio</a>, <a href="/paycheck-calculator/california">California</a> or <a href="/paycheck-calculator/illinois">Illinois</a> or <a href="/paycheck-calculator/georgia">Georgia</a> or <a href="/paycheck-calculator/pennsylvania">Pennsylvania</a> or <a href="/paycheck-calculator/new-york">New York</a> or <a href="/paycheck-calculator/washington">Washington</a> or <a href="/paycheck-calculator/arizona">Arizona</a> or <a href="/paycheck-calculator/north-carolina">North Carolina</a> or <a href="/paycheck-calculator/new-jersey">New Jersey</a> calculator.</div>
+      <div class="field">
+        <label for="calc-state">State</label>
+        <select id="calc-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA">California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA">Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA" selected>Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option></select>
+      </div>
+      <div class="field">
+        <label for="calc-pay-type">How are you paid?</label>
+        <select id="calc-pay-type">
+          <option value="salary" selected>Salary</option>
+          <option value="hourly">Hourly wage</option>
+        </select>
+      </div>
+      <div id="salary-fields">
+        <div class="input-row">
+          <div class="field"><label for="calc-salary">Salary amount ($)</label><input type="number" id="calc-salary" value="65000" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-salary-basis">Salary is</label><select id="calc-salary-basis"><option value="annual" selected>Per year</option><option value="perPeriod">Per paycheck</option></select></div>
+        </div>
+      </div>
+      <div id="hourly-fields" style="display:none">
+        <div class="input-row">
+          <div class="field"><label for="calc-hourly-rate">Hourly rate ($)</label><input type="number" id="calc-hourly-rate" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-hours">Hours per week</label><input type="number" id="calc-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-frequency">Pay frequency</label>
+        <select id="calc-frequency">
+          <option value="weekly">Weekly (52 paychecks)</option>
+          <option value="biweekly" selected>Bi-weekly — every 2 weeks (26)</option>
+          <option value="semimonthly">Semi-monthly — twice a month (24)</option>
+          <option value="monthly">Monthly (12)</option>
+          <option value="annual">Annual (1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-filing">Filing status</label>
+        <select id="calc-filing">
+          <option value="single" selected>Single</option>
+          <option value="married">Married filing jointly</option>
+          <option value="head">Head of household</option>
+        </select>
+      </div>
+      <div class="field" id="location-row" style="display:none">
+        <label for="calc-location">Where do you live? (New York only)</label>
+        <select id="calc-location">
+          <option value="outside" selected>Outside New York City</option>
+          <option value="nyc">New York City resident</option>
+          <option value="yonkers">Yonkers resident</option>
+        </select>
+        <div class="hint">Only applies when your state is New York: New York City residents pay the city income tax on top of state tax, and Yonkers residents pay a surcharge of 16.75% of their state tax.</div>
+      </div>
+      <div class="field" id="local-row" style="display:none">
+        <label for="calc-local-rate">Local income tax rate % (optional)</label>
+        <input type="number" id="calc-local-rate" value="0" min="0" step="any" inputmode="decimal">
+        <div class="hint">Virginia has no local income tax — leave this at 0.</div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced options (W-4 and deductions)</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="calc-dependents">Dependents amount — Form W-4 Step 3 ($ per year)</label>
+          <input type="number" id="calc-dependents" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">The annual amount from Step 3 of your federal W-4 (for example $2,000 per qualifying child under 17). It reduces your federal tax in this estimate. Virginia uses its own form, the VA-4, for state withholding exemptions.</div>
+        </div>
+        <div class="field">
+          <label for="calc-pretax">Pre-tax deductions ($ per paycheck)</label>
+          <input type="number" id="calc-pretax" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Traditional 401(k), HSA and similar. Modelled like a 401(k): they lower income tax but not Social Security/Medicare tax.</div>
+        </div>
+        <div class="field">
+          <label for="calc-extra-withholding">Extra withholding ($ per paycheck)</label>
+          <input type="number" id="calc-extra-withholding" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Any extra amount from Step 4(c) of your W-4. Added to your federal tax.</div>
+        </div>
+      </details>
+      <button class="calc-btn" id="calc-btn" type="button">Calculate my take-home pay</button>
+      <p class="small">Uses 2026 tax tables. Results update automatically as you type.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your estimated take-home pay in Virginia</h2>
+      <div class="net-big" id="res-net-period">$1,980.16</div>
+      <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$51,484.10 per year</span></div>
+      <div class="bar" role="img" aria-label="Breakdown of gross pay">
+        <div id="bar-net" title="Take-home: $51,484.10 (79.2%)" style="background:var(--net);width:79.2063076923077%"></div>
+        <div id="bar-fed" title="Federal tax: $5,620.00 (8.6%)" style="background:var(--fed);width:8.646153846153846%"></div>
+        <div id="bar-ss" title="Social Security: $4,030.00 (6.2%)" style="background:var(--ss);width:6.2%"></div>
+        <div id="bar-med" title="Medicare: $942.50 (1.5%)" style="background:var(--med);width:1.4500000000000002%"></div>
+        <div id="bar-state" title="State/local tax: $2,923.40 (4.5%)" style="background:var(--state);width:4.497538461538462%"></div>
+        <div id="bar-pretax" title="Pre-tax deductions: $0.00 (0.0%)" style="background:var(--pretax);width:0%"></div>
+      </div>
+      <div class="bar-legend" id="bar-legend"><span>Take-home 79.2%</span><span>Federal tax 8.6%</span><span>Social Security 6.2%</span><span>Medicare 1.5%</span><span>State/local tax 4.5%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,500.00</td><td>$65,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$-0.00</td><td>$-0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$216.15</td><td>−$5,620.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$155.00</td><td>−$4,030.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$36.25</td><td>−$942.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>−$112.44</td><td>−$2,923.40</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$1,980.16</td><td>$51,484.10</td></tr></tbody></table>
+      <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">Four small steps up the ladder &mdash; and one big deduction</h2>
+<p>Virginia's income tax is old-fashioned in a good way: it has <strong>four brackets</strong> &mdash; <strong>2%</strong> on the first $3,000 of taxable income, <strong>3%</strong> on income from $3,001 to $5,000, <strong>5%</strong> on income from $5,001 to $17,000, and <strong>5.75%</strong> on everything above $17,000 &mdash; and the same ladder applies to <strong>every filing status</strong>. The brackets have not changed since 1990, so almost all working income lands in the top 5.75% band. But the rate is only half the story: before it applies, you subtract Virginia's <strong>standard deduction</strong> &mdash; <strong>$8,750</strong> for single filers, married people filing separately and heads of household, and <strong>$17,500</strong> for married couples filing jointly in 2026 &mdash; and a <strong>$930 personal exemption</strong> for yourself, your spouse and each dependent. Virginia sets both figures by law (Va. Code &sect; 58.1-322.03) and does not follow the federal standard deduction. Compare that with Illinois' flat 4.95% with only a $2,925 exemption, or Georgia's flat 4.99% with a $15,000 deduction: Virginia's top rate is higher, but the deduction and the exemption shelter a real chunk of pay first.</p>
+<p>On a $65,000 salary, a single filer is taxed on $65,000 &minus; $8,750 &minus; $930 = $55,320. The tax works out step by step: $60 on the first $3,000 (at 2%), $60 on the next $2,000 (at 3%), $600 on the next $12,000 (at 5%), and $2,203.40 on the remaining $38,320 (at 5.75%) &mdash; <strong>$2,923.40 a year</strong> of Virginia tax, $112.44 per bi-weekly paycheck, an effective rate of about 4.5% of gross pay. That $2,923.40 is also the <em>entire</em> difference between a Virginia paycheck and a Texas paycheck at the same salary, because federal tax and FICA are identical in both states: Texas takes home $54,407.50 a year, Virginia $51,484.10. A married couple on the same $65,000 owes less still: $65,000 &minus; $17,500 &minus; $1,860 = $45,640 taxable, $2,366.80 a year. A head of household takes the single deduction and one exemption, so they owe the same $2,923.40 as a single filer.</p>
+<p>Two more things make a Virginia pay stub simple to read. First, Virginia has <strong>no local income tax anywhere in the state</strong> &mdash; state law forbids any county, city or town from taxing income, unlike Ohio, where most workers also pay a city tax, and Pennsylvania, where workers pay a local earned income tax. Second, there is no SDI-style payroll deduction like California's 1.3%, and no state paid-leave premium like New York's or Washington's. On a Virginia pay stub, the state layer is exactly one line: Virginia income tax. One last point: Virginia starts from your <strong>federal adjusted gross income</strong>, so money you put into a traditional 401(k) or HSA lowers your Virginia tax too &mdash; a $200-per-paycheck 401(k) contribution cuts the Virginia tax from $2,923.40 to $2,624.40 a year. And one warning to carry into January: the $8,750 standard deduction is scheduled to fall back to $3,000 after tax year 2026 unless the law is extended, so the 2027 figures will need a fresh check.</p>
+</div>
+<h2>How Virginia withholding works: Form VA-4</h2>
+<p>Virginia does not use your federal W-4 for state tax. You file a separate form, the <strong>VA-4</strong> (Virginia Form VA-4, Employee's Virginia Withholding Exemption Certificate), and it counts <strong>exemptions, not filing status</strong> &mdash; you claim one exemption for yourself, one for your spouse, one for each dependent, and one more each for age 65 or older or blindness. The withholding formula then gives every job the same <strong>$8,750 deduction</strong> plus $930 per exemption, and runs the result through the same 2% to 5.75% ladder. If you never hand in a VA-4, your employer must withhold as if you claimed <strong>zero exemptions</strong>. Bonuses may be withheld at a flat <strong>5.75%</strong> instead. That withholding number and the tax you actually owe are two different numbers, and the gap matters most for married couples.</p>
+<p>For a single filer the two numbers agree exactly: at $65,000, both the withholding formula and the return give $2,923.40 of Virginia tax. For a married couple filing jointly they do not. The return gives the couple the full $17,500 joint deduction, so the real tax is $2,366.80 &mdash; but withholding gives each spouse's job only $8,750, so with one exemption on each of two VA-4s the couple has about <strong>$2,869.93 withheld</strong> over the year, roughly <strong>$503 more</strong> than they owe. The extra comes back as a refund when they file their Virginia return (Form 760) &mdash; but if they would rather keep it in their paychecks, they can claim an extra exemption on a VA-4. This calculator estimates the <strong>actual annual tax</strong>, not the withheld amount, so compare its number with your return, not with a single pay stub.</p>
+<table class="data">
+<caption>Virginia tax at a glance (2026)</caption>
+<thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
+<tbody>
+<tr><td>State income tax brackets</td><td>2% on first $3,000; 3% on $3,001&ndash;$5,000; 5% on $5,001&ndash;$17,000; 5.75% above $17,000 (same ladder, every filing status)</td></tr>
+<tr><td>Standard deduction &mdash; single / married filing separately / head of household</td><td>$8,750</td></tr>
+<tr><td>Standard deduction &mdash; married filing jointly</td><td>$17,500</td></tr>
+<tr><td>Personal exemption</td><td>$930 each (yourself, spouse, each dependent); $800 extra each for age 65+ / blind</td></tr>
+<tr><td>Local wage income tax</td><td>None anywhere in Virginia (state law forbids it)</td></tr>
+<tr><td>Form VA-4 withholding</td><td>$8,750 deduction for every job + $930 per exemption; 0 exemptions if no VA-4 on file; bonuses may be withheld at flat 5.75%</td></tr>
+<tr><td>Reciprocity</td><td>DC, Maryland, West Virginia, Pennsylvania and Kentucky &mdash; residents of those states working in Virginia generally do not pay Virginia tax</td></tr>
+</tbody>
+</table>
+<p>Virginia's standard deduction and the $930 exemption are the whole story for most workers: together they are the amount of wages the state leaves untaxed, and they are large enough that a single worker earning $9,680 or less owes <strong>no Virginia income tax at all</strong>. Two things are not modelled here, and both are disclosed so the estimate stays honest. First, the <strong>dependent exemptions</strong> &mdash; $930 for each dependent &mdash; because this estimator has no dependents input for state tax, so if you claim dependents, your real tax will be a little lower than this estimate, $53.48 a year less for each dependent at the 5.75% top rate. Second, the <strong>age 65+ and blind exemptions</strong> ($800 each) and the age deduction (up to $12,000, phased out at higher incomes) are not modelled either. And if you live in DC, Maryland, West Virginia, Pennsylvania or Kentucky and work in Virginia, you generally do not pay Virginia tax at all under the reciprocity agreements &mdash; you claim the exemption on Form VA-4, line 3, and pay tax only in your home state. This calculator assumes a Virginia resident.</p>
+<h2>Virginia take-home pay examples (2026)</h2>
+<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones &mdash; calculated with the same engine as the calculator above:</p>
+<table class="data">
+<thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>$65,000</td><td>$2,500.00</td><td>$519.84</td><td><strong>$1,980.16</strong></td><td>$51,484.10</td></tr>
+<tr><td>$75,000</td><td>$2,884.62</td><td>$650.23</td><td><strong>$2,234.39</strong></td><td>$58,094.10</td></tr>
+<tr><td>$100,000</td><td>$3,846.15</td><td>$990.61</td><td><strong>$2,855.54</strong></td><td>$74,244.10</td></tr>
+</tbody>
+</table>
+<p class="small">&quot;Total tax&quot; is federal income tax + Social Security + Medicare + Virginia income tax. On $65,000, the Virginia-only part is $112.44 per paycheck ($2,923.40 a year). Lower down the scale, a single worker on $50,000 takes home $1,549.77 per paycheck ($40,294.10 a year, Virginia tax $2,060.90); at the top end, a $250,000 salary takes home $6,523.89 per paycheck, with Virginia tax of $13,560.90 and Social Security capped at the $184,500 wage base.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">How pay works in Virginia</h2>
+<p><strong>Minimum wage and overtime.</strong> Virginia's minimum wage is <strong>$12.77 per hour</strong> statewide from January 1, 2026 (up from $12.41), set by the Virginia Minimum Wage Act and raised each year with inflation. Tipped workers must be paid at least $2.13 an hour in cash wages, with tips making up the rest up to $12.77. The wage rises to $13.75 on January 1, 2027, on the path to $15. On overtime, the Virginia Overtime Wage Act says 1.5&times; pay after <strong>40 hours in a week</strong>, with no daily overtime &mdash; very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Paydays and filing.</strong> Virginia law says hourly workers must be paid at least every two weeks or twice a month, and salaried workers at least once a month &mdash; so most Virginia workers are paid at least twice a month, and many are paid weekly or bi-weekly. Your Virginia return &mdash; Form 760 &mdash; is due <strong>May 1</strong>, not April 15 like the federal return (for tax year 2026, May 1 falls on a Saturday, so the deadline moves to Monday, May 3, 2027). Virginia gives an automatic six-month extension to file, to November 1, but any tax you owe is still due by the May deadline. Because Virginia starts from your federal adjusted gross income, your federal standard deduction never reaches your Virginia return: only Virginia's own $8,750 / $17,500 standard deduction (or your itemized deductions, if you itemize federally) comes off before the brackets apply. If a number on your pay stub ever looks off, check it against this calculator &mdash; and remember that your stub shows the VA-4 withholding figure, not the annual liability, so for a married couple the two will rarely match exactly.</p>
+<p><strong>One more Virginia-only detail.</strong> Virginia is one of the few states whose return deadline is not April 15, which trips up new residents every spring &mdash; mark May 1, not April 15. And Virginia's brackets are older than most of its workers: the same four rates have been in place since 1990, while the standard deduction has moved with the law instead. That is why the deduction matters more than the top rate in Virginia &mdash; it is the part of the tax that actually changes.</p>
+</div>
+<h2>Frequently asked questions about Virginia paychecks</h2>
+<div class="faq">
+<details><summary>What taxes are taken out of a Virginia paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Virginia state income tax at rates from 2% to 5.75% on your pay after the Virginia standard deduction ($8,750 single / married filing separately / head of household, $17,500 married filing jointly in 2026) and the $930 personal exemption. There is no local income tax and no SDI-style or paid-leave deduction in Virginia. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your Virginia tax, because Virginia starts from federal adjusted gross income.</p></details>
+<details><summary>What are Virginia's income tax brackets for 2026?</summary><p>Virginia has four brackets, and the same ladder applies to every filing status: 2% on the first $3,000 of taxable income, 3% on income from $3,001 to $5,000, 5% on income from $5,001 to $17,000, and 5.75% on everything above $17,000. The brackets have not changed since 1990, so almost all working income lands in the top 5.75% band — but the standard deduction and the $930 personal exemption come off first. On a $65,000 salary, a single filer owes $2,923.40 a year of Virginia tax.</p></details>
+<details><summary>What is the Virginia standard deduction and personal exemption for 2026?</summary><p>The standard deduction is $8,750 for single filers, married taxpayers filing separately and heads of household, and $17,500 for married couples filing jointly. On top of that you get a $930 personal exemption for yourself, your spouse and each dependent ($800 extra each for age 65 or older, or blindness). Virginia does not follow the federal standard deduction — it sets its own by law (Va. Code § 58.1-322.03). One warning: the $8,750 figure is scheduled to fall back to $3,000 after tax year 2026 unless the law is extended, so check again in January.</p></details>
+<details><summary>Does Richmond, Virginia Beach or any Virginia city take a local income tax out of paychecks?</summary><p>No. Virginia law forbids any county, city or town from taxing income (Va. Code § 58.1-300), so there is no local wage tax anywhere in the state — unlike Ohio, where most workers also pay a city tax, or Pennsylvania, where workers pay a local earned income tax. Richmond, Virginia Beach, Norfolk and every other Virginia city can set local rules and fees, but they cannot tax your wages. The only state-level line on a Virginia pay stub is the Virginia income tax.</p></details>
+<details><summary>Why is a Virginia paycheck smaller than a Texas paycheck?</summary><p>One line: the Virginia income tax. On a $65,000 salary, a single Virginia worker takes home about $51,484 a year in 2026, versus about $54,408 in Texas — a difference of $2,923.40, which is exactly the Virginia tax after the standard deduction and the personal exemption. Federal tax and FICA are identical in both states.</p></details>
+</div>
+<h2>Other calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas &mdash; see how much bigger the same salary's paycheck is in Texas.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax &mdash; compare a Florida paycheck with a Virginia one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare Virginia's four brackets with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Illinois' flat 4.95% &mdash; and a much smaller $2,925 exemption instead of Virginia's $8,750 standard deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Georgia's flat 4.99% &mdash; a single rate, at about the level of Virginia's top bracket.</p></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Pennsylvania's flat 3.07% state tax &mdash; plus the 0.07% UC deduction and your local earned income tax rate.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Compare Virginia's four brackets with New York's nine brackets (3.9% to 10.9%), the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss &mdash; WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Arizona's single flat rate of 2.5% after a $16,100 standard deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5&times; or 2&times; &mdash; Virginia follows the federal 40-hour rule.</p></a>
+</div></div>
+</div>
+
+<h2>Sources</h2>
+<p>The 2026 tax figures on this page are checked against these official sources:</p>
+<ul class="tight">
+<li><a href="https://www.irs.gov/individuals/employees/tax-withholding">IRS — Tax Withholding</a></li>
+<li><a href="https://www.tax.virginia.gov/">Virginia Department of Taxation</a></li>
+</ul>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+</body>
+</html>

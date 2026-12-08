@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paycheck Calculator by State — Free Take-Home Pay (2026)</title>
+<meta name="description" content="Free paycheck calculators by state. Pick your state to estimate 2026 take-home pay after federal income tax, FICA and state taxes, per paycheck.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Paycheck Calculator by State", "item": "https://paycheckscalculators.com/paycheck-calculator" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Paycheck calculators by state",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Texas Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/texas" },
+    { "@type": "ListItem", "position": 2, "name": "Florida Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/florida" },
+    { "@type": "ListItem", "position": 3, "name": "Ohio Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/ohio" },
+    { "@type": "ListItem", "position": 4, "name": "California Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/california" },
+    { "@type": "ListItem", "position": 5, "name": "Illinois Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/illinois" },
+    { "@type": "ListItem", "position": 6, "name": "Georgia Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/georgia" },
+    { "@type": "ListItem", "position": 7, "name": "Pennsylvania Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/pennsylvania" },
+    { "@type": "ListItem", "position": 8, "name": "New York Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/new-york" },
+    { "@type": "ListItem", "position": 9, "name": "Washington Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/washington" },
+    { "@type": "ListItem", "position": 10, "name": "Arizona Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/arizona" },
+    { "@type": "ListItem", "position": 11, "name": "Virginia Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/virginia" },
+    { "@type": "ListItem", "position": 12, "name": "North Carolina Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/north-carolina" },
+    { "@type": "ListItem", "position": 13, "name": "New Jersey Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/new-jersey" },
+    { "@type": "ListItem", "position": 14, "name": "Michigan Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/michigan" },
+    { "@type": "ListItem", "position": 15, "name": "Oregon Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/oregon" },
+    { "@type": "ListItem", "position": 16, "name": "Maryland Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/maryland" },
+    { "@type": "ListItem", "position": 17, "name": "Indiana Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/indiana" },
+    { "@type": "ListItem", "position": 18, "name": "Colorado Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/colorado" },
+    { "@type": "ListItem", "position": 19, "name": "Utah Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/utah" },
+    { "@type": "ListItem", "position": 20, "name": "Wisconsin Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/wisconsin" },
+    { "@type": "ListItem", "position": 21, "name": "Alabama Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/alabama" },
+    { "@type": "ListItem", "position": 22, "name": "Oklahoma Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/oklahoma" },
+    { "@type": "ListItem", "position": 23, "name": "Massachusetts Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/massachusetts" },
+    { "@type": "ListItem", "position": 24, "name": "New York City Paycheck Calculator", "url": "https://paycheckscalculators.com/paycheck-calculator/new-york-city" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › Paycheck Calculator by State</p>
+<h1>Paycheck Calculator by State</h1>
+<p class="lede">Federal tax and FICA are the same everywhere — <strong>your state is what makes your paycheck different</strong>. Pick your state below and its calculator will work out your 2026 take-home pay with that state's own rates, brackets, deductions and payroll charges, per paycheck and per year. Every calculator is free, and every state's figures are checked against that state's own revenue department before the page is published.</p>
+
+<div class="state-cards">
+  <a class="state-card" href="/paycheck-calculator/texas"><span class="state-badge" aria-hidden="true">TX</span><h3>Texas Paycheck Calculator</h3><p>No state income tax — your paycheck only loses federal tax and FICA. The biggest take-home pay in the country at most salaries.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><span class="state-badge" aria-hidden="true">FL</span><h3>Florida Paycheck Calculator</h3><p>No state income tax, like Texas — federal tax and FICA only, with no state payroll deductions either.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/ohio"><span class="state-badge" aria-hidden="true">OH</span><h3>Ohio Paycheck Calculator</h3><p>A flat 2.75% above $26,050 of taxable income, a tiered personal exemption, plus optional city and school-district tax.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/california"><span class="state-badge" aria-hidden="true">CA</span><h3>California Paycheck Calculator</h3><p>Nine brackets from 1% to 12.3%, a $158-per-exemption credit and the 1.3% SDI deduction on every check.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/illinois"><span class="state-badge" aria-hidden="true">IL</span><h3>Illinois Paycheck Calculator</h3><p>A constitutionally flat 4.95% with a $2,925 personal exemption — and no local wage tax anywhere in Illinois.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><span class="state-badge" aria-hidden="true">GA</span><h3>Georgia Paycheck Calculator</h3><p>Flat 4.99% for 2026 after a $15,000 standard deduction ($30,000 married filing jointly).</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><span class="state-badge" aria-hidden="true">PA</span><h3>Pennsylvania Paycheck Calculator</h3><p>Flat 3.07% on gross pay, the 0.07% UC deduction, and your local earned income tax — Philadelphia and Pittsburgh presets included.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><span class="state-badge" aria-hidden="true">NY</span><h3>New York Paycheck Calculator</h3><p>Nine brackets from 3.9% to 10.9%, plus the New York City tax or Yonkers surcharge and the Paid Family Leave deduction.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><span class="state-badge" aria-hidden="true">WA</span><h3>Washington Paycheck Calculator</h3><p>No income tax — but WA Cares (0.58%) and the Paid Leave employee premium come out of every Washington check.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><span class="state-badge" aria-hidden="true">AZ</span><h3>Arizona Paycheck Calculator</h3><p>A single flat rate of 2.5% after a $16,100 standard deduction — one of the lightest state taxes in the country.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><span class="state-badge" aria-hidden="true">VA</span><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction and a $930 personal exemption.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><span class="state-badge" aria-hidden="true">NC</span><h3>North Carolina Paycheck Calculator</h3><p>Flat 3.99% after a $12,750 standard deduction — and no local income tax anywhere in the state.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><span class="state-badge" aria-hidden="true">NJ</span><h3>New Jersey Paycheck Calculator</h3><p>Two progressive tables from 1.4% to 10.75%, plus the unemployment, disability and family leave deductions on every check.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/michigan"><span class="state-badge" aria-hidden="true">MI</span><h3>Michigan Paycheck Calculator</h3><p>Flat 4.25% after a $5,900 personal exemption — plus city income tax in 24 cities, Detroit included. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/oregon"><span class="state-badge" aria-hidden="true">OR</span><h3>Oregon Paycheck Calculator</h3><p>Four brackets from 4.75% to 9.9%, the federal tax subtraction, the 0.1% transit tax and Paid Leave Oregon. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/maryland"><span class="state-badge" aria-hidden="true">MD</span><h3>Maryland Paycheck Calculator</h3><p>Ten state brackets from 2% to 6.5% plus a county tax in every county — pick your county and see the real combined bill. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/indiana"><span class="state-badge" aria-hidden="true">IN</span><h3>Indiana Paycheck Calculator</h3><p>A flat 2.95% state tax plus a county tax in all 92 counties — Marion County (Indianapolis) is the default. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/colorado"><span class="state-badge" aria-hidden="true">CO</span><h3>Colorado Paycheck Calculator</h3><p>A flat 4.40% of federal taxable income — plus the 0.44% FAMLI premium most calculators get wrong. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/utah"><span class="state-badge" aria-hidden="true">UT</span><h3>Utah Paycheck Calculator</h3><p>A flat 4.45% after the federal standard deduction — the real 2026 rate, not the stale 4.5% most sites still show. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/wisconsin"><span class="state-badge" aria-hidden="true">WI</span><h3>Wisconsin Paycheck Calculator</h3><p>Four brackets from 3.50% to 7.65% — and a standard deduction that slides down as your pay rises. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/alabama"><span class="state-badge" aria-hidden="true">AL</span><h3>Alabama Paycheck Calculator</h3><p>Brackets of 2% to 5% unchanged since 1935 — but Alabama lets you deduct the federal tax you paid, with no cap. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/oklahoma"><span class="state-badge" aria-hidden="true">OK</span><h3>Oklahoma Paycheck Calculator</h3><p>New HB 2764 bands for 2026 — 0% to 4.5% — with Oklahoma's own $6,350 standard deduction and no local tax. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/massachusetts"><span class="state-badge" aria-hidden="true">MA</span><h3>Massachusetts Paycheck Calculator</h3><p>A flat 5% tax with no standard deduction, a $2,000 FICA deduction — and the 0.46% PFML premium on its own line. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/new-york-city"><span class="state-badge" aria-hidden="true">NYC</span><h3>New York City Paycheck Calculator</h3><p>The five boroughs add their own income tax of 3.078%–3.876% on top of the state tax. Residents only — commuters pay none. New for 2026.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+</div>
+
+<div class="card">
+<h2 style="margin-top:.2em">More states are on the way</h2>
+<p>Twenty-three state calculators are live today, plus a dedicated New York City calculator, and the rest are being added in careful batches — never all at once. A state page is published only after its 2026 rates, brackets and deductions have been verified against that state's official revenue or taxation department, and after its default results have been checked by hand. A copied page with a state's name swapped in would be faster, and it is exactly what we will not do: a wrong tax figure costs real people real money.</p>
+<p><strong>Still to come:</strong> Alaska, Arkansas, Connecticut, Delaware, Hawaii, Idaho, Iowa, Kansas, Kentucky, Louisiana, Maine, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Mexico, North Dakota, Rhode Island, South Carolina, South Dakota, Tennessee, Vermont, West Virginia and Wyoming. New York City has its own calculator too — it is the one city in America whose own income tax is big enough to deserve a page of its own: open the <a href="/paycheck-calculator/new-york-city">New York City paycheck calculator</a>. Until your state is live, the closest match in the grid above — or the <a href="/">paycheck calculator</a> on our home page — will give you a close estimate.</p>
+<p>Every state page follows the same recipe: the state's tax table in full, a plain-English walk-through of a $65,000 paycheck, worked examples at four salaries, and answers to the questions that state's workers actually ask — including the local taxes and payroll deductions (a Michigan city tax, an Oregon transit tax) that the big national calculators leave out. Our <a href="/how-we-calculate">How We Calculate</a> page explains the method every calculator shares.</p>
+</div>
+<h2>Other calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2×, including California's daily overtime rules.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/loan-payment-calculator"><span class="state-badge" aria-hidden="true">$</span><h3>Loan Payment Calculator</h3><p>Monthly payment, total interest and the payoff date for any loan — and what one extra payment a month saves you.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/cd-calculator"><span class="state-badge" aria-hidden="true">%</span><h3>CD Calculator</h3><p>See what a certificate of deposit earns at any rate and term, with the APY worked out for you.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+</div>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york-city">New York City Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/michigan">Michigan Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/oregon">Oregon Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/maryland">Maryland Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/indiana">Indiana Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/colorado">Colorado Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/utah">Utah Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/wisconsin">Wisconsin Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/alabama">Alabama Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/oklahoma">Oklahoma Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/massachusetts">Massachusetts Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+</body>
+</html>

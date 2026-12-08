@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Calculate — Method &amp; Sources — Paychecks Calculators</title>
+<meta name="description" content="How we calculate: the annualized method, the official IRS and state sources behind every figure, our assumptions, and our January update cycle.">
+<link rel="canonical" href="https://paycheckscalculators.com/how-we-calculate">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<h1>How We Calculate</h1>
+<p class="lede">A paycheck calculator is only worth using if you can see exactly how it works. This page documents our method, our sources, and — just as honestly — the places where an estimate can differ from a real pay stub.</p>
+<p><span class="badge">Tax year: 2026</span> <span class="badge">Last updated: November 2026</span></p>
+
+<div class="card">
+<h2 style="margin-top:.2em">The method: annualized, annual tables, divided back down</h2>
+<p>We use the <strong>annualized method</strong>. Whatever you enter — an hourly wage, a salary, a per-paycheck amount — we first convert it to a full year of gross pay. We then calculate your full year of tax using the official <em>annual</em> tax tables, and finally divide the annual tax evenly by your number of pay periods (52 weekly, 26 bi-weekly, 24 semi-monthly, 12 monthly). This is the same basic approach most online estimators use, and it answers the question people actually ask: "over a full year, what do I keep?"</p>
+<p>To be precise about what this is <em>not</em>: it is <strong>not</strong> the IRS wage-bracket or percentage-method withholding calculation your employer's payroll software runs each pay period (IRS Publication 15-T). Real per-paycheck withholding can wobble around our estimate — for example if your pay varies, or when Social Security tax stops mid-year after you cross the wage cap — while the annual totals land in the same place for a steady salary. Treat our per-paycheck figures as your annual tax spread evenly across the year.</p>
+
+<h2>Step by step</h2>
+<ul class="tight">
+<li><strong>Gross annual pay.</strong> Salary as entered, or hourly rate × hours per week × 52.</li>
+<li><strong>Federal income tax.</strong> Subtract your pre-tax deductions and the 2026 standard deduction for your filing status, then apply the 2026 federal brackets (10%–37%) to what remains. If you enter a Form W-4 Step 3 dependents amount, we subtract it from the resulting tax (never below $0), mirroring how Step 3 reduces withholding. Any extra withholding you enter is added on top.</li>
+<li><strong>Social Security.</strong> 6.2% of gross wages, up to the 2026 wage base of $184,500.</li>
+<li><strong>Medicare.</strong> 1.45% of all gross wages, plus the additional 0.9% on wages above $200,000 (the threshold at which employers must begin withholding it).</li>
+<li><strong>State income tax.</strong> Texas, Florida and Washington: $0 — none of them taxes wages (Washington charges two payroll premiums instead — see the next steps). Ohio: we apply the official 2026 annual formula (below) to your income after pre-tax deductions and Ohio's personal exemption. California: we apply the FTB's nine 2026 brackets to your income after pre-tax deductions and the California standard deduction ($5,900 single / $11,800 joint and head of household), subtract the $158-per-exemption credit, and add the 1% Mental Health Services Tax on taxable income over $1,000,000. Illinois: we apply the flat 4.95% rate to your income after pre-tax deductions and the personal exemption allowance ($2,925 per exemption for 2026). Georgia: we apply the flat 4.99% rate to your income after pre-tax deductions and the Georgia standard deduction ($15,000 single / head of household / married filing separately, $30,000 married filing jointly). Arizona: we apply the flat 2.5% rate to your income after pre-tax deductions and the Arizona standard deduction ($16,100 single / married filing separately, $32,200 married filing jointly, $24,150 head of household). Virginia: we apply the four 2026 brackets (2%–5.75%) to your income after pre-tax deductions, the Virginia standard deduction ($8,750 single / $17,500 married filing jointly / $8,750 head of household) and the $930 personal exemption per exemption. North Carolina: we apply the flat 3.99% rate to your income after pre-tax deductions and the North Carolina standard deduction ($12,750 single / married filing separately, $25,500 married filing jointly, $19,125 head of household). New Jersey: we apply the two 2026 rate tables (1.4%–10.75% — seven brackets for single filers, eight for married filing jointly and head of household) to your income after pre-tax deductions and the $1,000 personal exemption per exemption — New Jersey has no standard deduction — and no tax at all when New Jersey gross income is $10,000 or less ($20,000 joint / head of household). Pennsylvania: we apply the flat 3.07% rate to your gross compensation — pre-tax deductions do not reduce it, because 401(k) contributions are taxable compensation in Pennsylvania — plus the 0.07% employee UC deduction and your local EIT rate (1% by default on the Pennsylvania page). New York: we apply the nine 2026 brackets (3.9%–10.9%) to your income after pre-tax deductions and the New York standard deduction ($8,000 single / $16,050 married filing jointly / $11,200 head of household); if you select New York City resident we add the city tax (3.078%–3.876%) on the same taxable income, and if you select Yonkers resident we add a surcharge of 16.75% of the state tax.</li>
+<li><strong>California SDI.</strong> California only: 1.3% of all gross wages, with no cap. SDI is an employee insurance deduction, not an income tax, so it gets its own line in the results.</li>
+<li><strong>Pennsylvania UC.</strong> Pennsylvania only: 0.07% of all gross wages, with no cap. UC is an employee insurance deduction, not an income tax, so it gets its own line in the results.</li>
+<li><strong>New York Paid Family Leave.</strong> New York only: 0.432% of all gross wages, up to the 2026 maximum employee contribution of $411.91. Like California SDI and Pennsylvania UC, it is an employee insurance deduction, not an income tax, so it gets its own line in the results — as do the New York City tax and the Yonkers surcharge when you select those locations.</li>
+<li><strong>WA Cares Fund.</strong> Washington only: 0.58% of all gross wages, with no cap. WA Cares is an employee long-term care insurance premium, not an income tax, so it gets its own line in the results.</li>
+<li><strong>Washington Paid Leave.</strong> Washington only: the employee share of the Paid Family &amp; Medical Leave premium — 71.43% of the 1.13% total premium for 2026, an effective 0.8072% — charged on gross wages up to the $184,500 Social Security cap. Like WA Cares, it is an employee insurance premium, not an income tax, so it gets its own line in the results.</li>
+<li><strong>New Jersey unemployment and workforce.</strong> New Jersey only: 0.425% of gross wages (0.3825% unemployment insurance + 0.0425% workforce development), charged only on the first $44,800 of wages — a maximum of $190.40 a year. Like the premiums above, it is an employee payroll deduction, not an income tax, so it gets its own line in the results.</li>
+<li><strong>New Jersey Temporary Disability Insurance.</strong> New Jersey only: 0.19% of gross wages, on wages up to $171,100 — a maximum of $325.09 a year for 2026. An employee insurance deduction, not an income tax, so it gets its own line in the results.</li>
+<li><strong>New Jersey Family Leave Insurance.</strong> New Jersey only: 0.23% of gross wages, on wages up to $171,100 — a maximum of $393.53 a year for 2026, funded entirely by employees. An employee insurance deduction, not an income tax, so it gets its own line in the results.</li>
+<li><strong>Local tax (Ohio and Pennsylvania pages only).</strong> If you enter a local rate, we apply that flat percentage to your gross wages. Ohio city and school-district rates depend on your exact addresses, so we deliberately do not assume one. On the Pennsylvania page the rate defaults to 1% (the most common combined rate), with presets for Philadelphia (3.735%) and Pittsburgh (3%).</li>
+<li><strong>Net pay.</strong> Gross minus pre-tax deductions, federal tax, Social Security, Medicare, state tax, Pennsylvania UC, New York Paid Family Leave and Washington's WA Cares and Paid Leave premiums where they apply, New Jersey's unemployment, disability and family leave deductions where they apply, any New York City tax or Yonkers surcharge, and any local tax you entered.</li>
+</ul>
+
+<h2>Our sources (all official)</h2>
+<ul class="tight">
+<li><strong>Federal brackets and standard deduction (2026):</strong> <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Revenue Procedure 2025-32</a>, announced in IRS release IR-2025-103 — standard deduction $16,100 single / $32,200 married filing jointly / $24,150 head of household.</li>
+<li><strong>Social Security wage base (2026):</strong> <a href="https://www.ssa.gov/oact/cola/cbb.html">Social Security Administration, Contribution and Benefit Base</a> — $184,500.</li>
+<li><strong>FICA rates and the additional Medicare threshold:</strong> <a href="https://www.irs.gov/taxtopics/tc751">IRS Topic No. 751</a> — 6.2%, 1.45%, and +0.9% on wages over $200,000.</li>
+<li><strong>Ohio (2026):</strong> Ohio Revised Code §5747.02 as amended by House Bill 96, and <a href="https://tax.ohio.gov/">Ohio Department of Taxation</a> guidance (tax.ohio.gov) — first $26,050 of Ohio taxable income at 0%, then $332 + 2.75% of the excess; personal exemptions of $2,400 / $2,150 / $1,900 by income tier under §5747.025.</li>
+<li><strong>Texas and Florida:</strong> no state income tax — Texas Constitution as amended by Proposition 4 (2019); Florida Constitution, Article VII.</li>
+<li><strong>California brackets, standard deduction and exemption credits (2026):</strong> <a href="https://www.ftb.ca.gov/">California Franchise Tax Board (FTB)</a>, Tax News, October 2026 ("2026 Indexing", +3.4% for California inflation) and the 2026 California Tax Rate Schedules (Schedules X, Y and Z) — nine brackets from 1% to 12.3%; standard deduction $5,900 single / $11,800 joint and head of household; personal exemption credit $158 per exemption ($316 joint).</li>
+<li><strong>California SDI (2026):</strong> <a href="https://edd.ca.gov/">California Employment Development Department (EDD)</a>, Contribution Rates and Withholding Schedules — SDI withholding rate 1.3% of all wages; the taxable wage limit was removed by Senate Bill 951 effective January 1, 2024.</li>
+<li><strong>Illinois (2026):</strong> <a href="https://tax.illinois.gov/">Illinois Department of Revenue</a>, Booklet IL-700-T (R-12/25), Illinois Withholding Tax Tables — flat 4.95% rate (unchanged since July 1, 2017); personal exemption allowance $2,925 per exemption (Form IL-W-4, Line 1), not allowed when federal AGI is over $250,000 ($500,000 married filing jointly).</li>
+<li><strong>Georgia (2026):</strong> <a href="https://dor.georgia.gov/">Georgia Department of Revenue</a>, 2026 Employer's Tax Guide (revised September 2026) and 2026 Summary of Enacted Legislation (House Bill 463) — flat 4.99% rate for tax year 2026, retroactive to January 1, 2026 (cut from 5.19%; employers withheld at 5.19% until May 11, 2026); standard deduction $15,000 single / head of household / married filing separately and $30,000 married filing jointly; dependent exemption $5,000 per dependent.</li>
+<li><strong>Pennsylvania (2026):</strong> <a href="https://www.pa.gov/agencies/revenue.html">Pennsylvania Department of Revenue</a>, Employer Withholding — flat 3.07% of compensation (unchanged since 2004), no standard deduction, no personal exemption, no state W-4; <a href="https://www.uc.pa.gov/">Pennsylvania Department of Labor &amp; Industry</a>, Payroll Memo #26-01 (January 13, 2026) — employee UC contribution 0.07% of gross wages, no cap; <a href="https://dced.pa.gov/">Pennsylvania Department of Community &amp; Economic Development</a>, <a href="https://apps.dced.pa.gov/munstats-public/FindLocalTax.aspx">EIT register and address search</a> — local EIT rates by PSD code; <a href="https://www.phila.gov/departments/department-of-revenue/">City of Philadelphia Department of Revenue</a> — Wage Tax 3.735% resident / 3.425% non-resident from July 1, 2026.</li>
+<li><strong>New York (2026):</strong> <a href="https://www.tax.ny.gov/">New York State Department of Taxation and Finance</a>, Publication NYS-50-T-NYS (1/26) and Form IT-2105-I (2026) — nine brackets from 3.9% to 10.9% under Tax Law §601 as amended by Chapter 59 of the Laws of 2025 (the five lowest rates cut by 0.10 point for 2026); standard deduction $8,000 single / $16,050 married filing jointly / $11,200 head of household; Publication NYS-50-T-NYC (1/26) — New York City resident tax 3.078%–3.876%; Publication NYS-50-T-Y (1/26) — Yonkers resident surcharge 16.75% of the state tax; <a href="https://paidfamilyleave.ny.gov/">New York State Paid Family Leave</a> (paidfamilyleave.ny.gov) and the Department of Financial Services 2026 premium-rate decision — employee contribution 0.432% of gross wages, capped at $411.91.</li>
+<li><strong>Washington (2026):</strong> <a href="https://esd.wa.gov/">Washington Employment Security Department</a>, <a href="https://paidleave.wa.gov/">Paid Leave (paidleave.wa.gov)</a>, "Your role and responsibilities" and the Paid Leave premium estimator — total Paid Leave premium 1.13% of gross wages up to the Social Security cap of $184,500, split 71.43% employee / 28.57% employer (employers with 50 or more employees); <a href="https://wacaresfund.wa.gov/">WA Cares Fund</a> (wacaresfund.wa.gov) and ESD — WA Cares premium 0.58% of gross wages, paid by the employee, no wage cap, collected since July 1, 2023, with ESD-approved exemptions for some workers; lifetime benefit $36,500, available from July 2026.</li>
+<li><strong>Arizona (2026):</strong> <a href="https://azdor.gov/">Arizona Department of Revenue</a>, withholding page (azdor.gov) and A.R.S. 43-1011 / 43-1041 — flat 2.5% rate on Arizona taxable income, in force since tax year 2023; standard deduction $16,100 single / married filing separately, $32,200 married filing jointly, $24,150 head of household, indexed in the same manner as the federal deduction; dependent tax credit $125 per dependent under 17 ($25 for older dependents); Form A-4 withholding percentages 0.5%–3.5% of gross pay, default 2.0% if no A-4 is filed.</li>
+<li><strong>Virginia (2026):</strong> <a href="https://www.tax.virginia.gov/">Virginia Department of Taxation</a> (tax.virginia.gov) and Va. Code § 58.1-320 — four brackets 2% / 3% / 5% / 5.75%, unchanged since 1990, the same ladder for every filing status; standard deduction $8,750 single / married filing separately / head of household, $17,500 married filing jointly (Va. Code § 58.1-322.03, as amended — $8,500 was the 2024 amount); personal exemption $930 per exemption ($800 extra for age 65+ / blind); Form VA-4 withholding; reciprocity with DC, Maryland, West Virginia, Pennsylvania and Kentucky.</li>
+<li><strong>North Carolina (2026):</strong> <a href="https://www.ncdor.gov/">North Carolina Department of Revenue</a> (ncdor.gov), Tax Rate Schedules and the 2026 NC-30 withholding booklet, and N.C.G.S. § 105-153.7 / § 105-153.5 — flat 3.99% rate for tax years after 2025 (4.25% in 2025, 4.5% in 2024); standard deduction $12,750 single / married filing separately, $25,500 married filing jointly, $19,125 head of household, unchanged since 2022; child deduction up to $3,000 per qualifying child; Form NC-4 withholding at 4.09% with $2,500 per allowance.</li>
+<li><strong>New Jersey income tax (2026):</strong> <a href="https://www.nj.gov/treasury/taxation/">New Jersey Division of Taxation</a> (nj.gov/taxation), Gross Income Tax rate schedules ("2020 and After") and the 2026 NJ-1040-ES instructions — two progressive tables, 1.4% to 10.75%, unchanged since 2020 and not indexed for inflation; no standard deduction; personal exemption $1,000 per filer ($2,000 joint); dependent exemption $1,500 per dependent; no tax when New Jersey gross income is $10,000 or less ($20,000 joint / head of household); 401(k) deferrals excluded from New Jersey gross income (N.J.S.A. 54A:6-21), while 403(b) and 457(b) contributions, HSA/FSA contributions and Section 125 health premiums are taxed; Form NJ-W4 withholding tables; paydays under N.J.S.A. 34:11-4.2 (at least twice each calendar month).</li>
+<li><strong>New Jersey payroll deductions (2026):</strong> <a href="https://www.nj.gov/labor/">New Jersey Department of Labor &amp; Workforce Development (NJDOL)</a>, Employer Accounts rate information and the <a href="https://www.nj.gov/labor/">Division of Temporary Disability and Family Leave Insurance</a> (nj.gov/labor) — employee unemployment + workforce 0.425% combined on the first $44,800 of wages (maximum $190.40); employee Temporary Disability Insurance 0.19% on wages up to $171,100 (maximum $325.09 — the Department's own figure); employee Family Leave Insurance 0.23% on wages up to $171,100 (maximum $393.53), funded entirely by employees.</li>
+<li><strong>Overtime rules:</strong> <a href="https://www.dol.gov/">US Department of Labor</a>, Fair Labor Standards Act (29 CFR Part 778) for the federal 40-hour / 1.5× rule; <a href="https://www.dir.ca.gov/">California Department of Industrial Relations</a> for California's daily overtime rules and the $16.90 minimum wage for 2026.</li>
+<li><strong>Minimum wage figures on state pages:</strong> <a href="https://www.dol.gov/">US Department of Labor</a> and state agencies — <a href="https://www.floridajobs.org/">Florida Department of Commerce</a> ($15.00 from September 30, 2026) and <a href="https://com.ohio.gov/">Ohio Department of Commerce</a> ($11.00 for 2026) and the <a href="https://labor.illinois.gov/">Illinois Department of Labor</a> ($15.00 statewide; Chicago $17.05 and suburban Cook County $15.40 from July 1, 2026) and the <a href="https://dol.georgia.gov/">Georgia Department of Labor</a> (state minimum $5.15; federal $7.25 applies to almost all workers) and the <a href="https://www.lni.wa.gov/">Washington Department of Labor &amp; Industries</a> ($17.13 for 2026; Seattle $21.30) and the <a href="https://www.azica.gov/">Industrial Commission of Arizona</a> ($15.15 statewide for 2026; Tucson $15.45; Flagstaff $18.35, no tip credit). and the <a href="https://doli.virginia.gov/">Virginia Department of Labor and Industry</a> ($12.77 statewide for 2026; $13.75 from January 1, 2027) and the <a href="https://www.labor.nc.gov/">North Carolina Department of Labor</a> ($7.25 statewide for 2026 — the federal floor, unchanged since 2009) and the <a href="https://www.nj.gov/labor/">New Jersey Department of Labor &amp; Workforce Development</a> ($15.92 statewide for 2026, for most employers).</li>
+</ul>
+
+<h2>Assumptions you should know about</h2>
+<ul class="tight">
+<li><strong>Pre-tax deductions are modelled like a traditional 401(k):</strong> they reduce your federal and state income-tax wages (except in Pennsylvania, where 401(k) contributions are taxable compensation and do not reduce the state tax, UC or local EIT), but not your Social Security/Medicare wages. (Health insurance premiums paid through a cafeteria plan would also reduce FICA wages, so if your pre-tax amount is mostly health premiums, our FICA — and therefore your estimated tax — will be slightly higher than reality.)</li>
+<li><strong>Ohio personal exemptions:</strong> we count one exemption for single and head-of-household filers and two for married filing jointly. Ohio dependent exemptions and credits (such as the joint filing credit) are not modelled.</li>
+<li><strong>Ohio withholding vs. Ohio tax:</strong> employers withhold Ohio tax using separate percentage-method tables and your Form IT-4; we estimate your <em>annual</em> Ohio tax under the annual formula and spread it evenly. The two are reconciled on your Ohio IT 1040.</li>
+<li><strong>California exemption credits:</strong> we count one exemption for single and head-of-household filers and two for married filing jointly, at $158 each, mirroring the Ohio exemption model. California's $491 dependent exemption credit is not modelled. The credit phases out at high incomes, but the FTB had not yet published the 2026 phase-out thresholds when these figures were built (they are expected with the full 2026 forms in late December 2026), so the phase-out is not modelled either — very high earners may owe slightly more California tax than we estimate.</li>
+<li><strong>California SDI:</strong> charged on full gross wages — pre-tax deductions do not reduce it, and there is no wage cap. A small number of employers use an EDD-approved voluntary plan instead of the state plan; if yours does, your deduction may differ slightly.</li>
+<li><strong>Illinois exemptions:</strong> we count one exemption for single and head-of-household filers and two for married filing jointly, at $2,925 each, mirroring the Ohio and California models. Illinois dependent allowances and the $1,000 IL-W-4 Line 2 allowances (age 65 or older, blindness, deductions) are not modelled. The exemption is not allowed at all when federal adjusted gross income is over $250,000 ($500,000 married filing jointly); we apply that cut-off to your income after pre-tax deductions, so very high earners get no exemption in our estimate.</li>
+<li><strong>Georgia standard deduction and dependent exemption:</strong> we subtract the Georgia standard deduction ($15,000 single / head of household / married filing separately, $30,000 married filing jointly) and apply the flat 4.99% rate. The $5,000-per-dependent exemption is not modelled, so workers claiming dependents will see slightly lower real withholding — $249.50 a year less tax per dependent. The 4.99% rate is the tax-year 2026 rate under HB 463; paychecks from before May 11, 2026 were withheld at 5.19%, and the difference is reconciled on the Georgia Form 500.</li>
+<li><strong>Pennsylvania flat tax, UC and local EIT:</strong> we apply the flat 3.07% rate to your gross compensation — pre-tax (401(k)) deductions do not reduce it, because 401(k) contributions are taxable compensation in Pennsylvania. The 0.07% employee UC deduction applies to all gross wages with no cap. Local EIT defaults to 1% (the most common combined rate) with Philadelphia (3.735%) and Pittsburgh (3%) presets; your own rate depends on your PSD code, and your employer withholds the higher of your home and work rates. Reciprocity with Indiana, Maryland, New Jersey, Ohio, Virginia and West Virginia (Form REV-419), tax forgiveness for low-income workers and the Local Services Tax (usually $52 a year) are not modelled.</li>
+<li><strong>New York brackets, city tax and Paid Family Leave:</strong> we apply the 2026 rate schedules to your income after pre-tax deductions and the New York standard deduction, and charge the New York City tax on the same taxable income when you select New York City resident. Not modelled: the $1,000-per-dependent exemption, the benefit recapture (tax computation worksheets) that phases out the lower brackets above $107,650 of New York AGI, the New York City school tax credit, the 0.5% Yonkers non-resident earnings tax, and the statutory disability (DBL) employee contribution (0.5% of wages, maximum $0.60 a week, which many employers pay in full). Paid Family Leave is charged on full gross wages — pre-tax deductions do not reduce it — and stops at the $411.91 annual cap.</li>
+<li><strong>Washington premiums:</strong> we model the standard case — no WA Cares exemption, and the Paid Leave employee share (71.43% of the 1.13% premium, an effective 0.8072%) withheld from the paycheck on wages up to the $184,500 cap. Both premiums are charged on full gross wages, so pre-tax deductions do not reduce them. Not modelled: ESD-approved WA Cares exemptions (private long-term care insurance opt-outs, veterans with a 70% or higher service-connected disability, military spouses, workers living outside Washington, and nonimmigrant visa holders, who are automatically exempt from 2026), employers who pay some or all of an employee's premium, the small workers' compensation (L&amp;I) medical aid deduction some employers share with employees, and Seattle's employer-paid payroll expense tax, which never comes out of employee pay.</li>
+<li><strong>Arizona flat tax, dependent credit and Form A-4:</strong> we subtract the Arizona standard deduction ($16,100 single / married filing separately, $32,200 married filing jointly, $24,150 head of household) and apply the flat 2.5% rate, which has been in force since tax year 2023. The $125-per-dependent tax credit ($25 for dependents 17 or older) is not modelled, so workers claiming dependents will see slightly lower real tax — $125 a year less per dependent under 17. The 2026 charitable increase to the standard deduction (actual gifts added, capped at $1,000 single / $2,000 joint) is not modelled either — it is worth at most $25 a year for a single filer. Form A-4 withholding is a flat percentage of gross pay (0.5%–3.5%, default 2.0%) chosen by the worker; we estimate the actual annual liability instead, so a single pay stub will usually show a different Arizona amount than this estimate, and the difference is reconciled on the Arizona Form 140.</li>
+<li><strong>Virginia brackets, exemptions, Form VA-4 and reciprocity:</strong> we subtract the Virginia standard deduction ($8,750 single / married filing separately / head of household, $17,500 married filing jointly) and $930 per personal exemption (one for single and head of household, two for married filing jointly), then apply the four brackets (2% / 3% / 5% / 5.75%) — the same ladder for every filing status. Dependent exemptions ($930 each) and the age 65+ / blind exemptions ($800 each, plus the age deduction of up to $12,000) are not modelled. Form VA-4 withholding gives every job only the $8,750 deduction, so a married couple filing jointly usually has more withheld than the return liability — about $503 a year on a $65,000 salary — refunded on Form 760; we estimate the actual annual liability instead. Virginia has income-tax reciprocity with DC, Maryland, West Virginia, Pennsylvania and Kentucky — residents of those states working in Virginia generally do not pay Virginia tax; this calculator assumes a Virginia resident. Bonus withholding at a flat 5.75% is a withholding choice, not the annual liability.</li>
+<li><strong>North Carolina flat tax, child deduction and Form NC-4:</strong> we subtract the North Carolina standard deduction ($12,750 single / married filing separately, $25,500 married filing jointly, $19,125 head of household) and apply the flat 3.99% rate. The child deduction — up to $3,000 for each child who qualifies for the federal Child Tax Credit, phased down as income rises — is not modelled, so parents will owe a little less than this estimate (up to about $120 a year per child). Form NC-4 withholding runs at 4.09% — the 3.99% rate plus a 0.10-point cushion — on wages minus the standard deduction and $2,500 per allowance claimed, so at zero allowances a $65,000 single filer has about $2,137 withheld against a $2,084.78 liability, and the difference comes back on Form D-400; we estimate the actual annual liability instead. North Carolina has not adopted the 2025–2028 federal deductions for tips and overtime premium pay, so tips and overtime are taxed in full here. North Carolina itemized deductions are limited to a few categories (such as mortgage interest and real estate taxes); our estimate assumes the standard deduction.</li>
+<li><strong>New Jersey tables, exemptions, NJ-W4 and the 401(k) split:</strong> we apply the two 2026 rate tables to your income after pre-tax deductions and the $1,000 personal exemption per exemption (one for single and head of household, two for married filing jointly); New Jersey has no standard deduction. The $1,500-per-dependent exemption (+$1,000 per dependent in college), the extra $1,000 exemptions for age 65+ and blindness, and the $6,000 veteran exemption are not modelled, so workers claiming them will owe less than this estimate. No New Jersey tax is charged when New Jersey gross income is $10,000 or less ($20,000 joint / head of household) — we do apply that floor. Our pre-tax input is modelled as a 401(k), which New Jersey excludes from gross income; 403(b) and 457(b) contributions, HSA/FSA contributions and Section 125 health premiums are taxed by New Jersey, so workers saving through those plans will owe a little more New Jersey tax than we estimate. Form NJ-W4 withholding runs on tables, not a single percentage, so a single pay stub will usually show a different New Jersey amount than this estimate; we estimate the actual annual liability (Form NJ-1040) instead. New Jersey has not adopted the 2025–2028 federal deductions for tips and overtime premium pay, so tips and overtime are taxed in full here. The TDI and FLI rates are set fresh every January (0.23% and 0.33% in 2025; 0.19% and 0.23% in 2026).</li>
+<li><strong>Not modelled:</strong> tax credits (other than the W-4 Step 3 amount you enter), itemized deductions, bonuses at supplemental rates, garnishments, post-tax deductions, multiple jobs, and mid-year changes. Social Security is also spread evenly across the year rather than stopping in the paycheck where you cross the cap.</li>
+</ul>
+
+<h2>The overtime calculator</h2>
+<p>Our <a href="/overtime-calculator">overtime calculator</a> does the gross math directly: regular hours × your hourly rate, plus overtime hours × your rate × the multiplier you choose (1.5× or 2×), shown per week, per bi-weekly paycheck (two workweeks) and per year (52 workweeks). If you turn on its take-home estimate, it annualizes that weekly gross and runs it through exactly the same engine described above — bi-weekly paychecks, standard deductions only, no deductions or credits — so treat the net figures as the same kind of estimate as the paycheck calculators, not as withholding advice. California's daily overtime rules (1.5× after 8 hours in a day, 2× after 12) are explained on the overtime page itself; the calculator takes your overtime hours as given rather than re-deriving them from a daily schedule.</p>
+
+<h2>The CD calculator</h2>
+<p>Our <a href="/cd-calculator">CD calculator</a> uses the standard compound interest formula A = P(1 + r/n)<sup>nt</sup>, where P is the deposit, r the annual rate, n the number of compounding periods a year and t the term in years. The rate semantics follow the usual convention: if you choose annual compounding, the rate you enter is treated as the APY; for semiannual, quarterly, monthly or daily compounding it is treated as the APR, and we convert it to the equivalent APY, (1 + r/n)<sup>n</sup> − 1, which is shown in the results. Continuous compounding uses A = Pe<sup>rt</sup> and an APY of e<sup>r</sup> − 1. Balances are computed in full precision and rounded to the cent only for display, and the year-by-year and month-by-month accumulation schedules are valued from the same formula at each anniversary and month-end. If you enter a marginal tax rate, we subtract that percentage of the interest earned to show an after-tax interest figure and after-tax end balance; CD interest is taxed as ordinary income in the year it is earned, but your real liability depends on your full tax situation, so treat the after-tax figures as estimates like everything else here. Early withdrawal penalties are not modelled — the calculator assumes the CD is held to maturity.</p>
+
+<h2>Update cycle</h2>
+<p>Tax tables change every year. We rebuild this site's single tax-data file every <strong>January</strong> with the new year's IRS, SSA and state figures, and we correct it sooner whenever an official source changes mid-year (as happened in Ohio in 2026, when new withholding guidance took effect during the year). Every calculator page states the tax year it uses. If you spot a figure that disagrees with an official source, please <a href="/contact">tell us</a> — corrections are our highest priority.</p>
+<p class="small">This page describes an estimation method, not tax advice. See our <a href="/disclaimer">Disclaimer</a>.</p>
+</div>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Paycheck Calculator — Take-Home Pay (2026)</title>
+<meta name="description" content="Free California paycheck calculator for 2026. Estimate take-home pay after federal tax, California state tax and the 1.3% CA SDI deduction, in seconds.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator/california">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "California Paycheck Calculator",
+  "url": "https://paycheckscalculators.com/paycheck-calculator/california",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free paycheck calculator for California workers. Estimate take-home pay after federal income tax, FICA, California state income tax and CA SDI using 2026 tax tables."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "California Paycheck Calculator", "item": "https://paycheckscalculators.com/paycheck-calculator/california" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What taxes are taken out of a California paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), California state income tax under the FTB's nine brackets (1% to 12.3%), and CA SDI at 1.3% of all wages. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CA SDI, and why is it taken out of my paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CA SDI is California State Disability Insurance, an employee-paid program run by the EDD that funds short-term disability and Paid Family Leave benefits. In 2026 it takes 1.3% of all your wages, with no cap — the old wage ceiling was removed on January 1, 2024. It usually appears on your pay stub as CASDI. It is a payroll deduction, not an income tax, which is why this calculator shows it on its own line." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the California income tax brackets for 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "California has nine brackets from 1% to 12.3%. For a single filer in 2026, taxable income is taxed at 1% up to $11,456, 2% up to $27,157, 4% up to $42,861, 6% up to $59,498, 8% up to $75,197 and 9.3% up to $384,109, with 10.3%, 11.3% and 12.3% above that. Taxable income over $1,000,000 also pays an extra 1% Mental Health Services Tax. The brackets are adjusted for California inflation every year." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does California have city or local income taxes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No general city income tax is withheld from wages anywhere in California — unlike Ohio or New York City. Some cities, such as San Francisco, tax employers on payroll or gross receipts, but that money is not taken out of your paycheck. On a California pay stub, the state lines are California income tax and CA SDI, and that is all." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a California paycheck so much smaller than a Texas paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two California-only deductions: the state income tax and CA SDI. On a $75,000 salary, a single California worker takes home about $57,952 a year in 2026, versus about $61,593 in Texas — a difference of roughly $3,640, made up of $2,665 of California income tax and $975 of SDI. Federal tax and FICA are identical in both states." }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california" class="active">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › California Paycheck Calculator</p>
+<h1>California Paycheck Calculator</h1>
+<p class="lede">If you are searching for a <strong>paycheck calculator for California</strong>, you need one that handles the two deductions most calculators get wrong: California's own income tax — nine brackets from 1% to 12.3%, with a small standard deduction — and <strong>CA SDI</strong>, the 1.3% disability deduction that comes out of every California paycheck. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA, state tax and SDI.</p>
+
+<section class="calculator" id="paycheck-calculator" data-state="CA" data-lock-state="true" aria-label="California paycheck calculator">
+  <div class="calc-grid">
+    <form id="calc-form" novalidate>
+      <div class="locked-note">State is set to <strong>California</strong> on this page. Need a different state? Try the <a href="/paycheck-calculator/texas">Texas</a>, <a href="/paycheck-calculator/ohio">Ohio</a> , <a href="/paycheck-calculator/florida">Florida</a> or <a href="/paycheck-calculator/illinois">Illinois</a> or <a href="/paycheck-calculator/georgia">Georgia</a> or <a href="/paycheck-calculator/pennsylvania">Pennsylvania</a> or <a href="/paycheck-calculator/new-york">New York</a> or <a href="/paycheck-calculator/washington">Washington</a> or <a href="/paycheck-calculator/arizona">Arizona</a> or <a href="/paycheck-calculator/virginia">Virginia</a> or <a href="/paycheck-calculator/north-carolina">North Carolina</a> or <a href="/paycheck-calculator/new-jersey">New Jersey</a> calculator.</div>
+      <div class="field">
+        <label for="calc-state">State</label>
+        <select id="calc-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA" selected>California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA">Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA">Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option></select>
+      </div>
+      <div class="field">
+        <label for="calc-pay-type">How are you paid?</label>
+        <select id="calc-pay-type">
+          <option value="salary" selected>Salary</option>
+          <option value="hourly">Hourly wage</option>
+        </select>
+      </div>
+      <div id="salary-fields">
+        <div class="input-row">
+          <div class="field"><label for="calc-salary">Salary amount ($)</label><input type="number" id="calc-salary" value="75000" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-salary-basis">Salary is</label><select id="calc-salary-basis"><option value="annual" selected>Per year</option><option value="perPeriod">Per paycheck</option></select></div>
+        </div>
+      </div>
+      <div id="hourly-fields" style="display:none">
+        <div class="input-row">
+          <div class="field"><label for="calc-hourly-rate">Hourly rate ($)</label><input type="number" id="calc-hourly-rate" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-hours">Hours per week</label><input type="number" id="calc-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-frequency">Pay frequency</label>
+        <select id="calc-frequency">
+          <option value="weekly">Weekly (52 paychecks)</option>
+          <option value="biweekly" selected>Bi-weekly — every 2 weeks (26)</option>
+          <option value="semimonthly">Semi-monthly — twice a month (24)</option>
+          <option value="monthly">Monthly (12)</option>
+          <option value="annual">Annual (1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-filing">Filing status</label>
+        <select id="calc-filing">
+          <option value="single" selected>Single</option>
+          <option value="married">Married filing jointly</option>
+          <option value="head">Head of household</option>
+        </select>
+      </div>
+      <div class="field" id="location-row" style="display:none">
+        <label for="calc-location">Where do you live? (New York only)</label>
+        <select id="calc-location">
+          <option value="outside" selected>Outside New York City</option>
+          <option value="nyc">New York City resident</option>
+          <option value="yonkers">Yonkers resident</option>
+        </select>
+        <div class="hint">Only applies when your state is New York: New York City residents pay the city income tax on top of state tax, and Yonkers residents pay a surcharge of 16.75% of their state tax.</div>
+      </div>
+      <div class="field" id="local-row" style="display:none">
+        <label for="calc-local-rate">Local income tax rate % (optional)</label>
+        <input type="number" id="calc-local-rate" value="0" min="0" step="any" inputmode="decimal">
+        <div class="hint">California has no local income tax — leave this at 0.</div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced options (W-4 and deductions)</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="calc-dependents">Dependents amount — Form W-4 Step 3 ($ per year)</label>
+          <input type="number" id="calc-dependents" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">The annual amount from Step 3 of your federal W-4 (for example $2,000 per qualifying child under 17). It reduces your federal tax in this estimate. California uses its own form, the DE 4, for state withholding.</div>
+        </div>
+        <div class="field">
+          <label for="calc-pretax">Pre-tax deductions ($ per paycheck)</label>
+          <input type="number" id="calc-pretax" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Traditional 401(k), HSA and similar. Modelled like a 401(k): they lower income tax but not Social Security/Medicare tax. CA SDI still applies to your full wages.</div>
+        </div>
+        <div class="field">
+          <label for="calc-extra-withholding">Extra withholding ($ per paycheck)</label>
+          <input type="number" id="calc-extra-withholding" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Any extra amount from Step 4(c) of your W-4. Added to your federal tax.</div>
+        </div>
+      </details>
+      <button class="calc-btn" id="calc-btn" type="button">Calculate my take-home pay</button>
+      <p class="small">Uses 2026 tax tables. Results update automatically as you type.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your estimated take-home pay in California</h2>
+      <div class="net-big" id="res-net-period">$2,228.94</div>
+      <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$57,952.38 per year</span></div>
+      <div class="bar" role="img" aria-label="Breakdown of gross pay">
+        <div id="bar-net" title="Take-home: $57,952.38 (77.3%)" style="background:var(--net);width:77.26984%"></div>
+        <div id="bar-fed" title="Federal tax: $7,670.00 (10.2%)" style="background:var(--fed);width:10.226666666666667%"></div>
+        <div id="bar-ss" title="Social Security: $4,650.00 (6.2%)" style="background:var(--ss);width:6.2%"></div>
+        <div id="bar-med" title="Medicare: $1,087.50 (1.5%)" style="background:var(--med);width:1.4500000000000002%"></div>
+        <div id="bar-state" title="State/local tax: $3,640.12 (4.9%)" style="background:var(--state);width:4.853493333333333%"></div>
+        <div id="bar-pretax" title="Pre-tax deductions: $0.00 (0.0%)" style="background:var(--pretax);width:0%"></div>
+      </div>
+      <div class="bar-legend" id="bar-legend"><span>Take-home 77.3%</span><span>Federal tax 10.2%</span><span>Social Security 6.2%</span><span>Medicare 1.5%</span><span>State/local tax 4.9%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,884.62</td><td>$75,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$-0.00</td><td>$-0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$295.00</td><td>−$7,670.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$178.85</td><td>−$4,650.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$41.83</td><td>−$1,087.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>−$102.50</td><td>−$2,665.12</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>California SDI (1.3%)</td><td>−$37.50</td><td>−$975.00</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$2,228.94</td><td>$57,952.38</td></tr></tbody></table>
+      <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">The two California deductions other calculators miss</h2>
+<p>A California pay stub has <strong>two state lines</strong>, and they behave very differently. The first is the California income tax, run by the Franchise Tax Board (FTB). It uses <strong>nine brackets from 1% to 12.3%</strong> — the highest state rates in the country — and a standard deduction of just <strong>$5,900</strong> for single filers in 2026 ($11,800 for married filing jointly and head of household), barely a third of the federal one. That small deduction is why California tax bites earlier than people expect: on a $75,000 salary, a single filer owes about <strong>$2,665 a year</strong> of California income tax, an effective rate of about 3.6%, even though their marginal bracket is 8%.</p>
+<p>The second line is <strong>CA SDI — State Disability Insurance</strong>. It is not an income tax at all: it is an employee-paid insurance premium, run by the EDD, that funds short-term disability benefits and Paid Family Leave. For 2026 the rate is <strong>1.3% of all wages, with no cap</strong> — the old wage ceiling was abolished on January 1, 2024, so even very high earners pay it on every dollar. On that same $75,000 salary, SDI quietly takes another <strong>$975 a year</strong> ($37.50 per bi-weekly paycheck). Many national paycheck calculators ignore SDI entirely, which is why their California estimates come out too high. This calculator shows SDI on its own line, exactly like your pay stub does.</p>
+<p>Add the two together and California's state layer costs a single filer on $75,000 roughly <strong>$3,640 a year</strong> compared with Texas — that is the whole difference between the two states' take-home pay at that salary, because federal tax and FICA are identical. One thing California does <em>not</em> have, despite what many people assume: there is <strong>no city or county income tax</strong> withheld from wages anywhere in the state. San Francisco and a few other cities tax employers on their payroll or gross receipts, but that money never comes out of your check.</p>
+</div>
+
+<h2>California income tax brackets for 2026</h2>
+<p>The FTB adjusts every threshold for California inflation each year — for 2026 they rose 3.4%. These are the 2026 brackets for a <strong>single filer</strong>, applied to taxable income (your pay after pre-tax deductions and the $5,900 standard deduction):</p>
+<table class="data">
+<thead><tr><th>Taxable income</th><th>Marginal rate</th></tr></thead>
+<tbody>
+<tr><td>$0 – $11,456</td><td>1%</td></tr>
+<tr><td>$11,456 – $27,157</td><td>2%</td></tr>
+<tr><td>$27,157 – $42,861</td><td>4%</td></tr>
+<tr><td>$42,861 – $59,498</td><td>6%</td></tr>
+<tr><td>$59,498 – $75,197</td><td>8%</td></tr>
+<tr><td>$75,197 – $384,109</td><td>9.3%</td></tr>
+<tr><td>$384,109 – $460,927</td><td>10.3%</td></tr>
+<tr><td>$460,927 – $768,213</td><td>11.3%</td></tr>
+<tr><td>Over $768,213</td><td>12.3%</td></tr>
+</tbody>
+</table>
+<p>Married filing jointly thresholds are exactly double the single ones, and head-of-household thresholds are wider than single at the bottom. On top of the table, taxable income over <strong>$1,000,000</strong> pays an extra <strong>1% Mental Health Services Tax</strong> (now also called the Behavioral Health Services Tax) for every filing status — this calculator includes it. California also taxes capital gains as ordinary income, with no lower rate, though that does not affect a wage paycheck.</p>
+<p><strong>Credits, not exemptions.</strong> California has no personal exemption <em>deduction</em>. Instead, after your tax is figured, you subtract an <strong>exemption credit</strong>: <strong>$158</strong> for single and head-of-household filers in 2026, <strong>$316</strong> for married filing jointly, plus $491 per dependent (this estimator covers the personal credit; dependent credits are not modelled). At high incomes the credit phases out — the FTB publishes the phase-out thresholds with its full forms in late December — so very high earners may owe slightly more than this estimate.</p>
+
+<h2>California take-home pay examples (2026)</h2>
+<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<table class="data">
+<thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax &amp; SDI per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>$50,000</td><td>$1,923.08</td><td>$356.46</td><td><strong>$1,566.61</strong></td><td>$40,731.92</td></tr>
+<tr><td>$75,000</td><td>$2,884.62</td><td>$655.68</td><td><strong>$2,228.94</strong></td><td>$57,952.38</td></tr>
+<tr><td>$100,000</td><td>$3,846.15</td><td>$1,039.65</td><td><strong>$2,806.51</strong></td><td>$72,969.14</td></tr>
+</tbody>
+</table>
+<p class="small">"Total tax &amp; SDI" is federal income tax + Social Security + Medicare + California income tax + CA SDI. On $75,000, the California-only part is $102.50 of state tax and $37.50 of SDI per paycheck.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">How pay works in California</h2>
+<p><strong>Minimum wage and overtime.</strong> California's minimum wage is <strong>$16.90 per hour</strong> in 2026 for all employers (many cities, and fast-food and healthcare employers, are higher). California is also stricter than federal law on overtime: you earn 1.5× pay after <strong>8 hours in a day</strong> as well as after 40 in a week, and 2× pay after 12 hours in a day. Our <a href="/overtime-calculator">overtime calculator</a> walks through the math, including the California daily rules.</p>
+<p><strong>Two withholding forms.</strong> Starting a job in California means two forms, not one: the federal Form W-4 <em>and</em> California's own Form DE 4, which is where your state withholding allowances live. If you never file a DE 4, your employer must withhold state tax as if you were single with zero allowances — the highest setting — which is a common reason a California paycheck looks smaller than expected in the first months of a job.</p>
+<p><strong>Paydays.</strong> Under California Labor Code §204, most wages must be paid at least twice a month, on set paydays: work done between the 1st and 15th must be paid by the 26th, and work done between the 16th and month-end by the 10th of the next month. Final pay rules are the strictest in the country — if you are fired, your last check, including unused vacation, is due immediately on your last day; if you quit with 72 hours' notice, it is due on your last day too. Employers must also give you an itemized wage statement showing every deduction, including the CASDI line — worth checking against this calculator if a number ever looks off.</p>
+</div>
+
+<h2>Frequently asked questions about California paychecks</h2>
+<div class="faq">
+<details><summary>What taxes are taken out of a California paycheck?</summary><p>Four things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), California state income tax under the FTB's nine brackets (1% to 12.3%), and CA SDI at 1.3% of all wages. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those.</p></details>
+<details><summary>What is CA SDI, and why is it taken out of my paycheck?</summary><p>CA SDI is California State Disability Insurance, an employee-paid program run by the EDD that funds short-term disability and Paid Family Leave benefits. In 2026 it takes 1.3% of all your wages, with no cap — the old wage ceiling was removed on January 1, 2024. It usually appears on your pay stub as CASDI. It is a payroll deduction, not an income tax, which is why this calculator shows it on its own line.</p></details>
+<details><summary>What are the California income tax brackets for 2026?</summary><p>California has nine brackets from 1% to 12.3%. For a single filer in 2026, taxable income is taxed at 1% up to $11,456, 2% up to $27,157, 4% up to $42,861, 6% up to $59,498, 8% up to $75,197 and 9.3% up to $384,109, with 10.3%, 11.3% and 12.3% above that. Taxable income over $1,000,000 also pays an extra 1% Mental Health Services Tax. The brackets are adjusted for California inflation every year.</p></details>
+<details><summary>Does California have city or local income taxes?</summary><p>No general city income tax is withheld from wages anywhere in California — unlike Ohio or New York City. Some cities, such as San Francisco, tax employers on payroll or gross receipts, but that money is not taken out of your paycheck. On a California pay stub, the state lines are California income tax and CA SDI, and that is all.</p></details>
+<details><summary>Why is a California paycheck so much smaller than a Texas paycheck?</summary><p>Two California-only deductions: the state income tax and CA SDI. On a $75,000 salary, a single California worker takes home about $57,952 a year in 2026, versus about $61,593 in Texas — a difference of roughly $3,640, made up of $2,665 of California income tax and $975 of SDI. Federal tax and FICA are identical in both states.</p></details>
+</div>
+
+<h2>Other calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax and no SDI — see how much bigger the same salary's paycheck is in Texas.</p></a>
+  <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare California with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with a California one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare California with Illinois' single flat rate of 4.95% — no brackets, and no SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Georgia's flat 4.99% state tax with a $15,000 standard deduction ($30,000 joint) — see your Georgia take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania's flat 3.07% state tax, the 0.07% employee UC deduction and a local EIT that depends on your address — see your Pennsylvania take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York's nine 2026 brackets (3.9% to 10.9%) with this year's rate cut, the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — including California's daily overtime rules.</p></a>
+</div>
+
+<h2>Sources</h2>
+<p>The 2026 tax figures on this page are checked against these official sources:</p>
+<ul class="tight">
+<li><a href="https://www.irs.gov/individuals/employees/tax-withholding">IRS — Tax Withholding</a></li>
+<li><a href="https://www.ftb.ca.gov/">California Franchise Tax Board</a></li>
+<li><a href="https://edd.ca.gov/">California Employment Development Department (SDI)</a></li>
+</ul>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+</body>
+</html>

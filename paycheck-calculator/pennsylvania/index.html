@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pennsylvania Paycheck Calculator — Take-Home Pay (2026)</title>
+<meta name="description" content="Free Pennsylvania paycheck calculator for 2026: take-home pay after federal tax, the flat 3.07% state tax, 0.07% UC and your local earned income tax.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator/pennsylvania">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pennsylvania Paycheck Calculator",
+  "url": "https://paycheckscalculators.com/paycheck-calculator/pennsylvania",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free paycheck calculator for Pennsylvania workers. Estimate take-home pay after federal income tax, FICA, Pennsylvania's flat 3.07% state income tax, the 0.07% employee UC deduction and local earned income tax using 2026 tax tables."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Pennsylvania Paycheck Calculator", "item": "https://paycheckscalculators.com/paycheck-calculator/pennsylvania" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What taxes are taken out of a Pennsylvania paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Five things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Pennsylvania state income tax at a flat 3.07% of your pay, employee UC at 0.07% of all gross wages, and your local earned income tax — 1% for most workers, 3% in Pittsburgh, and Philadelphia's 3.735% Wage Tax. Your own deductions, such as 401(k) contributions, come out on top of those — but remember that 401(k) money is still taxed by Pennsylvania." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Pennsylvania state income tax rate for 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A flat 3.07% for everyone, on every dollar of compensation, unchanged since 2004. There is no standard deduction, no personal exemption and no state W-4 form — the tax is simply 3.07% of your pay. On a $65,000 salary that is $1,995.50 a year, $76.75 per bi-weekly paycheck." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the local earned income tax (EIT), and how do I find my rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under Act 32 of 2008, your municipality and school district each set a rate, and the combined rate is tied to your address through a six-digit PSD code. The most common combined rate is 1%; Pittsburgh is 3%, Reading 3.6%, Scranton 3.4%, Allentown 1.975%, Erie 1.65%, Harrisburg 2% and Bethlehem 1%. Look yours up by address in the DCED address search tool, or read it off your W-2 — your employer must withhold the higher of your home and work rates. Philadelphia is outside Act 32: it charges a Wage Tax of 3.735% for residents and 3.425% for non-residents from July 1, 2026." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my 401(k) taxable in Pennsylvania?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pennsylvania is one of the few states where 401(k) and other IRC 401 plan contributions are taxable compensation for state tax purposes. Your deferrals still lower your federal income tax, and they do not lower your Social Security or Medicare tax either — but they do not lower your Pennsylvania tax, your UC or your local EIT. On a $65,000 salary, putting $200 a paycheck into your 401(k) cuts your federal tax from $5,620 a year to $4,996, while your Pennsylvania tax stays $1,995.50." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a Pennsylvania paycheck smaller than a Texas paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three lines: the Pennsylvania income tax, UC and local EIT. On a $65,000 salary, a single Pennsylvania worker takes home about $51,717 a year in 2026, versus about $54,408 in Texas — a difference of $2,691, made up of $1,995.50 of state tax, $45.50 of UC and $650 of local tax at the 1% default. Federal tax and FICA are identical in both states." }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" class="active">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › Pennsylvania Paycheck Calculator</p>
+<h1>Pennsylvania Paycheck Calculator</h1>
+<p class="lede">If you are searching for a <strong>pennsylvania paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator pennsylvania</strong> — you need one that handles the three lines most calculators get wrong: Pennsylvania's <strong>flat 3.07% state income tax</strong>, the <strong>0.07% employee UC deduction</strong>, and the <strong>local earned income tax</strong> that depends on your address. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA, Pennsylvania tax, UC and local tax.</p>
+
+<section class="calculator" id="paycheck-calculator" data-state="PA" data-lock-state="true" aria-label="Pennsylvania paycheck calculator">
+  <div class="calc-grid">
+    <form id="calc-form" novalidate>
+      <div class="locked-note">State is set to <strong>Pennsylvania</strong> on this page. Need a different state? Try the <a href="/paycheck-calculator/texas">Texas</a>, <a href="/paycheck-calculator/florida">Florida</a>, <a href="/paycheck-calculator/ohio">Ohio</a>, <a href="/paycheck-calculator/california">California</a>, <a href="/paycheck-calculator/illinois">Illinois</a> or <a href="/paycheck-calculator/georgia">Georgia</a> or <a href="/paycheck-calculator/pennsylvania">Pennsylvania</a> or <a href="/paycheck-calculator/new-york">New York</a> or <a href="/paycheck-calculator/washington">Washington</a> or <a href="/paycheck-calculator/arizona">Arizona</a> or <a href="/paycheck-calculator/virginia">Virginia</a> or <a href="/paycheck-calculator/north-carolina">North Carolina</a> or <a href="/paycheck-calculator/new-jersey">New Jersey</a> calculator.</div>
+      <div class="field">
+        <label for="calc-state">State</label>
+        <select id="calc-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA">California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA" selected>Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA">Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option></select>
+      </div>
+      <div class="field">
+        <label for="calc-pay-type">How are you paid?</label>
+        <select id="calc-pay-type">
+          <option value="salary" selected>Salary</option>
+          <option value="hourly">Hourly wage</option>
+        </select>
+      </div>
+      <div id="salary-fields">
+        <div class="input-row">
+          <div class="field"><label for="calc-salary">Salary amount ($)</label><input type="number" id="calc-salary" value="65000" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-salary-basis">Salary is</label><select id="calc-salary-basis"><option value="annual" selected>Per year</option><option value="perPeriod">Per paycheck</option></select></div>
+        </div>
+      </div>
+      <div id="hourly-fields" style="display:none">
+        <div class="input-row">
+          <div class="field"><label for="calc-hourly-rate">Hourly rate ($)</label><input type="number" id="calc-hourly-rate" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-hours">Hours per week</label><input type="number" id="calc-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-frequency">Pay frequency</label>
+        <select id="calc-frequency">
+          <option value="weekly">Weekly (52 paychecks)</option>
+          <option value="biweekly" selected>Bi-weekly — every 2 weeks (26)</option>
+          <option value="semimonthly">Semi-monthly — twice a month (24)</option>
+          <option value="monthly">Monthly (12)</option>
+          <option value="annual">Annual (1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-filing">Filing status</label>
+        <select id="calc-filing">
+          <option value="single" selected>Single</option>
+          <option value="married">Married filing jointly</option>
+          <option value="head">Head of household</option>
+        </select>
+      </div>
+      <div class="field" id="location-row" style="display:none">
+        <label for="calc-location">Where do you live? (New York only)</label>
+        <select id="calc-location">
+          <option value="outside" selected>Outside New York City</option>
+          <option value="nyc">New York City resident</option>
+          <option value="yonkers">Yonkers resident</option>
+        </select>
+        <div class="hint">Only applies when your state is New York: New York City residents pay the city income tax on top of state tax, and Yonkers residents pay a surcharge of 16.75% of their state tax.</div>
+      </div>
+      <div class="field" id="local-row">
+        <label for="calc-local-rate">Local income tax (EIT) rate %</label>
+        <input type="number" id="calc-local-rate" value="1" min="0" step="any" inputmode="decimal">
+        <div class="hint">Most Pennsylvania workers pay a combined local rate of 1% (the default here). Philadelphia charges a 3.735% Wage Tax and Pittsburgh 3% — tap a preset or type your own rate. Look yours up by address in the <a href="https://apps.dced.pa.gov/munstats-public/FindLocalTax.aspx">DCED address search</a> (your PSD code and rate).</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" data-local-preset="1" style="padding:6px 10px;border:1.5px solid #0b6b3a;border-radius:8px;background:#e7f3ec;color:#084f2b;font-weight:600;cursor:pointer;font-size:.88rem">Most PA cities: 1%</button>
+          <button type="button" data-local-preset="3.735" style="padding:6px 10px;border:1.5px solid #0b6b3a;border-radius:8px;background:#e7f3ec;color:#084f2b;font-weight:600;cursor:pointer;font-size:.88rem">Philadelphia: 3.735%</button>
+          <button type="button" data-local-preset="3" style="padding:6px 10px;border:1.5px solid #0b6b3a;border-radius:8px;background:#e7f3ec;color:#084f2b;font-weight:600;cursor:pointer;font-size:.88rem">Pittsburgh: 3%</button>
+        </div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced options (W-4 and deductions)</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="calc-dependents">Dependents amount — Form W-4 Step 3 ($ per year)</label>
+          <input type="number" id="calc-dependents" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">The annual amount from Step 3 of your federal W-4 (for example $2,000 per qualifying child under 17). It reduces your federal tax in this estimate. Pennsylvania has no state W-4 — the state tax is a flat 3.07% with no allowances.</div>
+        </div>
+        <div class="field">
+          <label for="calc-pretax">Pre-tax deductions ($ per paycheck)</label>
+          <input type="number" id="calc-pretax" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Traditional 401(k), HSA and similar. Modelled like a 401(k): they lower your federal income tax only. In Pennsylvania, 401(k) contributions are still taxable for state tax, UC and local tax. They do not lower Social Security/Medicare tax either.</div>
+        </div>
+        <div class="field">
+          <label for="calc-extra-withholding">Extra withholding ($ per paycheck)</label>
+          <input type="number" id="calc-extra-withholding" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Any extra amount from Step 4(c) of your W-4. Added to your federal tax.</div>
+        </div>
+      </details>
+      <button class="calc-btn" id="calc-btn" type="button">Calculate my take-home pay</button>
+      <p class="small">Uses 2026 tax tables. Results update automatically as you type.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your estimated take-home pay in Pennsylvania</h2>
+      <div class="net-big" id="res-net-period">$1,989.10</div>
+      <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$51,716.50 per year</span></div>
+      <div class="bar" role="img" aria-label="Breakdown of gross pay">
+        <div id="bar-net" title="Take-home: $51,716.50 (79.6%)" style="background:var(--net);width:79.56384615384616%"></div>
+        <div id="bar-fed" title="Federal tax: $5,620.00 (8.6%)" style="background:var(--fed);width:8.646153846153846%"></div>
+        <div id="bar-ss" title="Social Security: $4,030.00 (6.2%)" style="background:var(--ss);width:6.2%"></div>
+        <div id="bar-med" title="Medicare: $942.50 (1.5%)" style="background:var(--med);width:1.4500000000000002%"></div>
+        <div id="bar-state" title="State/local tax: $2,691.00 (4.1%)" style="background:var(--state);width:4.14%"></div>
+        <div id="bar-pretax" title="Pre-tax deductions: $0.00 (0.0%)" style="background:var(--pretax);width:0%"></div>
+      </div>
+      <div class="bar-legend" id="bar-legend"><span>Take-home 79.6%</span><span>Federal tax 8.6%</span><span>Social Security 6.2%</span><span>Medicare 1.5%</span><span>State/local tax 4.1%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,500.00</td><td>$65,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$-0.00</td><td>$-0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$216.15</td><td>−$5,620.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$155.00</td><td>−$4,030.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$36.25</td><td>−$942.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>−$76.75</td><td>−$1,995.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>Pennsylvania UC (0.07%)</td><td>−$1.75</td><td>−$45.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--local)"></span>Local income tax (your rate)</td><td>−$25.00</td><td>−$650.00</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$1,989.10</td><td>$51,716.50</td></tr></tbody></table>
+      <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">One flat rate, no deductions — and a local tax that changes everything</h2>
+<p>Pennsylvania is the only state on this site where the state income tax is this simple to describe — and the hardest to get right in practice. The rate is a single flat <strong>3.07% of compensation</strong>, unchanged since 2004, applied to every dollar of pay with no brackets, no standard deduction, no personal exemption and no state W-4 form to fill in. On a $65,000 salary, a single filer owes $65,000 × 3.07% = <strong>$1,995.50 a year</strong> of Pennsylvania income tax — $76.75 per bi-weekly paycheck — whatever their filing status. Compare that with Illinois' flat 4.95% with a $2,925 exemption, or Georgia's flat 4.99% with a $15,000 standard deduction: Pennsylvania's rate is the lowest of the three, but it is the only one of the three that taxes your very first dollar.</p>
+<p>Two more lines sit below the state tax on a Pennsylvania pay stub. The first is employee <strong>Unemployment Compensation (UC)</strong>: <strong>0.07% of all gross wages, with no wage cap</strong>, confirmed by the Department of Labor &amp; Industry for 2026 — $45.50 a year on $65,000, or $1.75 per bi-weekly paycheck. Pennsylvania is one of only a handful of states where employees contribute to unemployment at all, and the amount is small enough that most calculators ignore it; this one shows it on its own line, exactly like your pay stub does. The second is the <strong>local earned income tax (EIT)</strong>, and it is the line that makes Pennsylvania the most complicated state on this site. Under Act 32 of 2008, your municipality and your school district each set a rate, and the combined rate depends on your exact address — your PSD code. The most common combined rate across the state is <strong>1%</strong>: $650 a year on $65,000, $25.00 per paycheck. Add the three Pennsylvania lines together and the state layer costs <strong>$2,691.00 a year</strong> on a $65,000 salary — $103.50 per bi-weekly paycheck — which is also the entire difference between a Pennsylvania paycheck and a Texas paycheck at the same salary, because federal tax and FICA are identical in both states.</p>
+<p>One Pennsylvania quirk catches almost everyone: <strong>401(k) contributions are still taxable here</strong>. In most states, money you put into a traditional 401(k) comes off your state taxable income as well as your federal taxable income. Pennsylvania is different — 401(k) and other IRC 401 plan contributions are taxable compensation under Pennsylvania law, so they lower your federal tax but not your Pennsylvania tax, your UC or your local EIT. Put $200 a paycheck into your 401(k) and your federal tax falls from $5,620 a year to $4,996 — but your Pennsylvania tax stays $1,995.50, your UC stays $45.50 and your local tax stays $650. Your take-home falls by $176.00 a paycheck, from $1,989.10 to $1,813.10, and the full $200 still lands in your 401(k). If a national calculator shows your Pennsylvania take-home higher than this one, the 401(k) treatment is usually why.</p>
+</div>
+<h2>How Pennsylvania withholding works: no state W-4, two forms instead</h2>
+<p>Pennsylvania has no state equivalent of the federal W-4. There are no allowances to claim and nothing to file for the state tax — your employer simply withholds 3.07% of your compensation, and the UC 0.07% on top. The paperwork in Pennsylvania is about the local tax instead. When you are hired, your employer gives you a <strong>Residency Certification Form</strong>, which records the six-digit <strong>PSD code</strong> for your home address and (if different) your work address; the employer withholds the higher of the two local rates — home or work. You can look up your own code and rate before you start, by address, in the Department of Community and Economic Development's <a href="https://apps.dced.pa.gov/munstats-public/FindLocalTax.aspx">address search tool</a>. Philadelphia is the exception to all of this: the city sits outside Act 32 and levies its own <strong>Wage Tax</strong> instead of EIT — <strong>3.735%</strong> for residents (on all wages, wherever they work) and <strong>3.425%</strong> for non-residents (only on wages earned in the city), in force from July 1, 2026; the rates were 3.74% and 3.43% from January to June 2026, and the city keeps stepping them down a little each July.</p>
+<table class="data">
+<caption>Pennsylvania withholding at a glance (2026)</caption>
+<thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
+<tbody>
+<tr><td>State income tax rate</td><td>Flat 3.07% of compensation (unchanged since 2004)</td></tr>
+<tr><td>Standard deduction</td><td>None</td></tr>
+<tr><td>Personal exemption</td><td>None</td></tr>
+<tr><td>Employee UC</td><td>0.07% of gross wages, no cap</td></tr>
+<tr><td>Local EIT (Act 32)</td><td>Set by municipality + school district; most common combined rate 1%</td></tr>
+<tr><td>Pittsburgh EIT</td><td>3% (1% city + 2% school district)</td></tr>
+<tr><td>Philadelphia Wage Tax</td><td>3.735% resident / 3.425% non-resident from July 1, 2026</td></tr>
+<tr><td>Local Services Tax</td><td>Flat, capped at $52 a year (higher in some cities)</td></tr>
+</tbody>
+</table>
+<p>Two more things are worth knowing, and neither is built into this estimate. If you live in Indiana, Maryland, New Jersey, Ohio, Virginia or West Virginia and work in Pennsylvania, you can file <strong>Form REV-419</strong> with your employer to be exempt from Pennsylvania withholding under the state's reciprocity agreements — you then pay tax only in your home state. And Pennsylvania offers <strong>tax forgiveness</strong> for low-income workers (Schedule SP on the PA-40), which can reduce or wipe out the 3.07% for workers under the income limits; this calculator does not model it, so if your income is low, your real Pennsylvania tax may be less than shown here. The Local Services Tax — a flat tax, usually $52 a year, deducted a few dollars at a time — is also not modelled; it is small, and a few cities charge more (Scranton and Harrisburg charge $156).</p>
+<h2>Pennsylvania take-home pay examples (2026)</h2>
+<p>Single filer, paid bi-weekly, local EIT at the 1% default — calculated with the same engine as the calculator above:</p>
+<table class="data">
+<thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax, UC &amp; local per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>$40,000</td><td>$1,538.46</td><td>$282.15</td><td><strong>$1,256.31</strong></td><td>$32,664.00</td></tr>
+<tr><td>$65,000</td><td>$2,500.00</td><td>$510.90</td><td><strong>$1,989.10</strong></td><td>$51,716.50</td></tr>
+<tr><td>$100,000</td><td>$3,846.15</td><td>$960.00</td><td><strong>$2,886.15</strong></td><td>$75,040.00</td></tr>
+</tbody>
+</table>
+<p class="small">"Total tax, UC &amp; local" is federal income tax + Social Security + Medicare + Pennsylvania income tax + UC + local EIT at 1%. On $65,000, the Pennsylvania-only part is $76.75 of state tax, $1.75 of UC and $25.00 of local tax per paycheck — $103.50 in total. In Philadelphia, the local line alone would be $93.38 per paycheck (3.735%), and the take-home on $65,000 would be $1,920.72; in Pittsburgh it would be $1,939.10.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">How pay works in Pennsylvania</h2>
+<p><strong>Minimum wage and overtime.</strong> Pennsylvania's minimum wage is <strong>$7.25 an hour</strong> — the same as the federal minimum, and unchanged since 2009. The tipped cash wage is $2.83 an hour (with a tip credit of up to $4.42). Unlike some states, Pennsylvania cities cannot set a higher local minimum wage, so $7.25 is the floor statewide, including in Philadelphia and Pittsburgh. On overtime, Pennsylvania follows the federal rule: 1.5× pay after <strong>40 hours in a week</strong>, with no daily overtime and no state overtime law of its own — very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Paydays and filing.</strong> Under Pennsylvania's Wage Payment and Collection Law, employers must pay wages at least <strong>twice a month</strong>, on regular paydays, and final pay is due by the next regular payday after you leave. Your Pennsylvania return — the <strong>PA-40</strong> — is due <strong>April 15, 2027</strong> for tax year 2026, filed with the Department of Revenue. Because Pennsylvania starts from your gross compensation rather than your federal adjusted gross income, the federal standard deduction and the federal deductions for tips and overtime never reach your Pennsylvania return: the 3.07% applies to your pay before any of those. If a number on your pay stub ever looks off, check it against this calculator — and remember that a stub from a Philadelphia employer will show the Wage Tax, not EIT, and a stub from the first half of 2026 will show the old 3.74% Philadelphia rate.</p>
+</div>
+<h2>Frequently asked questions about Pennsylvania paychecks</h2>
+<div class="faq">
+<details><summary>What taxes are taken out of a Pennsylvania paycheck?</summary><p>Five things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Pennsylvania state income tax at a flat 3.07% of your pay, employee UC at 0.07% of all gross wages, and your local earned income tax — 1% for most workers, 3% in Pittsburgh, and Philadelphia's 3.735% Wage Tax. Your own deductions, such as 401(k) contributions, come out on top of those — but remember that 401(k) money is still taxed by Pennsylvania.</p></details>
+<details><summary>What is the Pennsylvania state income tax rate for 2026?</summary><p>A flat 3.07% for everyone, on every dollar of compensation, unchanged since 2004. There is no standard deduction, no personal exemption and no state W-4 form — the tax is simply 3.07% of your pay. On a $65,000 salary that is $1,995.50 a year, $76.75 per bi-weekly paycheck.</p></details>
+<details><summary>What is the local earned income tax (EIT), and how do I find my rate?</summary><p>Under Act 32 of 2008, your municipality and school district each set a rate, and the combined rate is tied to your address through a six-digit PSD code. The most common combined rate is 1%; Pittsburgh is 3%, Reading 3.6%, Scranton 3.4%, Allentown 1.975%, Erie 1.65%, Harrisburg 2% and Bethlehem 1%. Look yours up by address in the <a href="https://apps.dced.pa.gov/munstats-public/FindLocalTax.aspx">DCED address search tool</a>, or read it off your W-2 — your employer must withhold the higher of your home and work rates. Philadelphia is outside Act 32: it charges a Wage Tax of 3.735% for residents and 3.425% for non-residents from July 1, 2026.</p></details>
+<details><summary>Is my 401(k) taxable in Pennsylvania?</summary><p>Yes. Pennsylvania is one of the few states where 401(k) and other IRC 401 plan contributions are taxable compensation for state tax purposes. Your deferrals still lower your federal income tax, and they do not lower your Social Security or Medicare tax either — but they do not lower your Pennsylvania tax, your UC or your local EIT. On a $65,000 salary, putting $200 a paycheck into your 401(k) cuts your federal tax from $5,620 a year to $4,996, while your Pennsylvania tax stays $1,995.50.</p></details>
+<details><summary>Why is a Pennsylvania paycheck smaller than a Texas paycheck?</summary><p>Three lines: the Pennsylvania income tax, UC and local EIT. On a $65,000 salary, a single Pennsylvania worker takes home about $51,717 a year in 2026, versus about $54,408 in Texas — a difference of $2,691, made up of $1,995.50 of state tax, $45.50 of UC and $650 of local tax at the 1% default. Federal tax and FICA are identical in both states.</p></details>
+</div>
+<h2>Other calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — see how much bigger the same salary's paycheck is in Texas.</p></a>
+  <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare Pennsylvania's flat 3.07% with Ohio's flat 2.75% state tax — Ohio also has a local tax input.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with a Pennsylvania one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare Pennsylvania's single flat rate with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare Pennsylvania's flat 3.07% with Illinois' flat 4.95% — and a $2,925 exemption instead of none at all.</p></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Compare Pennsylvania's flat 3.07% with Georgia's flat 4.99% — and a $15,000 standard deduction instead of none at all.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Compare Pennsylvania's flat 3.07% with New York's nine brackets (3.9% to 10.9%) — plus the New York City tax or Yonkers surcharge and the 0.432% Paid Family Leave deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — Pennsylvania follows the federal 40-hour rule.</p></a>
+</div>
+</div>
+
+<h2>Sources</h2>
+<p>The 2026 tax figures on this page are checked against these official sources:</p>
+<ul class="tight">
+<li><a href="https://www.irs.gov/individuals/employees/tax-withholding">IRS — Tax Withholding</a></li>
+<li><a href="https://www.pa.gov/agencies/revenue.html">Pennsylvania Department of Revenue</a></li>
+<li><a href="https://www.uc.pa.gov/">Pennsylvania Unemployment Compensation (Department of Labor & Industry)</a></li>
+</ul>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+</body>
+</html>

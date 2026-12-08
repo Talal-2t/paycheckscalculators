@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Overtime Taxed More? The New Overtime Deduction (2026)</title>
+<meta name="description" content="Is overtime taxed more? There is no overtime tax rate — but withholding makes big checks look taxed harder. Plus the 2025–2028 deduction, explained.">
+<link rel="canonical" href="https://paycheckscalculators.com/blog/is-overtime-taxed-more">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Is Overtime Taxed More?",
+  "description": "Is overtime taxed more? There is no overtime tax rate — but withholding makes big checks look taxed harder. Plus the 2025–2028 deduction, explained.",
+  "mainEntityOfPage": "https://paycheckscalculators.com/blog/is-overtime-taxed-more",
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "author": { "@type": "Organization", "name": "PaychecksCalculators.com", "url": "https://paycheckscalculators.com/" },
+  "publisher": { "@type": "Organization", "name": "PaychecksCalculators.com", "url": "https://paycheckscalculators.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://paycheckscalculators.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Is Overtime Taxed More?", "item": "https://paycheckscalculators.com/blog/is-overtime-taxed-more" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is overtime taxed at a higher rate than regular pay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The IRS has no separate overtime tax rate. Overtime pay is added to your regular pay and taxed as ordinary income under the same brackets. The only dollars taxed at a higher rate are the dollars that fall above a bracket line — and that is true of any extra income, overtime or not." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why was so much tax withheld from my overtime paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because payroll annualizes each check. A $1,375 week is withheld as if you earned $71,500 a year, even if your real income is lower, so a bigger slice is withheld from that one check. It is not extra tax: when you file your return, your real tax is worked out on your real annual income and the difference comes back as a refund or a smaller bill." }
+    },
+    {
+      "@type": "Question",
+      "name": "What part of my overtime pay does the new deduction cover?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only the premium — the extra half of time-and-a-half that the FLSA requires for hours over 40 in a week. At $25 an hour with a $37.50 overtime rate, the deductible part is $12.50 an hour, not $37.50. The deduction runs from 2025 to 2028 and is capped at $12,500 a year, or $25,000 if you file jointly." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the overtime deduction stop tax being taken out of my paycheck?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Your employer withholds tax from overtime pay exactly as before, all year. The deduction is claimed when you file your tax return, where it lowers your taxable income. It also does not touch Social Security and Medicare tax, which still apply to every dollar of overtime pay." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can working overtime push all my income into a higher tax bracket?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Tax brackets are marginal: when your income crosses a bracket line, only the dollars above the line are taxed at the higher rate. Everything below the line is taxed exactly as it was before. Earning more always leaves you with more after tax — overtime included." }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog" class="active">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/blog">Blog</a> › Is Overtime Taxed More?</p>
+<h1>Is Overtime Taxed More?</h1>
+<p class="small">By the PaychecksCalculators team · Updated November 28, 2026</p>
+<p class="lede">It is one of the most common beliefs in any workplace: work overtime and the tax office takes so much of it that the extra hours are barely worth it. The truth is kinder than the rumor. Overtime pay is taxed exactly like regular pay — there is no special overtime tax rate. But the way withholding works can make one big paycheck look heavily taxed, and a new federal deduction for 2025–2028 changes the picture again when you file your return. Here is how it all fits together.</p>
+
+<h2>The short answer: there is no overtime tax rate</h2>
+<p>The IRS does not tax overtime pay any differently from the rest of your wages. Your regular pay, your overtime pay, your shift differentials and most bonuses are all added together into one pile called ordinary income, and that pile is taxed under the same set of federal brackets. There is no overtime line in the tax tables, no extra percentage for hours past 40, and no penalty rate for a big week. If you earn $1,000 in a normal week and $1,375 in an overtime week, the second check is not taxed under different rules — there is simply more income in it.</p>
+<p>This matters because the workplace myth usually goes further: people say the overtime itself was "taxed at 40%" or that "the government took half." Neither can be true as a matter of law. What can be true — and often is — is that more tax was <em>withheld</em> from that check than the worker expected. Withholding and tax are two different things, and the gap between them is where the whole myth lives. We will get to that in a moment.</p>
+
+<h2>How tax brackets really work</h2>
+<p>Federal income tax is charged in slices, called brackets. For 2026 the rates run from 10% up to 37%, and each rate applies only to the slice of income that falls inside its band. The first slice of everyone's taxable income is taxed at 10%, the next slice at 12%, then 22%, and so on. Your highest rate — your marginal rate — applies only to your top dollars, never to everything you earn.</p>
+<p>Here is a simple illustration. Imagine the line between the 12% bracket and the 22% bracket sits at $50,000 of taxable income, and overtime takes you to $51,000. Only the last $1,000 is taxed at 22%. The first $50,000 is taxed exactly as it would have been if you had never worked the overtime. Your tax bill rises by $220 on that extra $1,000 — not by 22% of your whole salary. Working the overtime still leaves you $780 better off on that slice alone.</p>
+<p>So overtime cannot "push all your income into a higher bracket." It can only push the extra dollars into one. And because the overtime rate itself is 1.5 times your normal rate, an hour of overtime is normally worth close to 1.5 times an hour of regular pay even after tax — your usual marginal rate comes off a bigger number. The premium survives the tax office.</p>
+
+<h2>Then why did my overtime paycheck look so heavily taxed?</h2>
+<p>Because of how payroll withholding works. Your employer does not know what your total income for the year will be, so payroll software treats each check as if it were typical: it multiplies the check by the number of pay periods in a year and withholds tax at the rate that annual income would attract. A normal $1,000 week is withheld as if you earn $52,000 a year. A $1,375 overtime week is withheld as if you earn $71,500 a year. At that higher assumed income, a larger share of the check falls into higher brackets — on paper — so a noticeably bigger slice is withheld.</p>
+<p>Two things follow. First, the effect is real on that one check: your overtime week genuinely does lose a bigger percentage to federal withholding than your regular week. Second, the effect is temporary. Withholding is only a prepayment — an estimate sent to the IRS in your name. When you file your tax return, your actual tax is calculated on your actual annual income. If too much was withheld across the year, the difference comes back to you as a refund. You have not lost the money; it just took a detour.</p>
+<p>Social Security and Medicare play no part in the illusion, by the way. FICA is a flat 7.65% (6.2% Social Security up to $184,500 of wages in 2026, plus 1.45% Medicare) on every dollar, overtime included, with no brackets and no annualizing tricks. It takes the same bite out of every check, big or small.</p>
+<p>If you work heavy overtime all year round, the annualizing effect mostly cancels out, because every check really is that big. If it still feels off, the lever is your Form W-4: the form lets you adjust for other income and deductions, and your payroll department can help you check it. But for the occasional big week, the simplest reading is the right one — the withholding is a rough estimate, and the return is where it gets corrected. You can see the gross side of the math right now with our <a href="/overtime-calculator">overtime calculator</a>: enter your rate and hours and it shows exactly what the extra hours pay before tax.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">A worked example: $25 an hour, 10 hours of overtime</h2>
+<p>Take a worker paid $25 an hour who works 40 regular hours and 10 overtime hours in a week — the example built into our <a href="/overtime-calculator">overtime calculator</a>:</p>
+<table class="data">
+<thead><tr><th>Part of the week</th><th>Math</th><th>Pay</th></tr></thead>
+<tbody>
+<tr><td>Regular pay</td><td>40 hrs × $25.00</td><td>$1,000.00</td></tr>
+<tr><td>Overtime pay</td><td>10 hrs × $37.50 (1.5×)</td><td>$375.00</td></tr>
+<tr><td><strong>Total gross for the week</strong></td><td></td><td><strong>$1,375.00</strong></td></tr>
+<tr><td>Of which: the overtime <em>premium</em></td><td>10 hrs × $12.50 (the extra "half")</td><td>$125.00</td></tr>
+</tbody>
+</table>
+<p>That last line is the one to remember. Of the $375 of overtime pay, $250 is the worker's normal $25 rate for those 10 hours, and $125 is the premium — the extra half that time-and-a-half adds. Work that schedule all year and the premium adds up to $125 × 52 = <strong>$6,500</strong>. That number decides how much the new deduction below is worth.</p>
+</div>
+
+<h2>The new "no tax on overtime" deduction (2025–2028)</h2>
+<p>In July 2025, the One Big Beautiful Bill Act added a temporary federal deduction for overtime pay — widely nicknamed "no tax on overtime." It applies to tax years <strong>2025 through 2028</strong> only. The nickname oversells it: the deduction does not make overtime tax-free, and it does not cover all of your overtime pay. Here is what it actually does, based on the IRS guidance.</p>
+<p><strong>Only the premium counts.</strong> You can deduct the part of overtime pay that exceeds your regular rate — the extra "half" of time-and-a-half — and only where the Fair Labor Standards Act (FLSA) requires it, meaning hours over 40 in a workweek for non-exempt workers. In the example above, the deductible amount is $125 a week, not $375. Overtime paid only because of a state daily rule (such as California's after-8-hours rule) or because your employer is generous does not qualify unless the FLSA also requires it, and on double-time hours only the federally required half premium counts.</p>
+<p><strong>There is a cap and a phase-out.</strong> The most you can deduct is <strong>$12,500 a year</strong> if you file as a single taxpayer, or <strong>$25,000</strong> if you are married filing jointly. Our example worker's $6,500 of premium fits comfortably under the cap. If your modified adjusted gross income passes <strong>$150,000</strong> (or <strong>$300,000</strong> on a joint return), the deduction shrinks by $100 for every $1,000 over the line, and it disappears completely at $275,000 ($550,000 joint).</p>
+<p><strong>You claim it on your tax return — not in your paycheck.</strong> The deduction is claimed when you file (the IRS has added a new Schedule 1-A for it), and it is available whether or not you itemize. You need a Social Security number, and married couples must file jointly to claim it. Nothing about it changes your pay during the year: your employer keeps withholding tax from your overtime pay exactly as before, and Social Security and Medicare tax still apply to every dollar. The benefit arrives at filing time, as a smaller tax bill or a bigger refund. And because it is a deduction — it reduces the income you are taxed on, rather than cutting the tax itself dollar for dollar — its value depends on your bracket: $6,500 of premium deducted in the 22% bracket saves about $1,430 of federal tax.</p>
+<p><strong>2025 is a transition year.</strong> For 2025, employers were not required to report the premium amount separately on your W-2, and the IRS has said there are no penalties for not doing so. For that year, the IRS lets you work the amount out from your own pay stubs or payroll statements: if your records show the total paid at the time-and-a-half rate, the premium is one third of that total (the "half" is one third of "one and a half"). From 2026, employers must report the figure, which makes claiming it much simpler.</p>
+
+<h2>What our overtime calculator does — and does not — do</h2>
+<p>Our <a href="/overtime-calculator">Overtime Calculator</a> estimates your pay and your withholding: it works out your gross pay at 1.5× or 2×, and it can estimate your take-home pay using the 2026 tax tables, the same way a payroll department would. For an ordinary week with no overtime, our <a href="/">paycheck calculator</a> does the same job for your regular pay. It <strong>does not claim this return-time deduction</strong> — deliberately, because whether you qualify, and for how much, depends on your whole year: your total income, your filing status and the phase-out. So if you do qualify, treat the calculator's take-home figure as the floor, not the ceiling: your final tax bill after filing may be a little lower than the estimate suggests.</p>
+<p>The bottom line on the original question: overtime is not taxed more. It is taxed the same, withheld a little clumsily, and — for a few years, on the premium portion only — partly deductible when you file. The extra hours are worth working.</p>
+
+<h2>Frequently asked questions about overtime and tax</h2>
+<div class="faq">
+<details><summary>Is overtime taxed at a higher rate than regular pay?</summary><p>No. The IRS has no separate overtime tax rate. Overtime pay is added to your regular pay and taxed as ordinary income under the same brackets. The only dollars taxed at a higher rate are the dollars that fall above a bracket line — and that is true of any extra income, overtime or not.</p></details>
+<details><summary>Why was so much tax withheld from my overtime paycheck?</summary><p>Because payroll annualizes each check. A $1,375 week is withheld as if you earned $71,500 a year, even if your real income is lower, so a bigger slice is withheld from that one check. It is not extra tax: when you file your return, your real tax is worked out on your real annual income and the difference comes back as a refund or a smaller bill.</p></details>
+<details><summary>What part of my overtime pay does the new deduction cover?</summary><p>Only the premium — the extra half of time-and-a-half that the FLSA requires for hours over 40 in a week. At $25 an hour with a $37.50 overtime rate, the deductible part is $12.50 an hour, not $37.50. The deduction runs from 2025 to 2028 and is capped at $12,500 a year, or $25,000 if you file jointly.</p></details>
+<details><summary>Does the overtime deduction stop tax being taken out of my paycheck?</summary><p>No. Your employer withholds tax from overtime pay exactly as before, all year. The deduction is claimed when you file your tax return, where it lowers your taxable income. It also does not touch Social Security and Medicare tax, which still apply to every dollar of overtime pay.</p></details>
+<details><summary>Can working overtime push all my income into a higher tax bracket?</summary><p>No. Tax brackets are marginal: when your income crosses a bracket line, only the dollars above the line are taxed at the higher rate. Everything below the line is taxed exactly as it was before. Earning more always leaves you with more after tax — overtime included.</p></details>
+</div>
+
+<h2>Keep reading</h2>
+<div class="state-cards">
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work out your overtime pay at 1.5× or 2× — per week, per paycheck and per year — with an optional take-home estimate.</p></a>
+  <a class="state-card" href="/blog/how-much-tax-is-taken-out-of-my-paycheck"><h3>How Much Tax Is Taken Out of My Paycheck?</h3><p>Every layer of a US paycheck explained, with a $65,000 example taken apart line by line.</p></a>
+  <a class="state-card" href="/blog"><h3>All Blog Guides</h3><p>Plain-English guides to paycheck taxes, overtime, loans and savings.</p></a>
+</div>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+</body>
+</html>

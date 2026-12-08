@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semi-Monthly vs Biweekly Pay (2026 Guide)</title>
+<meta name="description" content="Paid twice a month or every two weeks? Semi-monthly means 24 bigger checks; biweekly means 26 smaller ones. See the $65,000 paycheck math for both.">
+<link rel="canonical" href="https://paycheckscalculators.com/blog/semi-monthly-vs-biweekly-pay">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Semi-Monthly vs Biweekly Pay",
+  "description": "Paid twice a month or every two weeks? Semi-monthly means 24 bigger checks; biweekly means 26 smaller ones. See the $65,000 paycheck math for both.",
+  "mainEntityOfPage": "https://paycheckscalculators.com/blog/semi-monthly-vs-biweekly-pay",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://paycheckscalculators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://paycheckscalculators.com/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Semi-Monthly vs Biweekly Pay",
+      "item": "https://paycheckscalculators.com/blog/semi-monthly-vs-biweekly-pay"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does semi-monthly pay mean I earn less?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You earn the same salary \u2014 it is just split a different way. On a $65,000 salary in Texas, take-home pay is $54,407.50 a year on both schedules: 26 biweekly checks of $2,092.60, or 24 semi-monthly checks of $2,266.98. The checks are bigger on semi-monthly pay because there are fewer of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my employer switch my pay schedule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your employer chooses the pay schedule and can change it going forward \u2014 many give a few weeks' notice first. What they cannot do is change it backwards: hours you already worked must be paid under the terms in place, and state payday laws set the latest day you must be paid. If your schedule changes, re-check flat per-check amounts, like a $100 401(k) contribution, because 24 and 26 checks a year add up differently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which schedule is better for hourly workers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Biweekly is usually steadier. Every biweekly check covers exactly two workweeks \u2014 80 hours at 40 hours a week \u2014 so the gross pay is the same each time. On semi-monthly pay, each half-month holds a different number of workdays (about 9 to 12), so an hourly worker's check changes size from one payday to the next, even with no overtime and no time off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my semi-monthly paycheck bigger than my old biweekly one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the same year of pay is split into fewer checks. $65,000 divided by 24 is $2,708.33 a check; divided by 26 it is $2,500.00. The bigger check feels like a raise, but the year adds up the same \u2014 you simply get two fewer paydays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which months have three paychecks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only on biweekly pay. Ten months of the year hold two biweekly checks and two hold three \u2014 which months depends on your payday. Semi-monthly pay never has a three-paycheck month: every month holds exactly two checks. If you are paid biweekly, build your monthly budget on two checks and treat the two extra checks a year as planned money for savings or big bills."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog" class="active">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/blog">Blog</a> › Semi-Monthly vs Biweekly Pay</p>
+<h1>Semi-Monthly vs Biweekly Pay</h1>
+<p class="small">By the PaychecksCalculators team · Updated December 4, 2026</p>
+<p class="lede">Semi-monthly and biweekly sound like the same thing. They are not. Biweekly means every two weeks — 26 paychecks a year, always on the same weekday. Semi-monthly means twice a month — 24 paychecks a year, always on the same calendar dates. The salary for the year is identical either way, but the size of each check, the day it lands, and the way overtime and deductions behave are all different. This guide puts the two schedules side by side, with real numbers from our own calculator.</p>
+
+<h2>The short answer</h2>
+<p>On a <strong>$65,000 salary</strong>, biweekly pay gives you <strong>26 checks of $2,500.00</strong> before tax. Semi-monthly pay gives you <strong>24 checks of $2,708.33</strong>. The semi-monthly checks are bigger because the same year of pay is cut into fewer pieces — not because you earn more. Here is the whole difference on one screen:</p>
+<table class="data">
+<thead><tr><th></th><th>Biweekly</th><th>Semi-monthly</th></tr></thead>
+<tbody>
+<tr><td>Paychecks a year</td><td>26</td><td>24</td></tr>
+<tr><td>Paydays</td><td>Same weekday, every two weeks</td><td>Same dates, twice a month (for example the 1st and 15th)</td></tr>
+<tr><td>Gross pay per check on $65,000</td><td>$2,500.00</td><td>$2,708.33</td></tr>
+<tr><td>Take-home per check (Texas, single)</td><td>$2,092.60</td><td>$2,266.98</td></tr>
+<tr><td>Take-home per year (Texas, single)</td><td>$54,407.50</td><td>$54,407.50</td></tr>
+<tr><td>Three-paycheck months</td><td>Two a year</td><td>Never</td></tr>
+<tr><td>Hourly worker's check</td><td>Same size every time</td><td>Changes with the number of workdays</td></tr>
+</tbody>
+</table>
+<p>Everything else in this guide is detail behind that table: how the calendars work, why the tax for the year comes out the same, and the two places — overtime and flat deductions — where the choice of schedule genuinely changes your money.</p>
+
+<h2>1. How each schedule works</h2>
+<p><strong>Biweekly: every 14 days, always the same weekday.</strong> Most biweekly workers are paid on a Friday. The dates drift through the month as the year goes on — for example Friday the 2nd, Friday the 16th, Friday the 30th, then February the 13th and 27th. Because 26 paydays of 14 days cover 364 days, one day short of a full year, the pattern slowly shifts, and in some years the calendar even fits a 27th biweekly payday. Biweekly is the most common pay schedule in the US, and it is the usual one for hourly jobs.</p>
+<p><strong>Semi-monthly: two fixed dates every month.</strong> The most common pairs are the 1st and the 15th, or the 15th and the last day of the month. The dates never drift, but the gap between checks changes: from the 1st to the 15th is 14 days, while from the 15th to the end of the month is 13 to 16 days, depending on the month. If a payday lands on a weekend or a holiday, many employers pay on the business day just before it — your company's policy and your state's payday law decide the exact rule. Semi-monthly is common for salaried office jobs.</p>
+<p>One sentence is worth remembering, because people mix the two up constantly: <strong>biweekly is tied to the weekday, semi-monthly is tied to the date.</strong> A biweekly worker can say "I am paid on Fridays". A semi-monthly worker can say "I am paid on the 1st and the 15th". Neither can say the other.</p>
+
+<h2>2. The same $65,000, check by check</h2>
+<p>Here is one worker — $65,000 a year, single, working in Texas, no extra deductions — paid both ways, worked out on our own calculator. Texas has no state income tax, so you can see the schedule effect on its own:</p>
+<table class="data">
+<thead><tr><th>Per paycheck</th><th>Biweekly (26 checks)</th><th>Semi-monthly (24 checks)</th></tr></thead>
+<tbody>
+<tr><td>Gross pay</td><td>$2,500.00</td><td>$2,708.33</td></tr>
+<tr><td>Federal income tax</td><td>$216.15</td><td>$234.17</td></tr>
+<tr><td>Social Security</td><td>$155.00</td><td>$167.92</td></tr>
+<tr><td>Medicare</td><td>$36.25</td><td>$39.27</td></tr>
+<tr><td>Texas state tax</td><td>$0</td><td>$0</td></tr>
+<tr><td>Take-home pay</td><td><strong>$2,092.60</strong></td><td><strong>$2,266.98</strong></td></tr>
+</tbody>
+</table>
+<p>Each semi-monthly check is <strong>$174.38 bigger</strong> after tax. But you get two fewer of them. Over the year, both schedules land on exactly the same numbers: $65,000 of gross pay, $5,620.00 of federal tax, $4,030.00 of Social Security, $942.50 of Medicare and <strong>$54,407.50 of take-home pay</strong>. Notice the tax lines: each tax is bigger inside a semi-monthly check, because the check itself is bigger — the rates have not changed, and the year-end totals are identical. A bigger check is not taxed harder; it is just a bigger slice of the same year.</p>
+<p>The same pattern holds in states that do tax income. Here is the same $65,000 worker on our <a href="/paycheck-calculator/california">California paycheck calculator</a> and our <a href="/paycheck-calculator/new-york">New York paycheck calculator</a> (living outside New York City):</p>
+<table class="data">
+<thead><tr><th>State</th><th>Biweekly take-home</th><th>Semi-monthly take-home</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>California</td><td>$1,988.05</td><td>$2,153.73</td><td>$51,689.42</td></tr>
+<tr><td>New York (outside New York City)</td><td>$1,969.76</td><td>$2,133.90</td><td>$51,213.70</td></tr>
+</tbody>
+</table>
+<p>Different states, same lesson: the schedule changes the rhythm of your pay, never the yearly total. Run your own salary on the <a href="/paycheck-calculator/texas">Texas paycheck calculator</a> or the <a href="/">paycheck calculator</a> on our home page — both let you switch the pay frequency and watch the per-check numbers move while the year stays put.</p>
+
+<h2>3. The two three-paycheck months</h2>
+<p>Because biweekly pay runs on a 14-day cycle instead of the calendar, ten months of the year hold two paychecks and <strong>two months hold three</strong>. Which months they are depends on your payday, and they drift a little from year to year. Semi-monthly pay has no such thing: every month holds exactly two checks, in good months and bad.</p>
+<p>This is the one place where biweekly pay genuinely feels different. A three-paycheck month feels like a bonus, because most monthly bills — rent, car payment, subscriptions — only come out twice in that month while pay arrives three times. The honest way to use it is to decide before it arrives: many workers treat the two "extra" checks a year as planned money for savings, debt payments or big yearly bills, and budget every normal month on two checks.</p>
+<p>Finding yours is easy: take any payday and keep adding 14 days on a calendar. The two months where a third date lands are your three-paycheck months for that year. Many workers look them up in January and write the plan for both extra checks down in advance — money that is expected and assigned does not leak away the way a surprise "bonus" does.</p>
+<p>Semi-monthly pay never gives you that moment — but it never needs it, because no month is ever leaner than another. If you want the full comparison with monthly pay as well, our guide on <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly pay</a> covers all the schedules together.</p>
+
+<h2>4. Overtime and hourly pay: where the schedules really differ</h2>
+<p>For salaried workers, the two schedules are just two ways of slicing the same pie. For hourly workers, they behave quite differently — and overtime is the reason.</p>
+<p><strong>Overtime is counted by the workweek, not by the pay period.</strong> Under the Fair Labor Standards Act, a workweek is a fixed, repeating block of 168 hours — seven days in a row — and hours over 40 in that week are overtime, as our <a href="/overtime-calculator">overtime calculator</a> explains. A biweekly pay period is exactly two workweeks, so every biweekly check lines up neatly with whole weeks. A semi-monthly period is 15 or 16 days long, so it <strong>always cuts through workweeks</strong>. Your employer still has to count your overtime week by week — the pay period cannot change that — but the overtime you earn in the last days of a period is often counted and paid in the <em>next</em> check, because payroll needs the week to finish before the hours can be totalled. In California the counting is stricter still: overtime there also starts after 8 hours in a single day.</p>
+<p><strong>An hourly worker's semi-monthly check changes size.</strong> Each half-month holds a different number of workdays — about 9 to 12. At $25 an hour with 8-hour days, that is $200 a day, so the gross pay in a semi-monthly check can run from about $1,800 in a short period to about $2,400 in a long one, with no overtime and no time off. The same worker on biweekly pay gets a steady $2,000 gross in every check — exactly 80 hours, every time. Salaried workers never see this: their check is the fixed slice of the year on both schedules.</p>
+
+<h2>5. Deductions: the per-check trap</h2>
+<p>Here is the quietest difference between the two schedules, and the one that catches people when they change jobs. Anything you set as a <strong>flat amount per paycheck</strong> is multiplied by the number of checks:</p>
+<ul class="tight">
+<li><strong>$100 a check into a 401(k)</strong> is $2,600 a year on biweekly pay — but only $2,400 a year on semi-monthly pay. Same instruction, $200 less saved.</li>
+<li>On the $65,000 Texas salary above, our calculator shows that $100-a-check 401(k) leaving take-home pay of $52,119.50 a year on biweekly pay and $52,295.50 on semi-monthly pay — the semi-monthly worker takes home $176.00 more, because $200 less went into the account and only $24 of it came back as extra federal tax.</li>
+<li><strong>A health premium priced per month</strong> — say $200 a month — splits perfectly on semi-monthly pay: exactly $100.00 from each check. On biweekly pay it is $92.31 a check if it is spread across all 26 checks, and many employers instead take it only from the first two checks of each month — one reason a third biweekly check often looks bigger than expected.</li>
+</ul>
+<p>Percentages do not have this problem. A 401(k) set as 6% of pay takes 6% of every check on both schedules and adds up to the same total across the year — only flat dollar amounts drift when the number of checks changes. That is one reason many plans ask for a percentage rather than a dollar figure.</p>
+<p>The fix is simple: think in yearly amounts. Decide what you want to save or pay across the whole year, then divide by 24 or 26 to get the per-check figure for your schedule. If your employer changes your schedule — or you change jobs to one on the other schedule — redo that one sum for every flat amount on your pay stub.</p>
+
+<h2>6. Which is better for budgeting?</h2>
+<p>Neither schedule pays a dollar more across the year — in our example it is $54,407.50 either way. The real question is which rhythm fits your bills.</p>
+<p><strong>Semi-monthly matches monthly life.</strong> Rent, mortgage, loan payments and subscriptions are monthly, and semi-monthly paydays land on the same dates as those bills — money in on the 1st for the bill due on the 1st. Every month looks exactly like the last, which makes automatic payments and a simple monthly budget easy to run.</p>
+<p><strong>Biweekly matches weekly life.</strong> Pay arrives every two weeks, close to how groceries, fuel and other weekly spending flow. The catch is budgeting: a month is not two checks, it is 26 checks spread over 12 months, so a budget built on exactly two checks a month works — with the two three-paycheck months as a built-in bonus — while a budget that assumes every month brings the average slowly falls behind.</p>
+<p>A simple routine works for each schedule. On semi-monthly pay, split your monthly bills into two halves matched to your two paydays: the bills due in the first half of the month come out of the first check, the rest out of the second, and what is left in each check is yours to spend or save. On biweekly pay, list your monthly bills, take half of the total from each normal check, and hold it in the account until the bill dates arrive — the system runs itself once the two three-paycheck months are left out of the plan and treated as extra.</p>
+<p>Hourly workers usually feel steadier on biweekly pay, because every check is the same size. Salaried workers often find semi-monthly simpler, because every month is the same shape. In practice, you rarely choose: your employer sets the schedule, as we explain in the <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly guide</a>. What you can choose is how you budget around it — and now you know exactly which quirks your schedule has.</p>
+
+<h2>Frequently asked questions about semi-monthly vs biweekly pay</h2>
+<div class="faq">
+<details><summary>Does semi-monthly pay mean I earn less?</summary><p>No. You earn the same salary — it is just split a different way. On a $65,000 salary in Texas, take-home pay is $54,407.50 a year on both schedules: 26 biweekly checks of $2,092.60, or 24 semi-monthly checks of $2,266.98. The checks are bigger on semi-monthly pay because there are fewer of them.</p></details>
+<details><summary>Can my employer switch my pay schedule?</summary><p>Yes. Your employer chooses the pay schedule and can change it going forward — many give a few weeks' notice first. What they cannot do is change it backwards: hours you already worked must be paid under the terms in place, and state payday laws set the latest day you must be paid. If your schedule changes, re-check flat per-check amounts, like a $100 401(k) contribution, because 24 and 26 checks a year add up differently.</p></details>
+<details><summary>Which schedule is better for hourly workers?</summary><p>Biweekly is usually steadier. Every biweekly check covers exactly two workweeks — 80 hours at 40 hours a week — so the gross pay is the same each time. On semi-monthly pay, each half-month holds a different number of workdays (about 9 to 12), so an hourly worker's check changes size from one payday to the next, even with no overtime and no time off.</p></details>
+<details><summary>Why is my semi-monthly paycheck bigger than my old biweekly one?</summary><p>Because the same year of pay is split into fewer checks. $65,000 divided by 24 is $2,708.33 a check; divided by 26 it is $2,500.00. The bigger check feels like a raise, but the year adds up the same — you simply get two fewer paydays.</p></details>
+<details><summary>Which months have three paychecks?</summary><p>Only on biweekly pay. Ten months of the year hold two biweekly checks and two hold three — which months depends on your payday. Semi-monthly pay never has a three-paycheck month: every month holds exactly two checks. If you are paid biweekly, build your monthly budget on two checks and treat the two extra checks a year as planned money for savings or big bills.</p></details>
+</div>
+
+<h2>Keep reading</h2>
+<div class="state-cards">
+  <a class="state-card" href="/blog/biweekly-vs-monthly-pay"><h3>Biweekly vs Monthly Pay: Which Is Better?</h3><p>How biweekly pay compares with being paid once a month — the same salary check by check, plus who chooses the schedule.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work out overtime pay by the workweek — time and a half, double time, and the California daily rules.</p></a>
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>The $65,000 example in this guide came from here — run your own salary, on any pay schedule.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>See the semi-monthly and biweekly numbers with California tax and SDI included.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>State tax, city options and Paid Family Leave — on your salary and your pay schedule.</p></a>
+</div>
+
+</div>
+</main>
+
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+</body>
+</html>

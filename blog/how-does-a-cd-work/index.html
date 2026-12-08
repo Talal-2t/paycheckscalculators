@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Does a CD Work? (2026 Guide)</title>
+<meta name="description" content="A CD locks your money away for a set time and pays you interest for it. See how it works, what $10,000 earns, and when a CD is the wrong choice.">
+<link rel="canonical" href="https://paycheckscalculators.com/blog/how-does-a-cd-work">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Does a CD Work?",
+  "description": "A CD locks your money away for a set time and pays you interest for it. See how it works, what $10,000 earns, and when a CD is the wrong choice.",
+  "mainEntityOfPage": "https://paycheckscalculators.com/blog/how-does-a-cd-work",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://paycheckscalculators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://paycheckscalculators.com/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How Does a CD Work?",
+      "item": "https://paycheckscalculators.com/blog/how-does-a-cd-work"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CD in simple words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CD is a savings deal with a bank. You leave your money with the bank for a set time, like 1 year or 5 years, and the bank pays you interest for it. When the time ends, you get your money back plus the interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my money safe in a CD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the US, CDs from insured banks and credit unions are covered up to $250,000 per depositor, per bank \u2014 by the FDIC for banks and the NCUA for credit unions. Your deposit is safe as long as you stay within that limit at one bank."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a $10,000 CD earn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the rate and the term. At 4.50% for 5 years, with monthly compounding, $10,000 grows to $12,517.96 \u2014 $2,517.96 of interest. At 5.00% for 1 year, the same $10,000 grows to $10,500.00. Try your own numbers on our CD calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take money out of a CD early?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but you usually pay a penalty \u2014 often several months of interest. On a $10,000 CD at 4.50%, a 6-month penalty is about $227. Some no-penalty CDs let you withdraw early for free, but they usually pay a lower rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when my CD matures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bank usually renews it into a new CD of the same term, moves the money to your savings account, or gives you a short grace period \u2014 often about 7 to 10 days \u2014 to decide. Put the maturity date in your calendar when you open the CD, so it does not renew into a term you did not want."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog" class="active">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/blog">Blog</a> › How Does a CD Work?</p>
+<h1>How Does a CD Work?</h1>
+<p class="small">By the PaychecksCalculators team · Updated December 2, 2026</p>
+<p class="lede">A CD is one of the simplest ways to earn interest on money you do not need right now. You put money in a bank for a set time, the bank pays you interest for it, and when the time is up, you get your money back — plus the interest. That is the whole idea. But the details matter: once your money is in a CD, you cannot just take it out when you like. So before you open one, it helps to know exactly how it works, what it earns, and when it is the wrong choice.</p>
+
+<h2>The short answer</h2>
+<p>A CD (certificate of deposit) is a savings deal with a bank. You agree to leave your money alone for a term — 3 months, 1 year, 5 years, or something in between — and in return the bank pays you a fixed interest rate. At the end of the term, called maturity, you get your deposit back plus all the interest it earned. Take the money out early, and you usually pay a penalty.</p>
+
+<h2>1. What is a CD, in plain words?</h2>
+<p>Think of it like this. A normal savings account lets you take your money out any day. That freedom is useful, but the bank pays you very little for it, because it cannot plan around money that might leave tomorrow. A CD is the opposite deal: you give up the freedom to take the money out, and the bank pays you more for it, because it knows exactly how long it can keep your money.</p>
+<p>Three words do most of the work:</p>
+<ul class="tight">
+<li><strong>Deposit.</strong> The money you put in. Most banks ask for a minimum deposit, often $500 or $1,000. Some online banks ask for $0.</li>
+<li><strong>Term.</strong> How long the money stays locked away. Common terms are 3 months, 6 months, 1 year, 2 years, 3 years and 5 years. Some banks offer odd terms too, like 11 months or 18 months.</li>
+<li><strong>Rate.</strong> The interest the bank pays you, shown as a yearly rate. The rate is usually fixed when you open the CD, so it does not move up or down during the term — even if rates in general change.</li>
+</ul>
+<p>When the term ends, the CD <strong>matures</strong>. At that point you can take the money out, move it to another account, or open a new CD with it.</p>
+
+<h2>2. How your money grows: interest on interest</h2>
+<p>Your money in a CD grows by <strong>compound interest</strong> — you earn interest not just on your deposit, but also on the interest you have already earned. That is why the growth speeds up a little every year.</p>
+<p>Here is a real example, worked out on our own CD calculator. Put <strong>$10,000 in a CD at 4.50% for 5 years</strong>, with interest added every month:</p>
+<table class="data">
+<thead><tr><th>Year</th><th>Interest that year</th><th>Total interest so far</th><th>Balance</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>$459.40</td><td>$459.40</td><td>$10,459.40</td></tr>
+<tr><td>2</td><td>$480.50</td><td>$939.90</td><td>$10,939.90</td></tr>
+<tr><td>3</td><td>$502.58</td><td>$1,442.48</td><td>$11,442.48</td></tr>
+<tr><td>4</td><td>$525.66</td><td>$1,968.14</td><td>$11,968.14</td></tr>
+<tr><td>5</td><td>$549.82</td><td>$2,517.96</td><td>$12,517.96</td></tr>
+</tbody>
+</table>
+<p>After 5 years you have <strong>$12,517.96</strong> — your $10,000 back, plus <strong>$2,517.96</strong> of interest. Notice the pattern: the first year earns $459.40, but the fifth year earns $549.82. Nothing changed except time — the interest from earlier years is now earning interest of its own. That slow speed-up is the whole power of a CD. You can run your own numbers on our <a href="/cd-calculator">CD calculator</a>.</p>
+
+<h2>3. APY vs APR: the two rates, in one minute</h2>
+<p>CDs show two rates, and they look almost the same. Here is the difference in one minute:</p>
+<ul class="tight">
+<li><strong>APR</strong> is the simple yearly rate, before compounding is counted.</li>
+<li><strong>APY</strong> is what you actually earn in a year, after compounding is counted. APY is the number to compare when you shop for a CD, because it already includes the compounding effect.</li>
+</ul>
+<p>How much does compounding frequency matter? Take the same $10,000 at 4.50% for 5 years:</p>
+<table class="data">
+<thead><tr><th>How often interest is added</th><th>What you get after 5 years</th><th>APY</th></tr></thead>
+<tbody>
+<tr><td>Once a year</td><td>$12,461.82</td><td>4.50%</td></tr>
+<tr><td>Twice a year</td><td>$12,492.03</td><td>4.55%</td></tr>
+<tr><td>Four times a year</td><td>$12,507.51</td><td>4.58%</td></tr>
+<tr><td>Every month</td><td>$12,517.96</td><td>4.59%</td></tr>
+<tr><td>Every day</td><td>$12,523.05</td><td>4.60%</td></tr>
+<tr><td>All the time (continuous)</td><td>$12,523.23</td><td>4.60%</td></tr>
+</tbody>
+</table>
+<p>More frequent compounding does help — but only by about $61 from the slowest to the fastest on this example. The <strong>rate</strong> and the <strong>term</strong> matter far more than how often interest is added. So do not pick a CD just because it compounds daily. Pick it for a good rate and a term you can live with.</p>
+
+<h2>4. Short term or long term?</h2>
+<p>Terms run from a few months to 5 years or more. As a rule, <strong>longer terms pay higher rates</strong>, because you are giving the bank your money for longer. But a longer term also means your money is locked away longer — and if rates rise while you wait, you are stuck with the old, lower rate.</p>
+<p>A short example: <strong>$5,000 at 4.00% for 1 year</strong>, with monthly compounding, grows to <strong>$5,203.71</strong> — $203.71 of interest. That is a good place for money you will need in about a year, like a car repair fund or next year's holiday. A 5-year CD pays more, but only makes sense for money you truly will not need for 5 years.</p>
+<p>Ask yourself one question before you pick a term: <strong>"When will I need this money?"</strong> Then pick a term that ends before that date — not after it.</p>
+
+<h2>5. What happens when a CD matures?</h2>
+<p>When the term ends, the bank does not just send you a check on its own. Usually one of three things happens, and the bank tells you which one when you open the account:</p>
+<ol>
+<li><strong>It renews itself.</strong> Many CDs roll over into a new CD of the same term, at whatever rate the bank offers that day. If you do nothing, your money locks away again.</li>
+<li><strong>It moves to a savings account.</strong> Some banks put the money in your savings account, where you can take it out freely.</li>
+<li><strong>You choose.</strong> You get a short window — often about 7 to 10 days, called a grace period — to take the money, move it, or open a new CD.</li>
+</ol>
+<p>The easy mistake is to forget the maturity date and let the CD renew into a term you did not want. Put the date in your calendar on the day you open the CD. It takes one minute and saves a 5-year surprise.</p>
+
+<h2>6. The early-withdrawal penalty</h2>
+<p>This is the part people miss. If you take money out of a CD before it matures, the bank charges a <strong>penalty</strong>, taken out of your interest (and, in rare cases, out of your deposit too).</p>
+<p>How big is it? It depends on the bank and the term. As a rough guide, banks often charge about 3 months of interest on short-term CDs, about 6 months of interest on 1–5 year CDs, and 6 to 12 months or more on long-term CDs. Check the exact penalty before you open the account — it is always written in the terms.</p>
+<p>On our example CD — $10,000 at 4.50% for 5 years — the interest earned in the first 6 months is <strong>$227.12</strong>. So a 6-month penalty on that CD would cost about <strong>$227</strong>. You would still keep the rest of your interest, but $227 is a real loss for taking the money out early. That is why the golden rule of CDs is simple: <strong>only put in money you will not need before the term ends.</strong></p>
+<p>Some banks offer "no-penalty" CDs. They let you take the money out early without a penalty, but they usually pay a lower rate. That can be a fair trade if you are not sure about the timing.</p>
+
+<h2>7. A CD ladder: the trick for money you need bit by bit</h2>
+<p>What if you want the higher rates of long CDs, but you also want some money to come free every year? That is what a <strong>CD ladder</strong> does.</p>
+<p>Say you have $15,000. Instead of one 3-year CD, you split it into three $5,000 CDs at 4.00%, with monthly compounding:</p>
+<ul class="tight">
+<li>A 1-year CD, which grows to <strong>$5,203.71</strong></li>
+<li>A 2-year CD, which grows to <strong>$5,415.71</strong></li>
+<li>A 3-year CD, which grows to <strong>$5,636.36</strong></li>
+</ul>
+<p>Together, the ladder is worth <strong>$16,255.78</strong> — $1,255.78 of interest on your $15,000. And every year, one CD matures, so you get a chance to take money out or open a new CD at the new rate. If rates have gone up, your new CD earns the higher rate. If you need cash that year, you take it from the CD that just matured — no penalty.</p>
+<p>A ladder does not earn more than one big CD of the same length. Its value is flexibility: money frees up every year instead of all at once.</p>
+
+<h2>8. CD vs savings account: which one wins?</h2>
+<p>It depends on what the money is for:</p>
+<ul class="tight">
+<li><strong>A savings account wins when you need the money soon.</strong> Your emergency fund belongs in savings, not in a CD. An emergency is, by definition, money you need now — and a CD charges you a penalty for exactly that.</li>
+<li><strong>A CD wins when you know the date.</strong> Money for a house deposit next year, a wedding in 18 months, or a car in 2 years — a CD usually pays more than a savings account for that money, and you do not need it before the date anyway.</li>
+<li><strong>A CD also wins when you want certainty.</strong> The rate is fixed when you open it. A savings account rate can fall any month. If rates fall, your CD keeps paying the old rate until it matures.</li>
+</ul>
+<p>One more difference: a savings account lets you add money any time. A regular CD does not — you put the money in once, at the start. (Some "add-on" CDs allow extra deposits, but they are less common.)</p>
+
+<h2>9. Do you pay tax on CD interest?</h2>
+<p>Yes. In the US, the interest a CD earns is taxed as income in the year you earn it, even if you do not take it out. The bank sends you a Form 1099-INT showing the interest for the year, and you report it on your tax return.</p>
+<p>On our example CD — $10,000 at 4.50% for 5 years — the total interest is $2,517.96. At a 22% tax rate, the tax on that interest is <strong>$553.95</strong>, leaving <strong>$1,964.01</strong> after tax and an after-tax balance of <strong>$11,964.01</strong>. That is still a gain, but it is worth knowing before you count the full $2,517.96 as yours. You can see the after-tax numbers for your own rate on our <a href="/cd-calculator">CD calculator</a> — just enter your tax rate and it shows the tax line for you.</p>
+
+<h2>10. When is a CD the wrong choice?</h2>
+<p>A CD is a good tool, but it is the wrong tool in these cases:</p>
+<ul class="tight">
+<li><strong>Money you might need soon.</strong> If this is your emergency fund, keep it in savings. A penalty is the last thing you need in an emergency.</li>
+<li><strong>Money you need to grow fast.</strong> A CD protects your money, but it does not grow it fast. Over many years, its return is usually lower than other long-term options — and lower than the cost of paying down an expensive loan. If you carry a loan at a high rate, paying extra on the loan often saves more than a CD earns. Our guide on <a href="/blog/does-paying-extra-on-a-loan-save-money">paying extra on a loan</a> works through the numbers.</li>
+<li><strong>When rates are rising fast.</strong> If rates are climbing, locking in for 5 years can mean watching better rates pass you by. A short CD, or a ladder, is the safer choice then.</li>
+<li><strong>When prices are rising faster than your rate.</strong> If the things you buy get more expensive by 5% a year and your CD pays 4.50%, your money is still losing buying power, slowly. A CD protects your money from loss — it does not promise to beat rising prices.</li>
+</ul>
+
+<h2>How to check your own CD</h2>
+<p>You do not need to do any of this math by hand. Our free <a href="/cd-calculator">CD calculator</a> does it for you: enter your deposit, rate, how often interest is added, and the term, and it shows the end balance, the interest earned, the APY, and a year-by-year table — plus the after-tax figures if you enter your tax rate. Try your own numbers before you open a CD, and compare two or three terms side by side. The best CD is not the one with the biggest headline rate. It is the one whose term ends when you need the money.</p>
+
+<h2>Frequently asked questions about CDs</h2>
+<div class="faq">
+<details><summary>What is a CD in simple words?</summary><p>A CD is a savings deal with a bank. You leave your money with the bank for a set time, like 1 year or 5 years, and the bank pays you interest for it. When the time ends, you get your money back plus the interest.</p></details>
+<details><summary>Is my money safe in a CD?</summary><p>In the US, CDs from insured banks and credit unions are covered up to $250,000 per depositor, per bank — by the FDIC for banks and the NCUA for credit unions. Your deposit is safe as long as you stay within that limit at one bank.</p></details>
+<details><summary>How much does a $10,000 CD earn?</summary><p>It depends on the rate and the term. At 4.50% for 5 years, with monthly compounding, $10,000 grows to $12,517.96 — $2,517.96 of interest. At 5.00% for 1 year, the same $10,000 grows to $10,500.00. Try your own numbers on our CD calculator.</p></details>
+<details><summary>Can I take money out of a CD early?</summary><p>Yes, but you usually pay a penalty — often several months of interest. On a $10,000 CD at 4.50%, a 6-month penalty is about $227. Some no-penalty CDs let you withdraw early for free, but they usually pay a lower rate.</p></details>
+<details><summary>What happens when my CD matures?</summary><p>The bank usually renews it into a new CD of the same term, moves the money to your savings account, or gives you a short grace period — often about 7 to 10 days — to decide. Put the maturity date in your calendar when you open the CD, so it does not renew into a term you did not want.</p></details>
+</div>
+
+<h2>Keep reading</h2>
+<div class="state-cards">
+  <a class="state-card" href="/cd-calculator"><h3>CD Calculator</h3><p>Run your own deposit, rate and term — end balance, interest earned, APY and a year-by-year table, free.</p></a>
+  <a class="state-card" href="/blog/does-paying-extra-on-a-loan-save-money"><h3>Does Paying Extra on a Loan Really Save Money?</h3><p>When extra loan payments beat saving — the real numbers on a $25,000 loan and a mortgage.</p></a>
+  <a class="state-card" href="/blog/how-much-tax-is-taken-out-of-my-paycheck"><h3>How Much Tax Is Taken Out of My Paycheck?</h3><p>Every layer of a US paycheck taken apart, with a $65,000 Texas example.</p></a>
+  <a class="state-card" href="/blog/biweekly-vs-monthly-pay"><h3>Biweekly vs Monthly Pay: Which Is Better?</h3><p>How pay timing changes your months — and the two three-paycheck months explained.</p></a>
+  <a class="state-card" href="/how-we-calculate"><h3>How We Calculate</h3><p>How every calculator on this site works: the method, the tables and the formulas.</p></a>
+</div>
+</div>
+</main>
+
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+</body>
+</html>

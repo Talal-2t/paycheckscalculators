@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CD Calculator — Certificate of Deposit Interest (2026)</title>
+<meta name="description" content="Free CD calculator: enter your deposit, interest rate and term to see your end balance, total interest and APY, with an accumulation schedule by year.">
+<link rel="canonical" href="https://paycheckscalculators.com/cd-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CD Calculator",
+  "url": "https://paycheckscalculators.com/cd-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free CD calculator (certificate of deposit calculator). Calculate the end balance, total interest earned and APY of a CD for any compounding frequency — annually, semiannually, quarterly, monthly, daily or continuously — with an optional after-tax result and a year-by-year accumulation schedule."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "CD Calculator", "item": "https://paycheckscalculators.com/cd-calculator" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is CD interest calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With the compound interest formula A = P(1 + r/n)^(n×t), where P is your deposit, r is the annual rate, n is how many times a year interest compounds and t is the term in years. For $10,000 at 4.50% compounded monthly over 5 years, that is $10,000 × (1 + 0.045/12)^60 = $12,517.96, so the interest earned is $2,517.96. With continuous compounding the formula is A = P × e^(r×t)." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between APY and APR on a CD?",
+      "acceptedAnswer": { "@type": "Answer", "text": "APR is the nominal annual rate before compounding. APY (annual percentage yield) is what you actually earn in a year once compounding is counted, so APY is the number to compare between CDs. A rate of 4.50% APR compounded monthly works out to a 4.59% APY. In this calculator, if you choose annual compounding the rate you enter is treated as the APY; for every other compounding frequency it is treated as the APR and the equivalent APY is calculated and shown." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much interest will $10,000 earn in a CD?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the rate, the term and the compounding. At 4.50% compounded monthly for 5 years, $10,000 earns $2,517.96 and grows to $12,517.96. At the same 4.50% as an annually compounded APY it earns a little less — $2,461.82, ending at $12,461.82 — because the interest is only credited once a year. Enter the exact offer you are considering to see its figures." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I take my money out of a CD early?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Almost every bank charges an early withdrawal penalty, stated in the CD agreement as a number of months of interest. Short-term CDs commonly carry a penalty of about 3 months of interest, CDs of one to five years often charge around 6 months of interest, and some long-term CDs charge 12 months or more. If you withdraw before the CD has earned that much interest, the rest of the penalty can come out of your principal, so you can get back less than you deposited. No-penalty CDs exist but pay lower rates." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to pay tax on CD interest?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the US, CD interest is taxed as ordinary income in the year it is earned — even on a multi-year CD that does not pay out until maturity, and even if the interest stays in the account. Your bank reports it each year on Form 1099-INT, and most states tax it too. On the default example here, $2,517.96 of interest at a 22% marginal rate means about $553.95 of tax, leaving $1,964.01 after tax. Enter your marginal rate in the calculator to see your own after-tax result." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CD ladder, and should I build one?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A CD ladder splits one deposit across several CDs with staggered terms — for example $10,000 into five $2,000 CDs maturing in 1, 2, 3, 4 and 5 years. Each year one CD matures; you can spend it or, more usually, reinvest it in a new longest-term CD. A ladder earns long-term rates on most of your money while still freeing up a slice every year, which softens both the risk of locking everything in just before rates rise and the risk of having to break a CD early. It suits savers who want steady access without giving up the higher rates of longer terms." }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator" class="active">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › CD Calculator</p>
+<h1>CD Calculator</h1>
+<p class="lede">Money you cannot afford to risk still deserves to grow. This <strong>CD calculator</strong> — a certificate of deposit calculator — works out exactly what a CD will be worth at maturity: your <strong>end balance</strong>, the <strong>total interest earned</strong> and the <strong>APY</strong>, for any compounding frequency from annual to continuous. Use it as a <strong>CD interest calculator</strong> to compare real offers side by side: enter the deposit, the rate and the term a bank quotes you, and see in dollars — not just percentages — which certificate of deposit actually pays more.</p>
+
+<section class="calculator" id="cd-calculator" aria-label="CD calculator">
+  <div class="calc-grid">
+    <form id="cd-form" novalidate>
+      <div class="field">
+        <label for="cd-deposit">Initial deposit ($)</label>
+        <input type="number" id="cd-deposit" value="10000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="cd-rate">Interest rate (%)</label>
+        <input type="number" id="cd-rate" value="4.5" min="0" step="any" inputmode="decimal">
+        <div class="hint">The rate the bank quotes. If interest compounds annually, enter the APY; for any other compounding, enter the APR and the calculator works out the APY — see APY vs APR below.</div>
+      </div>
+      <div class="field">
+        <label for="cd-compounding">Compounding frequency</label>
+        <select id="cd-compounding">
+          <option value="annually">Annually</option>
+          <option value="semiannually">Semiannually (2× a year)</option>
+          <option value="quarterly">Quarterly (4× a year)</option>
+          <option value="monthly" selected>Monthly (12× a year)</option>
+          <option value="daily">Daily (365× a year)</option>
+          <option value="continuously">Continuously</option>
+        </select>
+        <div class="hint">How often the bank adds the interest you have earned to your balance. More frequent compounding earns slightly more.</div>
+      </div>
+      <div class="input-row">
+        <div class="field"><label for="cd-years">Term — years</label><input type="number" id="cd-years" value="5" min="0" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="cd-months">Term — months</label><input type="number" id="cd-months" value="0" min="0" step="any" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="cd-tax">Marginal tax rate % (optional)</label>
+        <input type="number" id="cd-tax" value="0" min="0" step="any" inputmode="decimal">
+        <div class="hint">Optional. Your tax bracket on interest income, used to show an after-tax result. Leave at 0 to ignore tax.</div>
+      </div>
+      <button class="calc-btn" id="cd-btn" type="button">Calculate CD interest</button>
+      <p class="small">Interest is compounded at the frequency you choose and left in the CD to grow — no withdrawals and no extra deposits.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your CD value at maturity</h2>
+      <div class="net-big" id="cd-end-balance">$12,517.96</div>
+      <div class="net-sub"><span id="cd-term-summary">after 5 years · APY 4.59%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="cd-summary-body"><tr><td>Initial deposit</td><td>$10,000.00</td></tr><tr><td>Interest earned</td><td>$2,517.96</td></tr><tr><td>APY</td><td>4.59%</td></tr><tr class="total"><td>End balance</td><td>$12,517.96</td></tr></tbody></table>
+      <div id="cd-tax-info" style="display:none"></div>
+      <div class="estimate-note"><strong>Estimate only — not financial advice.</strong> This calculator assumes the rate stays fixed for the whole term, all interest is left in the CD to compound, and the CD is held to maturity. It does not model early withdrawal penalties — see the notes below.</div>
+    </div>
+  </div>
+  <h2 class="res-h">Accumulation schedule by year</h2>
+  <table class="data"><thead><tr><th>Year</th><th>Interest earned</th><th>Total interest</th><th>Ending balance</th></tr></thead><tbody id="cd-yearly-body"><tr><td>Year 1</td><td>$459.40</td><td>$459.40</td><td>$10,459.40</td></tr><tr><td>Year 2</td><td>$480.50</td><td>$939.90</td><td>$10,939.90</td></tr><tr><td>Year 3</td><td>$502.58</td><td>$1,442.48</td><td>$11,442.48</td></tr><tr><td>Year 4</td><td>$525.66</td><td>$1,968.14</td><td>$11,968.14</td></tr><tr><td>Year 5</td><td>$549.82</td><td>$2,517.96</td><td>$12,517.96</td></tr></tbody></table>
+  <details class="advanced" id="cd-schedule-details">
+    <summary>See the full month-by-month accumulation schedule</summary>
+    <p class="small">The interest earned in every month of the term, and the balance at the end of it. The schedule is built when you open this section, and it follows the figures you enter above.</p>
+    <table class="data"><thead><tr><th>Month</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody id="cd-schedule-body"></tbody></table>
+  </details>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">How CD interest is calculated</h2>
+<p>A certificate of deposit pays <strong>compound interest</strong>: the bank periodically adds the interest you have earned to your balance, and from then on that interest earns interest too. Almost every CD in the United States is priced with the same compound interest formula:</p>
+<p style="text-align:center;font-size:1.08rem"><strong>A = P × (1 + r/n)<sup>n×t</sup></strong></p>
+<p>The letters stand for the things you enter above. <strong>P</strong> is the principal — your initial deposit. <strong>r</strong> is the annual interest rate as a decimal. <strong>n</strong> is the number of times a year interest compounds — 1 for annually, 4 for quarterly, 12 for monthly, 365 for daily. <strong>t</strong> is the term in years, and <strong>A</strong> is the amount you end up with. The interest earned is simply A − P.</p>
+<p>Worked through for the defaults on this page — $10,000 at 4.50% compounded monthly for 5 years — the monthly rate is 0.045 ÷ 12 = 0.00375, and interest is credited 60 times, so A = $10,000 × (1.00375)<sup>60</sup> = <strong>$12,517.96</strong>. The interest is <strong>$2,517.96</strong>. Notice how the growth accelerates in the accumulation schedule above: the first month earns $37.50 of interest, but the sixtieth earns $46.77, because by then the bank is paying interest on five years of accumulated interest as well as on your original deposit. In year 1 the CD earns $459.40; in year 5 it earns $549.82 — nearly 20% more, on exactly the same rate.</p>
+<p>One special case: with <strong>continuous</strong> compounding, interest is credited constantly rather than on a schedule, and the formula becomes A = P × e<sup>r×t</sup>. It is the mathematical limit of compounding ever more frequently, and this calculator offers it because a few banks and most textbooks use it. As the comparison table below shows, in practice it pays only a few dollars more than daily compounding.</p>
+</div>
+
+<h2>APY vs APR: the two rates every CD shopper must know</h2>
+<p>The most common source of confusion when comparing CDs is that two different "rates" are in play. The <strong>APR</strong> (annual percentage rate) is the nominal rate — the headline number before compounding is taken into account. The <strong>APY</strong> (annual percentage yield) is the effective rate: what your money actually earns over a year once the interest itself starts earning interest. Because compounding always adds a little extra, the APY is always equal to or higher than the APR, and the gap grows the more often interest compounds.</p>
+<p>US banks are required to advertise the APY on deposit accounts, so the big number on a CD offer is usually the APY — but the underlying contract rate (the APR) is what the bank actually applies at each compounding. To compare two CDs honestly, compare APYs: a 4.50% APR compounded monthly (a 4.59% APY) genuinely beats a 4.55% APY compounded annually, even though "4.55" looks bigger than "4.50".</p>
+<p>This calculator follows the convention used by the major CD calculators: <strong>if you choose annual compounding, the rate you enter is treated as the APY</strong> (with one compounding a year, the bank is simply paying that yield); <strong>for every other frequency, the rate you enter is treated as the APR</strong>, and the equivalent APY is calculated and shown in the results. So if a bank quotes you an APY for a monthly-compounding CD, either pick "Annually" to model the yield directly, or expect the APY shown here to come out a little higher than the APR you typed in — that difference is the compounding, working exactly as it should.</p>
+
+<h2>How compounding frequency changes your interest</h2>
+<p>Same deposit, same 4.50% rate, same 5-year term — only the compounding changes:</p>
+<table class="data">
+<thead><tr><th>Compounding</th><th>Rate entered as</th><th>APY</th><th>Interest earned</th><th>End balance</th></tr></thead>
+<tbody>
+<tr><td>Annually</td><td>APY</td><td>4.50%</td><td>$2,461.82</td><td>$12,461.82</td></tr>
+<tr><td>Semiannually</td><td>APR</td><td>4.55%</td><td>$2,492.03</td><td>$12,492.03</td></tr>
+<tr><td>Quarterly</td><td>APR</td><td>4.58%</td><td>$2,507.51</td><td>$12,507.51</td></tr>
+<tr><td>Monthly</td><td>APR</td><td>4.59%</td><td><strong>$2,517.96</strong></td><td><strong>$12,517.96</strong></td></tr>
+<tr><td>Daily</td><td>APR</td><td>4.60%</td><td>$2,523.05</td><td>$12,523.05</td></tr>
+<tr><td>Continuously</td><td>APR</td><td>4.60%</td><td>$2,523.23</td><td>$12,523.23</td></tr>
+</tbody>
+</table>
+<p>Two lessons from the table. First, compounding frequency is worth real money — monthly compounding earns $56.14 more than annual compounding on this deposit — so it is always worth checking which frequency a bank uses. Second, the gains flatten out quickly: daily compounding beats monthly by just $5.09 over five years, and continuous compounding adds only 18 cents more. The rate and the term move your result far more than the last steps of compounding frequency, so never choose a lower rate just because it compounds daily.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">Early withdrawal penalties: read this before you lock money away</h2>
+<p>A CD's rate is guaranteed only if you leave the money untouched until maturity. Break the CD early and almost every bank charges a penalty, written into the account agreement as a number of months of interest. The exact terms vary by bank and by term, but typical penalties look like this:</p>
+<ul class="tight">
+<li><strong>Short-term CDs (terms up to about a year):</strong> commonly around 3 months of interest.</li>
+<li><strong>Mid-term CDs (roughly 1 to 5 years):</strong> commonly around 6 months of interest.</li>
+<li><strong>Long-term CDs (5 years and over):</strong> often 6 to 12 months of interest, and sometimes more.</li>
+</ul>
+<p>The part savers often miss: the penalty is charged against interest <em>earned</em>, and if you withdraw before the CD has earned enough interest to cover it, the remainder comes out of your <strong>principal</strong> — you can genuinely get back less than you deposited. On the default CD above, a 6-month-interest penalty for breaking the CD near the end of year 1 would cost roughly $230 — about half of everything it had earned. Some banks soften this with <strong>no-penalty CDs</strong>, which let you withdraw after a short waiting period (often the first week) without a penalty, in exchange for a noticeably lower rate. Brokered CDs bought through a brokerage are different again: they usually cannot be redeemed early at the bank at all, only sold to another investor at whatever price the market offers, which can be less than you paid if rates have risen.</p>
+<p>The practical rule: only lock away money you are confident you will not need before maturity, and keep a separate emergency fund in an ordinary savings account for the unexpected. Within those limits, deposits at FDIC-insured banks are insured up to $250,000 per depositor, per bank, per ownership category (NCUA insurance is the credit-union equivalent) — one reason CDs are the classic home for money that cannot be risked.</p>
+</div>
+
+<h2>What is a CD ladder?</h2>
+<p>A <strong>CD ladder</strong> is a way to get long-term rates without locking all your money away for the longest term. Instead of putting $10,000 into a single 5-year CD, you split it into five $2,000 CDs maturing in 1, 2, 3, 4 and 5 years. When the 1-year CD matures, you reinvest it in a new 5-year CD — and from then on, one rung of the ladder matures every year, each time rolled into the longest, best-paying term.</p>
+<p>The ladder buys you three things. Most of your money is always earning the higher rates paid on long terms. A slice of it becomes available every year without any penalty, which is real flexibility if your plans change. And you are never forced to reinvest everything at one moment's rates: if rates rise, your maturing rungs catch the new rates within a year; if rates fall, most of your money is still locked into the older, higher ones. The cost is a little administration — several accounts to open and renew — and a lower average rate in the very first years, while the short rungs are still in place. For savers building toward a known future expense, or retirees who want a predictable yearly maturity, it is usually the smartest structure. Try the numbers here: run each rung through the calculator at its own term and rate to see exactly what your ladder would pay.</p>
+
+<h2>Taxes on CD interest</h2>
+<p>CD interest is not tax-free, and its timing surprises many savers. In the US it is taxed as <strong>ordinary income in the year it is earned</strong> — not the year you receive it. On a multi-year CD that pays everything at maturity, your bank still reports each year's interest to you (and the IRS) on <strong>Form 1099-INT</strong>, and you owe tax on it annually even though the cash is still locked in the CD. Most states tax CD interest as well. That is why the calculator has a marginal tax rate field: enter your combined bracket and it shows the tax on your interest and the after-tax balance alongside the headline figures.</p>
+<p>On the default example, the $2,517.96 of interest at a 22% marginal rate means an estimated <strong>$553.95 of tax</strong>, leaving <strong>$1,964.01</strong> of interest and an after-tax end balance of <strong>$11,964.01</strong> — the honest number to compare against, say, a Treasury bill, whose interest is exempt from state tax. The main exceptions: CDs held inside an IRA or other tax-advantaged account, where the interest is sheltered until withdrawal (or, in a Roth IRA, potentially forever). This calculator always shows the pre-tax maturity value as the headline, because that is what the bank pays; the tax estimate is yours to switch on.</p>
+
+<h2>Worked examples</h2>
+<p>Calculated with the same math as the calculator above:</p>
+<table class="data">
+<thead><tr><th>Deposit</th><th>Rate</th><th>Compounding</th><th>Term</th><th>Interest earned</th><th>APY</th><th>End balance</th></tr></thead>
+<tbody>
+<tr><td>$5,000.00</td><td>4%</td><td>Monthly</td><td>1 year</td><td>$203.71</td><td>4.07%</td><td>$5,203.71</td></tr>
+<tr><td>$10,000.00</td><td>4.5%</td><td>Monthly</td><td>5 years</td><td><strong>$2,517.96</strong></td><td><strong>4.59%</strong></td><td><strong>$12,517.96</strong></td></tr>
+<tr><td>$25,000.00</td><td>5%</td><td>Quarterly</td><td>3 years</td><td>$4,018.86</td><td>5.09%</td><td>$29,018.86</td></tr>
+<tr><td>$50,000.00</td><td>4.25%</td><td>Annually (APY)</td><td>2 years</td><td>$4,340.31</td><td>4.25%</td><td>$54,340.31</td></tr>
+</tbody>
+</table>
+<p class="small">Rates are examples for illustration, not offers. What a bank pays you depends on the rate and compounding in your own CD agreement.</p>
+
+<h2>Frequently asked questions about CD interest</h2>
+<div class="faq">
+<details><summary>How is CD interest calculated?</summary><p>With the compound interest formula A = P(1 + r/n)^(n×t), where P is your deposit, r is the annual rate, n is how many times a year interest compounds and t is the term in years. For $10,000 at 4.50% compounded monthly over 5 years, that is $10,000 × (1 + 0.045/12)^60 = $12,517.96, so the interest earned is $2,517.96. With continuous compounding the formula is A = P × e^(r×t).</p></details>
+<details><summary>What is the difference between APY and APR on a CD?</summary><p>APR is the nominal annual rate before compounding. APY (annual percentage yield) is what you actually earn in a year once compounding is counted, so APY is the number to compare between CDs. A rate of 4.50% APR compounded monthly works out to a 4.59% APY. In this calculator, if you choose annual compounding the rate you enter is treated as the APY; for every other compounding frequency it is treated as the APR and the equivalent APY is calculated and shown.</p></details>
+<details><summary>How much interest will $10,000 earn in a CD?</summary><p>It depends on the rate, the term and the compounding. At 4.50% compounded monthly for 5 years, $10,000 earns $2,517.96 and grows to $12,517.96. At the same 4.50% as an annually compounded APY it earns a little less — $2,461.82, ending at $12,461.82 — because the interest is only credited once a year. Enter the exact offer you are considering to see its figures.</p></details>
+<details><summary>What happens if I take my money out of a CD early?</summary><p>Almost every bank charges an early withdrawal penalty, stated in the CD agreement as a number of months of interest. Short-term CDs commonly carry a penalty of about 3 months of interest, CDs of one to five years often charge around 6 months of interest, and some long-term CDs charge 12 months or more. If you withdraw before the CD has earned that much interest, the rest of the penalty can come out of your principal, so you can get back less than you deposited. No-penalty CDs exist but pay lower rates.</p></details>
+<details><summary>Do I have to pay tax on CD interest?</summary><p>Yes. In the US, CD interest is taxed as ordinary income in the year it is earned — even on a multi-year CD that does not pay out until maturity, and even if the interest stays in the account. Your bank reports it each year on Form 1099-INT, and most states tax it too. On the default example here, $2,517.96 of interest at a 22% marginal rate means about $553.95 of tax, leaving $1,964.01 after tax. Enter your marginal rate in the calculator to see your own after-tax result.</p></details>
+<details><summary>What is a CD ladder, and should I build one?</summary><p>A CD ladder splits one deposit across several CDs with staggered terms — for example $10,000 into five $2,000 CDs maturing in 1, 2, 3, 4 and 5 years. Each year one CD matures; you can spend it or, more usually, reinvest it in a new longest-term CD. A ladder earns long-term rates on most of your money while still freeing up a slice every year, which softens both the risk of locking everything in just before rates rise and the risk of having to break a CD early. It suits savers who want steady access without giving up the higher rates of longer terms.</p></details>
+</div>
+
+<h2>More calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/loan-payment-calculator"><h3>Loan Payment Calculator</h3><p>The mirror image of a CD: see the monthly payment, total interest and amortization schedule for any fixed-rate loan.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Building your deposit the slow way? See what your extra hours pay at 1.5× or 2×, per week and per year.</p></a>
+  <a class="state-card" href="/"><h3>Paycheck Calculator</h3><p>See what actually lands in your account each pay period after federal tax, FICA and state tax — the money your savings come out of.</p></a>
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — your paycheck only loses federal tax and FICA.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>California's nine state brackets from 1% to 12.3%, plus the 1.3% CA SDI deduction most calculators forget.</p></a>
+</div>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/cd-calculator.js"></script>
+</body>
+</html>

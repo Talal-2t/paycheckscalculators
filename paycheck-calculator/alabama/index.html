@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alabama Paycheck Calculator — Take-Home Pay (2026)</title>
+<meta name="description" content="Free Alabama paycheck calculator for 2026. Estimate take-home pay after federal tax, FICA and Alabama tax — with the federal tax deduction most sites miss.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator/alabama">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Alabama Paycheck Calculator",
+  "url": "https://paycheckscalculators.com/paycheck-calculator/alabama",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free paycheck calculator for Alabama workers. Estimate take-home pay after federal income tax, FICA and Alabama state income tax for 2026 — including the sliding standard deduction and Alabama's uncapped deduction for federal income tax paid, using 2026 tax tables."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Alabama Paycheck Calculator", "item": "https://paycheckscalculators.com/paycheck-calculator/alabama" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What taxes are taken out of an Alabama paycheck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four things for most workers: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Alabama state income tax, and any deductions you chose yourself, such as a 401(k). Alabama's state tax is 2% to 5% of your Alabama taxable income — what is left after the sliding standard deduction, the $1,500 personal exemption and a deduction for the federal income tax you paid. Alabama has no state-run local income tax, but a few cities — Birmingham (1%), Gadsden (2%) and Opelika (1%) — charge an occupational tax on wages earned inside the city, which is not part of this calculator's estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Alabama state income tax rate for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three rates: 2% on the first $500 of taxable income, 4% on the next $2,500, and 5% on everything above $3,000 (the thresholds double for married couples filing jointly). Those brackets have barely moved since 1935, so almost every full-time worker pays 5% on nearly all of their taxable income. What keeps the real bill lower is what comes off before the brackets: on a $65,000 salary, single, the deductions bring the taxable income down to $55,380 and the tax to $2,729.00 a year — about 4.2% of the gross salary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I really deduct my federal income tax in Alabama?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Alabama is one of only three states that let you subtract the federal income tax you actually paid from your state taxable income, and Alabama's deduction has no cap. On a $65,000 salary the federal tax is $5,620, and deducting it saves $281.00 a year of Alabama tax at the 5% rate. It is the single biggest reason this calculator's Alabama figure comes out lower than calculators that skip the deduction — if another site shows about $3,010 of Alabama tax on this salary, it has almost certainly left the federal deduction out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Alabama's standard deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It slides with your income — down, not up. A single filer starts with a maximum of $3,000 at $25,999 of income or less, and the deduction then shrinks by $25 for every $500 of income above that, until it reaches its $2,500 floor at $35,500. Married couples filing jointly slide from $8,500 down to a $5,000 floor. So on a $65,000 salary the standard deduction is $2,500, not the $3,000 headline figure many websites print — using the maximum would understate the tax by $25 a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Birmingham charge a local income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Birmingham charges an occupational tax of 1% on wages earned working inside the city — on a $65,000 salary that is $650 a year, withheld by your employer much like a tax. Gadsden charges 2% and Opelika 1%; most Alabama cities charge none. It is a city tax, not a state tax, so it is not included in this calculator's estimate, which covers the Alabama state tax only. If you work in Birmingham, add roughly 1% of your gross pay to the deductions shown on this page to get your true take-home figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Social Security income taxed in Alabama?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Alabama does not tax Social Security benefits at all, and defined-benefit pension income is fully exempt too. Private retirement withdrawals — from a 401(k) or a traditional IRA — are taxed as regular income at the same 2% to 5% rates. That mix is one reason Alabama shows up on lists of tax-friendly states for retirees, even though wages are taxed from the first dollars above the small brackets."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Alabama Paycheck Calculator</p>
+<h1>Alabama Paycheck Calculator</h1>
+<p class="lede">If you are searching for an <strong>alabama paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator alabama</strong> — be careful which result you trust. Alabama looks like a simple flat 5% state, but two reliefs come off your pay <em>before</em> that rate is applied, and the bigger one — a deduction for the <strong>federal income tax you paid</strong>, with no cap — is the one most calculators leave out. Leave it out and the tax on a $65,000 salary comes out <strong>$281 a year too high</strong>. This calculator uses the real 2026 Alabama rules from the Alabama Department of Revenue: see your take-home pay after federal tax, FICA and Alabama tax.</p>
+
+<section class="calculator" id="paycheck-calculator" data-state="AL" data-lock-state="true" aria-label="Alabama paycheck calculator">
+  <div class="calc-grid">
+    <form id="calc-form" novalidate>
+      <div class="locked-note">State is set to <strong>Alabama</strong> on this page. Need a different state? Try the <a href="/paycheck-calculator/texas">Texas</a>, <a href="/paycheck-calculator/florida">Florida</a>, <a href="/paycheck-calculator/ohio">Ohio</a>, <a href="/paycheck-calculator/california">California</a>, <a href="/paycheck-calculator/illinois">Illinois</a>, <a href="/paycheck-calculator/georgia">Georgia</a>, <a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>, <a href="/paycheck-calculator/new-york">New York</a>, <a href="/paycheck-calculator/washington">Washington</a>, <a href="/paycheck-calculator/arizona">Arizona</a>, <a href="/paycheck-calculator/virginia">Virginia</a>, <a href="/paycheck-calculator/north-carolina">North Carolina</a>, <a href="/paycheck-calculator/new-jersey">New Jersey</a>, <a href="/paycheck-calculator/michigan">Michigan</a>, <a href="/paycheck-calculator/oregon">Oregon</a>, <a href="/paycheck-calculator/maryland">Maryland</a>, <a href="/paycheck-calculator/indiana">Indiana</a>, <a href="/paycheck-calculator/colorado">Colorado</a>, <a href="/paycheck-calculator/utah">Utah</a>, <a href="/paycheck-calculator/wisconsin">Wisconsin</a>, <a href="/paycheck-calculator/oklahoma">Oklahoma</a>, or <a href="/paycheck-calculator/massachusetts">Massachusetts</a> calculator.</div>
+      <div class="field">
+        <label for="calc-state">State</label>
+        <select id="calc-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA">California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA">Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA">Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option><option value="MI">Michigan</option><option value="OR">Oregon</option><option value="MD">Maryland</option><option value="IN">Indiana</option><option value="CO">Colorado</option><option value="UT">Utah</option><option value="WI">Wisconsin</option><option value="AL" selected>Alabama</option><option value="OK">Oklahoma</option><option value="MA">Massachusetts</option></select>
+      </div>
+      <div class="field">
+        <label for="calc-pay-type">How are you paid?</label>
+        <select id="calc-pay-type">
+          <option value="salary" selected>Salary</option>
+          <option value="hourly">Hourly wage</option>
+        </select>
+      </div>
+      <div id="salary-fields">
+        <div class="input-row">
+          <div class="field"><label for="calc-salary">Salary amount ($)</label><input type="number" id="calc-salary" value="65000" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-salary-basis">Salary is</label><select id="calc-salary-basis"><option value="annual" selected>Per year</option><option value="perPeriod">Per paycheck</option></select></div>
+        </div>
+      </div>
+      <div id="hourly-fields" style="display:none">
+        <div class="input-row">
+          <div class="field"><label for="calc-hourly-rate">Hourly rate ($)</label><input type="number" id="calc-hourly-rate" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-hours">Hours per week</label><input type="number" id="calc-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-frequency">Pay frequency</label>
+        <select id="calc-frequency">
+          <option value="weekly">Weekly (52 paychecks)</option>
+          <option value="biweekly" selected>Bi-weekly — every 2 weeks (26)</option>
+          <option value="semimonthly">Semi-monthly — twice a month (24)</option>
+          <option value="monthly">Monthly (12)</option>
+          <option value="annual">Annual (1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-filing">Filing status</label>
+        <select id="calc-filing">
+          <option value="single" selected>Single</option>
+          <option value="married">Married filing jointly</option>
+          <option value="head">Head of household</option>
+        </select>
+      </div>
+      <div class="field" id="location-row" style="display:none">
+        <label for="calc-location">Where do you live? (New York only)</label>
+        <select id="calc-location">
+          <option value="outside" selected>Outside New York City</option>
+          <option value="nyc">New York City resident</option>
+          <option value="yonkers">Yonkers resident</option>
+        </select>
+        <div class="hint">Only applies when your state is New York: New York City residents pay the city income tax on top of state tax, and Yonkers residents pay a surcharge of 16.75% of their state tax.</div>
+      </div>
+      <div class="field" id="local-row" style="display:none">
+        <label for="calc-local-rate">Local income tax rate % (optional)</label>
+        <input type="number" id="calc-local-rate" value="0" min="0" step="any" inputmode="decimal">
+        <div class="hint">Alabama has no state local income tax — leave this at 0. (A few cities charge an occupational tax instead; see below.)</div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced options (W-4 and deductions)</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="calc-dependents">Dependents amount — Form W-4 Step 3 ($ per year)</label>
+          <input type="number" id="calc-dependents" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">The annual amount from Step 3 of your W-4 (for example $2,000 per qualifying child under 17). It reduces your federal tax in this estimate.</div>
+        </div>
+        <div class="field">
+          <label for="calc-pretax">Pre-tax deductions ($ per paycheck)</label>
+          <input type="number" id="calc-pretax" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Traditional 401(k), HSA and similar. Modelled like a 401(k): they lower income tax but not Social Security/Medicare tax.</div>
+        </div>
+        <div class="field">
+          <label for="calc-extra-withholding">Extra withholding ($ per paycheck)</label>
+          <input type="number" id="calc-extra-withholding" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Any extra amount from Step 4(c) of your W-4. Added to your federal tax.</div>
+        </div>
+      </details>
+      <button class="calc-btn" id="calc-btn" type="button">Calculate my take-home pay</button>
+      <p class="small">Uses 2026 tax tables. Results update automatically as you type.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your estimated take-home pay in Alabama</h2>
+      <div class="net-big" id="res-net-period">$1,987.63</div>
+      <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$51,678.50 per year</span></div>
+      <div class="bar" role="img" aria-label="Breakdown of gross pay">
+        <div id="bar-net" title="Take-home: $51,678.50 (79.5%)" style="background:var(--net);width:79.50538461538461%"></div><div id="bar-fed" title="Federal tax: $5,620.00 (8.6%)" style="background:var(--fed);width:8.646153846153846%"></div><div id="bar-ss" title="Social Security: $4,030.00 (6.2%)" style="background:var(--ss);width:6.2%"></div><div id="bar-med" title="Medicare: $942.50 (1.5%)" style="background:var(--med);width:1.4500000000000002%"></div><div id="bar-state" title="State/local tax: $2,729.00 (4.2%)" style="background:var(--state);width:4.1984615384615385%"></div><div id="bar-pretax" title="Pre-tax deductions: $0.00 (0.0%)" style="background:var(--pretax);width:0%"></div>
+      </div>
+      <div class="bar-legend" id="bar-legend"><span>Take-home 79.5%</span><span>Federal tax 8.6%</span><span>Social Security 6.2%</span><span>Medicare 1.5%</span><span>State/local tax 4.2%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,500.00</td><td>$65,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$-0.00</td><td>$-0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$216.15</td><td>−$5,620.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$155.00</td><td>−$4,030.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$36.25</td><td>−$942.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>−$104.96</td><td>−$2,729.00</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$1,987.63</td><td>$51,678.50</td></tr></tbody></table>
+      <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">Two reliefs come before Alabama's brackets</h2>
+<p>Alabama's tax is worked out in an order that surprises people. The state does not start with your whole salary. It first takes off a <strong>standard deduction</strong> that slides with your income, then a <strong>personal exemption</strong>, and then — the step almost no other state allows — it takes off the <strong>federal income tax you paid</strong>. Only what is left meets the tax brackets. That order is why Alabama's real tax bill is lower than the headline 5% rate suggests.</p>
+<p>Here is the walk-through on a <strong>$65,000 salary, single filer</strong> (the calculator's default). Start with $65,000. The standard deduction at this income is its <strong>$2,500 floor</strong> — not the $3,000 maximum, which only applies at $25,999 of income or less. The personal exemption is <strong>$1,500</strong>. The federal income tax on this salary is <strong>$5,620</strong>, and Alabama lets you deduct all of it. Taxable income is therefore $65,000 − $2,500 − $1,500 − $5,620 = <strong>$55,380</strong>, and the tax on it is <strong>$2,729.00 a year</strong> — $104.96 per bi-weekly paycheck. Take-home pay is <strong>$1,987.63 per paycheck, $51,678.50 a year</strong>. In Texas the same salary takes home $54,407.50, and the gap is exactly $2,729.00 — the Alabama tax, no more and no less, because federal tax and FICA are the same everywhere.</p>
+<p>A married couple on $65,000 gets the joint versions of the same reliefs: a $5,000 standard deduction (the joint floor), a $3,000 exemption and a $3,440 federal tax deduction, leaving $53,560 taxable and a state tax of <strong>$2,598.00</strong> — take-home <strong>$53,989.50 a year ($2,076.52 per paycheck)</strong>. One Alabama quirk hides inside these numbers: because the state deduction follows your federal tax, a traditional 401(k) helps a little less in Alabama than elsewhere — it still cuts your state tax, but as your federal tax falls, the Alabama deduction falls with it.</p>
+</div>
+<h2>Brackets from 1935 that never moved</h2>
+<p>Alabama's income tax brackets were set in <strong>1935</strong> and have essentially never been adjusted for inflation. The top rate of <strong>5%</strong> starts at just <strong>$3,000</strong> of taxable income — a meaningful threshold in 1935, and a rounding error today. The honest way to read the table is that Alabama has a flat 5% tax with a small discount on the first $3,000: the 2% and 4% steps together save a single filer exactly $110 a year compared with a pure 5% rate, and that is all they do.</p>
+<table class="data">
+<caption>Alabama income tax brackets (2026)</caption>
+<thead><tr><th>Taxable income</th><th>Single / head of household</th><th>Married filing jointly</th></tr></thead>
+<tbody>
+<tr><td>First band</td><td>2% up to $500</td><td>2% up to $1,000</td></tr>
+<tr><td>Middle band</td><td>4% from $501 to $3,000</td><td>4% from $1,001 to $6,000</td></tr>
+<tr><td>Top band</td><td>5% above $3,000</td><td>5% above $6,000</td></tr>
+</tbody>
+</table>
+<p>Because the top rate arrives so early, Alabama workers sometimes feel the tax is heavier than it is. The reliefs do the real work: on the $65,000 example above, the effective rate is <strong>4.2% of gross pay</strong>, not 5% — the standard deduction, the exemption and the federal deduction together remove $9,620 of income from the tax altogether. If you want to see how the federal layer, FICA and the state layer stack up on any paycheck, our guide to <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of your paycheck</a> takes a full pay stub apart line by line.</p>
+<h2>The standard deduction that shrinks as you earn more</h2>
+<p>Most states give bigger deductions to bigger households and leave the amount fixed. Alabama does something no reader expects: its standard deduction <strong>shrinks as your income rises</strong>. A single filer earning $25,999 or less gets the full <strong>$3,000</strong>. Above that, the deduction falls by $25 for every $500 of extra income, until it reaches a <strong>$2,500 floor</strong> at $35,500 — and there it stays, however much you earn. Married couples filing jointly slide from <strong>$8,500 down to $5,000</strong> over the same range.</p>
+<table class="data">
+<caption>Alabama's sliding standard deduction — single filer</caption>
+<thead><tr><th>Annual income</th><th>Standard deduction</th></tr></thead>
+<tbody>
+<tr><td>$25,000</td><td>$3,000 (the maximum)</td></tr>
+<tr><td>$30,000</td><td>$2,775</td></tr>
+<tr><td>$35,500 or more</td><td>$2,500 (the floor)</td></tr>
+</tbody>
+</table>
+<p>This is the second place other calculators quietly go wrong: most print the $3,000 maximum for everyone. On a $65,000 salary that overstates the deduction by $500 and understates the tax by $25 a year. Small money — but there is no reason for your estimate to be wrong, so this calculator runs the slide properly. At $25,000, where the full $3,000 still applies, the whole Alabama calculation looks like this: $25,000 − $3,000 − $1,500 − $890 of federal tax = $19,610 taxable, and a state tax of <strong>$940.50 a year</strong>.</p>
+<h2>How Alabama withholding works: Form A-4</h2>
+<p>Alabama has its own withholding certificate, <strong>Form A-4</strong> (the Employee's Withholding Tax Exemption Certificate), which you file with your employer — not with the state. It claims your filing status and exemptions, and your employer withholds using the Alabama Department of Revenue's tables, which build the standard deduction, the exemption and an allowance for federal tax into the withholding itself. The real bill is settled on your Alabama return, <strong>Form 40</strong>, due April 15. This calculator estimates the <strong>actual annual tax</strong>, so compare its numbers with your Form 40, not with a single pay stub — a stub early in the year can look different from the annual figure, especially if your pay changes mid-year. One more withholding note: from 2026, Alabama also has a small deduction for overtime premium pay (up to $1,000 a year, under Act 2026-604) — it belongs to overtime pay only, so it is not part of this salary estimate.</p>
+<table class="data">
+<caption>Alabama tax at a glance (2026)</caption>
+<thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
+<tbody>
+<tr><td>State income tax rates</td><td>2% / 4% / 5% — the top rate starts at just $3,000 of taxable income ($6,000 married filing jointly)</td></tr>
+<tr><td>Standard deduction</td><td>Sliding: $3,000 maximum down to a $2,500 floor, single ($8,500 down to $5,000 married filing jointly)</td></tr>
+<tr><td>Personal exemption</td><td>$1,500 single · $3,000 married filing jointly and head of household</td></tr>
+<tr><td>Federal income tax deduction</td><td>Yes — the federal tax you paid, with no cap (one of only three states)</td></tr>
+<tr><td>Local income tax</td><td>None statewide — a few cities charge an occupational tax (Birmingham 1%, Gadsden 2%, Opelika 1%), not modelled here</td></tr>
+<tr><td>State withholding form</td><td>Form A-4</td></tr>
+<tr><td>State return</td><td>Form 40, due April 15</td></tr>
+<tr><td>Minimum wage</td><td>$7.25 an hour (Alabama has no state minimum wage law — the federal rate applies)</td></tr>
+</tbody>
+</table>
+<h2>The city catch: occupational taxes — and two neighbours with no tax at all</h2>
+<p>Alabama itself charges no local income tax, but a handful of its cities charge an <strong>occupational tax</strong> on wages earned inside the city: <strong>Birmingham 1%</strong>, <strong>Gadsden 2%</strong> and <strong>Opelika 1%</strong> are the best known. It is withheld by your employer and behaves like a local income tax in everything but name. This calculator covers the <strong>state</strong> tax only, so if you work in Birmingham, add about 1% of your gross pay — $650 a year on $65,000 — to the deductions shown here. Most Alabama cities, Huntsville and Mobile among them, charge nothing of the kind.</p>
+<p>The comparison that shapes a lot of Alabama moves is with its neighbours. To the south and east, <strong>Florida</strong> charges no state income tax at all; to the north, <strong>Tennessee</strong> taxes no wages either. On the same $65,000 salary, Florida take-home pay is $54,407.50 — exactly the $2,729.00 of Alabama tax more than Alabama's $51,678.50. Our guide to the <a href="/blog/states-with-no-income-tax">states with no income tax</a> shows the full list and what each one costs or saves at a typical salary. Alabama sits in the middle of the pack: a real tax, but softened by the federal deduction in a way no neighbour except Missouri and Oregon copies.</p>
+<h2>Alabama take-home pay examples (2026)</h2>
+<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<table class="data">
+<thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>$40,000</td><td>$1,538.46</td><td>$281.11</td><td><strong>$1,257.35</strong></td><td>$32,691.00</td></tr>
+<tr><td>$50,000</td><td>$1,923.08</td><td>$373.62</td><td><strong>$1,549.46</strong></td><td>$40,286.00</td></tr>
+<tr><td>$65,000</td><td>$2,500.00</td><td>$512.37</td><td><strong>$1,987.63</strong></td><td>$51,678.50</td></tr>
+<tr><td>$75,000</td><td>$2,884.62</td><td>$635.93</td><td><strong>$2,248.69</strong></td><td>$58,466.00</td></tr>
+<tr><td>$100,000</td><td>$3,846.15</td><td>$958.52</td><td><strong>$2,887.63</strong></td><td>$75,078.50</td></tr>
+</tbody>
+</table>
+<p class="small">"Total tax" is federal income tax + Social Security + Medicare + Alabama state tax. On $65,000, the Alabama-only part is $104.96 per paycheck ($2,729.00 a year). At $120,000 the Alabama tax is $4,881.50 a year and take-home pay is $3,398.79 per paycheck — the federal deduction keeps growing with your federal tax, which is why Alabama's effective rate stays below 5% even at high salaries.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">How pay works in Alabama</h2>
+<p><strong>Minimum wage and overtime.</strong> Alabama is one of the few states with <strong>no state minimum wage law</strong>, so the federal minimum of <strong>$7.25 an hour</strong> applies. There is no Alabama overtime law either — the federal rule does the work: time and a half after <strong>40 hours in a week</strong>. Our <a href="/overtime-calculator">overtime calculator</a> works through the math, and our guide explains whether <a href="/blog/is-overtime-taxed-more">overtime is taxed more</a> (it is not — it just looks that way on a single stub).</p>
+<p><strong>Paydays and filing.</strong> Alabama sets no state payday schedule for most private employers, so your paydays come from your employer's own policy — bi-weekly and semi-monthly are the common patterns, and our guide to <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly pay</a> shows why the two are not the same thing. Your Alabama return — Form 40 — is due <strong>April 15</strong>, the same day as the federal return. One habit worth forming: check the first stub after any pay rise. Because the standard deduction slides down as pay rises, a raise in Alabama is taxed at a slightly higher effective rate than the last dollar of your old pay.</p>
+</div>
+<h2>Frequently asked questions about Alabama paychecks</h2>
+<div class="faq">
+<details><summary>What taxes are taken out of an Alabama paycheck?</summary><p>Four things for most workers: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Alabama state income tax, and any deductions you chose yourself, such as a 401(k). Alabama's state tax is 2% to 5% of your Alabama taxable income — what is left after the sliding standard deduction, the $1,500 personal exemption and a deduction for the federal income tax you paid. Alabama has no state-run local income tax, but a few cities — Birmingham (1%), Gadsden (2%) and Opelika (1%) — charge an occupational tax on wages earned inside the city, which is not part of this calculator's estimate.</p></details>
+<details><summary>What is the Alabama state income tax rate for 2026?</summary><p>Three rates: 2% on the first $500 of taxable income, 4% on the next $2,500, and 5% on everything above $3,000 (the thresholds double for married couples filing jointly). Those brackets have barely moved since 1935, so almost every full-time worker pays 5% on nearly all of their taxable income. What keeps the real bill lower is what comes off before the brackets: on a $65,000 salary, single, the deductions bring the taxable income down to $55,380 and the tax to $2,729.00 a year — about 4.2% of the gross salary.</p></details>
+<details><summary>Can I really deduct my federal income tax in Alabama?</summary><p>Yes. Alabama is one of only three states that let you subtract the federal income tax you actually paid from your state taxable income, and Alabama's deduction has no cap. On a $65,000 salary the federal tax is $5,620, and deducting it saves $281.00 a year of Alabama tax at the 5% rate. It is the single biggest reason this calculator's Alabama figure comes out lower than calculators that skip the deduction — if another site shows about $3,010 of Alabama tax on this salary, it has almost certainly left the federal deduction out.</p></details>
+<details><summary>What is Alabama's standard deduction?</summary><p>It slides with your income — down, not up. A single filer starts with a maximum of $3,000 at $25,999 of income or less, and the deduction then shrinks by $25 for every $500 of income above that, until it reaches its $2,500 floor at $35,500. Married couples filing jointly slide from $8,500 down to a $5,000 floor. So on a $65,000 salary the standard deduction is $2,500, not the $3,000 headline figure many websites print — using the maximum would understate the tax by $25 a year.</p></details>
+<details><summary>Does Birmingham charge a local income tax?</summary><p>Birmingham charges an occupational tax of 1% on wages earned working inside the city — on a $65,000 salary that is $650 a year, withheld by your employer much like a tax. Gadsden charges 2% and Opelika 1%; most Alabama cities charge none. It is a city tax, not a state tax, so it is not included in this calculator's estimate, which covers the Alabama state tax only. If you work in Birmingham, add roughly 1% of your gross pay to the deductions shown on this page to get your true take-home figure.</p></details>
+<details><summary>Is Social Security income taxed in Alabama?</summary><p>No. Alabama does not tax Social Security benefits at all, and defined-benefit pension income is fully exempt too. Private retirement withdrawals — from a 401(k) or a traditional IRA — are taxed as regular income at the same 2% to 5% rates. That mix is one reason Alabama shows up on lists of tax-friendly states for retirees, even though wages are taxed from the first dollars above the small brackets.</p></details>
+</div>
+<h2>Compare nearby states</h2>
+<div class="state-cards">
+  <a class="state-card" href="/paycheck-calculator/florida"><span class="state-badge" aria-hidden="true">FL</span><h3>Florida Paycheck Calculator</h3><p>No state income tax at all. On a $65,000 salary, Florida take-home pay is exactly the $2,729.00 of Alabama tax higher — compare the two side by side.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><span class="state-badge" aria-hidden="true">GA</span><h3>Georgia Paycheck Calculator</h3><p>Flat 4.99% after a $15,000 standard deduction — a much bigger deduction than Alabama's sliding one, one state to the east.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator"><span class="state-badge" aria-hidden="true">TN</span><h3>Tennessee — on the state hub</h3><p>Tennessee taxes no wages at all. Its calculator is being built now — see every live state on our paycheck calculator hub.</p><span class="card-cta">See all states <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× under the federal 40-hour rule Alabama follows.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+</div>
+
+<h2>Sources</h2>
+<p>The 2026 tax figures on this page are checked against these official sources:</p>
+<ul class="tight">
+<li><a href="https://www.irs.gov/individuals/employees/tax-withholding">IRS — Tax Withholding</a></li>
+<li><a href="https://revenue.alabama.gov/individual-corporate/withholding/">Alabama Department of Revenue — Withholding Tax</a></li>
+</ul>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/florida">Florida Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/ohio">Ohio Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/illinois">Illinois Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/georgia">Georgia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/pennsylvania">Pennsylvania Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york">New York Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-york-city">New York City Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/washington">Washington Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/arizona">Arizona Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/virginia">Virginia Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/north-carolina">North Carolina Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/new-jersey">New Jersey Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/michigan">Michigan Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/oregon">Oregon Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/maryland">Maryland Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/indiana">Indiana Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/colorado">Colorado Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/utah">Utah Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/wisconsin">Wisconsin Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/alabama">Alabama Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/oklahoma">Oklahoma Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/massachusetts">Massachusetts Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+</body>
+</html>
