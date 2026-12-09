@@ -259,6 +259,35 @@
  *    deduction, the dependent / age 65+ / blind exemptions and
  *    the no-tax-status / Limited Income Credit rules are not
  *    modelled.
+ *  - Missouri: eight narrow brackets (0%–4.7%, band width $1,348;
+ *    cumulative tax at $9,436 = $262.86) with the SAME thresholds for
+ *    every filing status, applied to income (after pre-tax
+ *    deductions) minus the standard deduction — which follows the
+ *    federal amount exactly ($16,100 / $32,200 / $24,150) — the
+ *    personal exemption ($2,100 / $4,200 / $3,500; the $1,200
+ *    dependent exemption is not modelled) and the federal income
+ *    tax deduction: only a PERCENTAGE of the federal tax, set by
+ *    Missouri AGI band (35% up to $25,000, 25% to $50,000, 15% to
+ *    $100,000, 5% to $125,000, 0% above), capped at $5,000 single /
+ *    $10,000 married (RSMo § 143.171). At $65,000 the deduction is
+ *    15% × $5,620 = $843 — NOT Alabama's full deduction. Kansas
+ *    City and St. Louis each levy a 1% earnings tax on gross
+ *    earnings, handled by the generic local-tax line (default 0,
+ *    presets on the Missouri page); St. Louis's 0.5% employer
+ *    payroll expense tax is employer-paid and not modelled.
+ *    Missouri's official withholding formula ignores the federal
+ *    deduction and the exemption — this estimates the annual
+ *    liability (Form MO-1040), so stubs usually show slightly more
+ *    withheld. Social Security is fully exempt in Missouri.
+ *  - Tennessee / Nevada: NO state income tax and no employee-side
+ *    state payroll line of any kind — the state tax is $0 at every
+ *    income, exactly like Texas and Florida. Tennessee never taxed
+ *    wages, its Hall tax on interest and dividends was repealed in
+ *    2021, and its constitution bars any state or local payroll tax;
+ *    its $400 professional privilege tax is paid directly by the
+ *    professional, never withheld. Nevada never enacted an income
+ *    tax, its constitution prohibits one, and its Modified Business
+ *    Tax is an employer excise tax — never a paycheck deduction.
  * ============================================================================
  */
 (function (global) {
@@ -324,7 +353,7 @@
 
   /*
    * input = {
-   *   state: 'TX' | 'FL' | 'OH' | 'CA' | 'IL' | 'GA' | 'PA' | 'NY' | 'WA' | 'AZ' | 'VA' | 'NC' | 'NJ' | 'MI' | 'OR' | 'MD' | 'IN' | 'CO' | 'UT' | 'WI' | 'AL' | 'OK' | 'MA',
+   *   state: 'TX' | 'FL' | 'OH' | 'CA' | 'IL' | 'GA' | 'PA' | 'NY' | 'WA' | 'AZ' | 'VA' | 'NC' | 'NJ' | 'MI' | 'OR' | 'MD' | 'IN' | 'CO' | 'UT' | 'WI' | 'AL' | 'OK' | 'MA' | 'TN' | 'MO' | 'NV',
    *   payType: 'hourly' | 'salary',
    *   hourlyRate: number, hoursPerWeek: number,          // if hourly
    *   salaryAmount: number, salaryBasis: 'annual' | 'perPeriod', // if salary
@@ -333,7 +362,7 @@
    *   dependentsAmount: number,        // W-4 Step 3 style annual $ amount
    *   preTaxPerPeriod: number,         // 401(k) etc. per paycheck
    *   extraWithholdingPerPeriod: number,
-   *   localTaxRatePct: number,         // Ohio + Pennsylvania pages, % of gross wages
+   *   localTaxRatePct: number,         // Ohio + Pennsylvania + Missouri pages, % of gross wages
    *   nyLocation: 'outside' | 'nyc' | 'yonkers',  // New York page location selector
    *   county: string                   // Maryland + Indiana pages: county code from the state config's counties list
    * }
@@ -730,6 +759,40 @@
       if (maTaxable > stateCfg.surtaxThreshold) {
         stateTax += (maTaxable - stateCfg.surtaxThreshold) * stateCfg.surtaxRate;
       }
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "MO") {
+      // Missouri: eight narrow brackets (0%–4.7%, the SAME thresholds
+      // for every filing status — NOT doubled for married couples)
+      // applied to the income proxy (gross minus pre-tax deductions)
+      // minus THREE subtractions — the standard deduction, which
+      // follows the federal amount exactly ($16,100 / $32,200 /
+      // $24,150), the personal exemption ($2,100 / $4,200 / $3,500),
+      // and the FEDERAL income tax deduction, which in Missouri is
+      // only a PERCENTAGE of the federal tax set by the filer's AGI
+      // band (35% / 25% / 15% / 5% / 0%), hard-capped at $5,000
+      // single / $10,000 married (RSMo § 143.171). This is the mirror
+      // image of Alabama: deducting the full federal tax here would
+      // understate the Missouri tax by about $225 a year at $65,000,
+      // and skipping the deduction would overstate it by about $40.
+      // At the $65,000 anchor the deduction is 15% × $5,620 = $843.
+      // Missouri's official WITHHOLDING formula ignores the federal
+      // deduction and the exemption entirely — this models the annual
+      // liability (the MO-1040 result), like every other state here,
+      // so a real pay stub usually shows slightly MORE withheld.
+      // Kansas City and St. Louis earnings taxes (1% of gross each)
+      // reuse the generic local-tax line below.
+      var moIncome = Math.max(0, annualGross - annualPreTax);
+      var moFedPct = 0;
+      var moBands = stateCfg.federalDeductionBands;
+      for (var b = 0; b < moBands.length; b++) {
+        if (moIncome <= moBands[b][0]) { moFedPct = moBands[b][1]; break; }
+      }
+      var moFedDeduction = Math.min(federalTax * moFedPct,
+        stateCfg.federalDeductionCap[input.filingStatus]);
+      var moTaxable = Math.max(0, moIncome -
+        stateCfg.standardDeduction[input.filingStatus] -
+        stateCfg.exemptionAmounts[input.filingStatus] - moFedDeduction);
+      stateTax = bracketTax(moTaxable, stateCfg.brackets[input.filingStatus]);
     }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other

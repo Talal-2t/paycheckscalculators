@@ -1513,6 +1513,118 @@
         pfmlRate: 0.0046,
         pfmlWageCap: 184500,
         hasPfml: true
+      },
+      TN: {
+        code: "TN",
+        name: "Tennessee",
+        incomeTax: false, // Tennessee has NO tax on wages — it never taxed
+        // salaries, and the 2014 constitutional amendment (Art. II § 28)
+        // now bars any state OR local tax on payroll or earned income.
+        // The Hall income tax (1929) covered only interest and dividends
+        // and was fully repealed for tax periods beginning on or after
+        // January 1, 2021 (Tennessee Department of Revenue). The $400
+        // professional privilege tax is paid by the professional directly
+        // and is NOT a payroll deduction — and SB0397 ends it for tax
+        // years ending after May 31, 2026. State unemployment insurance
+        // is employer-paid only. So a Tennessee paycheck has exactly two
+        // tax deductions: federal income tax and FICA.
+        flatNote: "No state income tax"
+      },
+      MO: {
+        code: "MO",
+        name: "Missouri",
+        incomeTax: true,
+        // Missouri 2026 (Missouri Department of Revenue, 2026 Missouri
+        // Withholding Tax Formula, Form 4282 rev. 03-2026; RSMo
+        // § 143.011): eight narrow bands, $1,348 wide, from 0% to a
+        // 4.7% top rate. The SAME thresholds apply to every filing
+        // status — they are NOT doubled for married couples (unlike
+        // Oklahoma). The cumulative tax at $9,436 of taxable income is
+        // $262.86. The SB 3 (2022) revenue trigger for a further 0.1-point
+        // cut toward 4.5% did NOT take effect for 2026 — January
+        // re-verification must check the trigger again for 2027.
+        // Brackets are [upper limit, marginal rate].
+        brackets: {
+          single: [
+            [1348, 0], [2696, 0.02], [4044, 0.025], [5392, 0.03],
+            [6740, 0.035], [8088, 0.04], [9436, 0.045], [Infinity, 0.047]
+          ],
+          married: [
+            [1348, 0], [2696, 0.02], [4044, 0.025], [5392, 0.03],
+            [6740, 0.035], [8088, 0.04], [9436, 0.045], [Infinity, 0.047]
+          ],
+          head: [
+            [1348, 0], [2696, 0.02], [4044, 0.025], [5392, 0.03],
+            [6740, 0.035], [8088, 0.04], [9436, 0.045], [Infinity, 0.047]
+          ]
+        },
+        // Missouri's standard deduction FOLLOWS THE FEDERAL amount
+        // exactly (Missouri conforms): $16,100 single, $32,200 married
+        // filing jointly, $24,150 head of household for 2026 — the most
+        // generous standard deduction in the region.
+        standardDeduction: {
+          single: 16100,
+          married: 32200, // married filing jointly
+          head: 24150 // head of household
+        },
+        // Personal exemption (Form MO W-4): $2,100 single, $4,200
+        // married filing jointly (combined), $3,500 head of household.
+        // The extra $1,200 per dependent is not modelled — the same
+        // convention as the other states.
+        exemptionAmounts: {
+          single: 2100,
+          married: 4200,
+          head: 3500
+        },
+        // Federal income tax deduction (RSMo § 143.171): Missouri lets
+        // you deduct only a PERCENTAGE of your federal income tax, set
+        // by your Missouri AGI band, and hard-capped at $5,000 single /
+        // $10,000 married filing jointly (head of household uses the
+        // single $5,000 cap). It is NOT Alabama's full deduction: at
+        // $65,000 the deduction is 15% × $5,620 = $843. The percentage
+        // steps down as income rises and reaches 0% above $125,000.
+        federalDeductionBands: [
+          [25000, 0.35], [50000, 0.25], [100000, 0.15],
+          [125000, 0.05], [Infinity, 0]
+        ],
+        federalDeductionCap: { single: 5000, married: 10000, head: 5000 },
+        deductFederalTaxPartial: true,
+        // Local earnings taxes: Kansas City 1% and St. Louis 1% are the
+        // only two local income taxes in Missouri (state law bars all
+        // others), each a flat 1% of gross earnings. They reuse the
+        // Ohio/Pennsylvania local-tax machinery: a user-entered % of
+        // gross wages, default 0, with 1% presets for both cities.
+        // St. Louis employers additionally pay a 0.5% payroll expense
+        // tax — employer-paid, NOT withheld, never modelled.
+        hasLocalTaxInput: true,
+        localDefaultPct: 0,
+        localPresets: [
+          { label: "Kansas City", rate: 1 },
+          { label: "St. Louis", rate: 1 }
+        ]
+        // Social Security benefits are fully exempt in Missouri (the
+        // phase-out completed in 2024) — retirement detail, not part of
+        // this salary model. NOTE: Missouri's official WITHHOLDING
+        // formula ignores both the federal-tax deduction and the
+        // personal exemption; this engine models the annual liability
+        // (the MO-1040 result), like every other state on this site.
+      },
+      NV: {
+        code: "NV",
+        name: "Nevada",
+        incomeTax: false, // Nevada has NO state income tax — never
+        // enacted, and the state constitution (Art. 10 § 1(9)) prohibits
+        // a tax on the wages or personal income of natural persons. No
+        // withholding, no state W-4, no local income tax, and NO
+        // employee-side payroll line of any kind: no SDI, no paid-leave
+        // premium, no employee unemployment contribution (DETR
+        // unemployment insurance is employer-funded). The Modified
+        // Business Tax (1.17% of quarterly wages above $50,000 for
+        // general business, 1.554% for financial institutions and
+        // mining) is an EMPLOYER excise tax under NRS 363B/363A — it is
+        // never withheld from a paycheck and must never appear as a
+        // deduction line.
+        flatNote: "No state income tax"
       }
     },
 

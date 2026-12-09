@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$24 an Hour Is How Much a Year? (2026 Breakdown)</title>
+<meta name="description" content="$24 an hour is $49,920 a year before tax at 40 hours a week. Full breakdown — monthly, bi-weekly, weekly, part-time — plus a Texas after-tax estimate.">
+<link rel="canonical" href="https://paycheckscalculators.com/hourly-to-salary/24-an-hour">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "$24 an Hour to Salary Converter",
+  "url": "https://paycheckscalculators.com/hourly-to-salary/24-an-hour",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Convert $24 an hour to a yearly salary: $49,920 a year at 40 hours a week, with monthly, bi-weekly, weekly and part-time breakdowns, overtime rates and a Texas after-tax estimate for 2026."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Hourly to Salary", "item": "https://paycheckscalculators.com/hourly-to-salary" },
+    { "@type": "ListItem", "position": 3, "name": "$24 an Hour", "item": "https://paycheckscalculators.com/hourly-to-salary/24-an-hour" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much a year is $24 an hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$49,920 a year before tax, at 40 hours a week for 52 weeks: $24 × 40 × 52. That works out to $960.00 a week, $1,920.00 in each bi-weekly paycheck and $4,160.00 a month, all before tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is time and a half for $24 an hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$36.00 an hour — your $24 rate plus half again. Double time is $48.00 an hour. Five overtime hours a week at time and a half add $180.00 a week, or $9,360 over a full year, lifting gross pay from $49,920 to $59,280."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is $24 an hour after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your state. In Texas, which has no state income tax, a single filer keeps about $42,291 of the $49,920 — $1,626.57 in each bi-weekly paycheck — after $3,810.40 of federal income tax and $3,818.88 of Social Security and Medicare. In a state with its own income tax the take-home pay is lower; the paycheck calculator for your state, linked above, runs the same math with that tax added."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is $24 an hour a good wage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is about 3.3 times the federal minimum wage of $7.25, and about 80% of the typical full-time wage in the US (around $62,400 a year), so it sits just below the middle of full-time pay — a strong rate for certified and experienced roles, though still tight in high-rent cities. At this rate, the common rule of spending at most 30% of gross pay on housing points to about $1,248 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is $24 an hour part time, at 30 hours a week?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$720.00 a week and $37,440 a year before tax — three quarters of the full-time $49,920, because the rate stays the same and only the hours change. At 20 hours a week it is $480.00 a week and $24,960 a year."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/hourly-to-salary">Hourly to Salary</a> › $24 an Hour</p>
+<h1>$24 an Hour Is How Much a Year?</h1>
+<p class="lede"><strong>$24 an hour is $49,920 a year</strong> if you work full time — 40 hours a week for 52 weeks — before tax. That is $960.00 a week, $1,920.00 per bi-weekly paycheck and $4,160.00 a month. This is the rate of the finished apprenticeship and the certificate with experience behind it: the HVAC technician, the welder, the paralegal. Below you will find the full breakdown, part-time and time-off versions, the overtime rates, and an after-tax estimate.</p>
+
+<section class="calculator" id="hourly-converter" aria-label="Hourly to salary converter">
+  <div class="calc-grid">
+    <form id="hs-form" novalidate>
+      <div class="field">
+        <label for="hs-rate">Hourly rate ($)</label>
+        <input type="number" id="hs-rate" value="24" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="input-row">
+        <div class="field"><label for="hs-hours">Hours per week</label><input type="number" id="hs-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="hs-weeks">Weeks per year</label><input type="number" id="hs-weeks" value="52" min="0" step="any" inputmode="decimal"></div>
+      </div>
+      <p class="small">Full time is 40 hours a week and 52 weeks a year — 2,080 work hours. Lower the weeks if you take unpaid time off, or the hours for part-time work.</p>
+      <button class="calc-btn" id="hs-btn" type="button">Convert to salary</button>
+      <p class="small">Gross pay only — no taxes are taken out here. For take-home pay, use a <a href="/paycheck-calculator">paycheck calculator</a>.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your yearly salary</h2>
+      <div class="net-big" id="hs-annual">$49,920.00</div>
+      <div class="net-sub">per year · <span id="hs-per-month">$4,160.00</span> a month · <span id="hs-per-week">$960.00</span> a week</div>
+      <table class="breakdown"><thead><tr><th>Pay period</th><th>Gross pay</th></tr></thead><tbody id="hs-breakdown-body"><tr><td>Per hour</td><td>$24.00</td></tr><tr><td>Per day</td><td>$192.00</td></tr><tr><td>Per week</td><td>$960.00</td></tr><tr><td>Bi-weekly (2 weeks)</td><td>$1,920.00</td></tr><tr><td>Semi-monthly</td><td>$2,080.00</td></tr><tr><td>Per month</td><td>$4,160.00</td></tr><tr class="total"><td>Per year</td><td>$49,920.00</td></tr></tbody></table>
+      <p class="small">Per day assumes your weekly hours are spread over 5 working days. Bi-weekly is two weeks of pay (26 checks a year); semi-monthly is the yearly salary split into 24 equal checks.</p>
+    </div>
+  </div>
+</section>
+<div class="card">
+<h2 style="margin-top:.2em">The math behind $49,920</h2>
+<p>The conversion is one line: <strong>$24 × 40 hours × 52 weeks = $49,920</strong>. A full-time year holds 2,080 work hours, so any hourly rate multiplied by 2,080 gives its yearly salary — and any salary divided by 2,080 gives its hourly rate. A $60,000 salary, for example, works out to $28.85 an hour — see <a href="/salary-to-hourly/60000-a-year">$60,000 a year as an hourly rate</a> for that conversion in full. That shortcut is why employers and job ads move between the two so easily, and it is exactly what the converter above does with your own hours and weeks. Going the other way — turning a salary offer into an hourly rate? Our <a href="/salary-to-hourly">salary to hourly calculator</a> does that conversion.</p>
+</div>
+
+<h2>$24 an hour part time</h2>
+<p>A good share of $24-an-hour work is part time — hospital support roles, legal offices and skilled trades all run shorter weeks for some staff. The yearly figure scales directly with your hours: three-quarter time (30 hours) pays three quarters of the full-time salary.</p>
+<table class="data">
+<thead><tr><th>Schedule</th><th>Per week</th><th>Per year</th></tr></thead>
+<tbody>
+<tr><td>20 hours a week</td><td>$480.00</td><td>$24,960</td></tr>
+<tr><td>25 hours a week</td><td>$600.00</td><td>$31,200</td></tr>
+<tr><td>30 hours a week</td><td>$720.00</td><td>$37,440</td></tr>
+<tr><td>35 hours a week</td><td>$840.00</td><td>$43,680</td></tr>
+<tr class="total"><td>40 hours a week (full time)</td><td>$960.00</td><td>$49,920</td></tr>
+</tbody></table>
+<p>Part time at this rate holds up well against full-time work at lower rates: 30 hours a week at $24 an hour earns $37,440 — exactly what a full-time job at $18.00 an hour pays — with a day and a half a week left over. What part-time schedules usually do not include is paid vacation and employer health cover, so compare the whole package, not just the rate — and set the converter above to your real hours to see your own number.</p>
+
+<h2>What if you take unpaid time off?</h2>
+<p>The $49,920 headline assumes you are paid for all 52 weeks. Paid vacation and paid holidays keep that true. Unpaid time off does not — every week away with no pay costs a full week of wages, $960.00 at this rate.</p>
+<table class="data">
+<thead><tr><th>Weeks paid</th><th>Gross pay for the year</th></tr></thead>
+<tbody>
+<tr><td>52 weeks (no unpaid time off)</td><td>$49,920.00</td></tr>
+<tr><td>50 weeks (2 weeks unpaid)</td><td>$48,000.00</td></tr>
+<tr><td>48 weeks (4 weeks unpaid)</td><td>$46,080.00</td></tr>
+</tbody></table>
+<p>Seasonal work is where this bites hardest: a school-year or project-based job at $24 an hour may only run 40 to 44 paid weeks, which lands between $38,400 and $42,240 for the year — well below the headline figure. If your weeks are not guaranteed, run the converter with your real week count before you budget around the salary.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">Overtime at $24 an hour</h2>
+<p>Under the federal Fair Labor Standards Act, hours past 40 in a workweek are paid at time and a half for most hourly workers. At $24 an hour, that is <strong>$36.00 an hour</strong>; double time, where an employer or a state rule offers it, is <strong>$48.00 an hour</strong>. A steady five overtime hours a week adds $180.00 a week — <strong>$9,360 a year</strong> — taking gross pay from $49,920 to $59,280. Ten overtime hours a week would add $18,720. Our <a href="/overtime-calculator">overtime calculator</a> works out any mix of regular and overtime hours, and our guide explains <a href="/blog/is-overtime-taxed-more">whether overtime is taxed more</a> (it is not — it is withheld harder, which is a different thing).</p>
+</div>
+
+<h2>Jobs that pay around $24 an hour</h2>
+<p>A $24 rate usually sits one rung above the $23 band: a finished apprenticeship, a certification with experience behind it, or a role where you sign off on other people's work. Roles that commonly advertise in this band include <strong>HVAC service technicians</strong>, <strong>welders</strong> in fabrication and repair shops, <strong>certified pharmacy technicians</strong> in hospitals, <strong>paralegals</strong> and senior legal assistants, <strong>insurance claims adjusters</strong>, <strong>experienced executive assistants</strong>, and <strong>warehouse and production shift leads</strong>. Many of these jobs also carry shift differentials, on-call pay or regular overtime, so the posted $24 is often the floor of the real earnings, not the ceiling.</p>
+
+<h2>How $24 an hour compares</h2>
+<p>Against the federal minimum wage of $7.25 an hour — $15,080 a year full time — $24 an hour pays about <strong>3.3 times</strong> as much. Against the typical full-time wage in the US, around $62,400 a year, it is about <strong>80%</strong> — knocking on the door of the middle of the pack. The steps around it are worth knowing: one dollar more, $25 an hour, is worth $2,080 more a year and crosses the $52,000 line; one dollar less, $23 an hour, pays $47,840. That is why a $1 or $2 raise at this level is worth pushing for: it compounds into real money over a year.</p>
+
+<h2>What $24 an hour is after tax</h2>
+<p>Gross pay is not spendable pay. Here is the same $49,920 run through the 2026 federal tax tables for a single filer in Texas — one of the states with no state income tax, so only federal tax and FICA come out:</p>
+<table class="data">
+<thead><tr><th>Item</th><th>Per year</th></tr></thead>
+<tbody>
+<tr><td>Gross pay</td><td>$49,920.00</td></tr>
+<tr><td>Federal income tax</td><td>−$3,810.40</td></tr>
+<tr><td>Social Security (6.2%)</td><td>−$3,095.04</td></tr>
+<tr><td>Medicare (1.45%)</td><td>−$723.84</td></tr>
+<tr><td>State income tax (Texas)</td><td>$0.00</td></tr>
+<tr class="total"><td>Take-home pay</td><td>$42,290.72</td></tr>
+</tbody></table>
+<p>That is <strong>$1,626.57 in each bi-weekly paycheck</strong> and about <strong>$3,524.23 a month</strong> — about 85 cents kept from every dollar earned. Live in a state with an income tax and the take-home drops further; the <a href="/paycheck-calculator/texas">Texas paycheck calculator</a> shows this same maths in paycheck form, the <a href="/paycheck-calculator">paycheck calculators by state</a> cover the states that do tax wages, and our article on <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> explains where each slice goes.</p>
+
+<h2>Frequently asked questions about $24 an hour</h2>
+<details><summary>How much a year is $24 an hour?</summary><p>$49,920 a year before tax, at 40 hours a week for 52 weeks: $24 × 40 × 52. That works out to $960.00 a week, $1,920.00 in each bi-weekly paycheck and $4,160.00 a month, all before tax.</p></details>
+<details><summary>What is time and a half for $24 an hour?</summary><p>$36.00 an hour — your $24 rate plus half again. Double time is $48.00 an hour. Five overtime hours a week at time and a half add $180.00 a week, or $9,360 over a full year, lifting gross pay from $49,920 to $59,280.</p></details>
+<details><summary>How much is $24 an hour after tax?</summary><p>It depends on your state. In Texas, which has no state income tax, a single filer keeps about $42,291 of the $49,920 — $1,626.57 in each bi-weekly paycheck — after $3,810.40 of federal income tax and $3,818.88 of Social Security and Medicare. In a state with its own income tax the take-home pay is lower; the paycheck calculator for your state, linked above, runs the same math with that tax added.</p></details>
+<details><summary>Is $24 an hour a good wage?</summary><p>It is about 3.3 times the federal minimum wage of $7.25, and about 80% of the typical full-time wage in the US (around $62,400 a year), so it sits just below the middle of full-time pay — a strong rate for certified and experienced roles, though still tight in high-rent cities. At this rate, the common rule of spending at most 30% of gross pay on housing points to about $1,248 a month.</p></details>
+<details><summary>How much is $24 an hour part time, at 30 hours a week?</summary><p>$720.00 a week and $37,440 a year before tax — three quarters of the full-time $49,920, because the rate stays the same and only the hours change. At 20 hours a week it is $480.00 a week and $24,960 a year.</p></details>
+<h2>Compare other hourly rates</h2>
+<div class="state-cards">
+<a class="state-card" href="/hourly-to-salary/20-an-hour"><span class="state-badge" aria-hidden="true">$20</span><h3>$20 an Hour</h3><p>$41,600 a year · $800 a week · $3,466.67 a month.</p><span class="card-cta">See the breakdown <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/hourly-to-salary/22-an-hour"><span class="state-badge" aria-hidden="true">$22</span><h3>$22 an Hour</h3><p>$45,760 a year · $880 a week · $3,813.33 a month.</p><span class="card-cta">See the breakdown <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/hourly-to-salary/23-an-hour"><span class="state-badge" aria-hidden="true">$23</span><h3>$23 an Hour</h3><p>$47,840 a year · $920 a week · $3,986.67 a month.</p><span class="card-cta">See the breakdown <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/hourly-to-salary/25-an-hour"><span class="state-badge" aria-hidden="true">$25</span><h3>$25 an Hour</h3><p>$52,000 a year · $1,000 a week · $4,333.33 a month.</p><span class="card-cta">See the breakdown <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/hourly-to-salary/30-an-hour"><span class="state-badge" aria-hidden="true">$30</span><h3>$30 an Hour</h3><p>$62,400 a year · $1,200 a week · $5,200.00 a month.</p><span class="card-cta">See the breakdown <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/hourly-to-salary"><span class="state-badge" aria-hidden="true">ANY</span><h3>Any Other Rate</h3><p>Use the hourly to salary converter for any wage, hours and weeks.</p><span class="card-cta">Open the converter <span class="arr" aria-hidden="true">→</span></span></a></div>
+
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/hourly-to-salary">Hourly to Salary Calculator</a></li>
+<li><a href="/salary-to-hourly">Salary to Hourly Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/hourly-to-salary.js"></script>
+</body>
+</html>
