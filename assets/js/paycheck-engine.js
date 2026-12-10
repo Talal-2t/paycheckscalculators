@@ -288,6 +288,43 @@
  *    professional, never withheld. Nevada never enacted an income
  *    tax, its constitution prohibits one, and its Modified Business
  *    Tax is an employer excise tax — never a paycheck deduction.
+ *  - Minnesota: four brackets (5.35% / 6.80% / 7.85% / 9.85%, a
+ *    separate schedule per filing status; Minnesota DOR December
+ *    2025 indexing release; Minn. Stat. § 290.06 / § 290.0123)
+ *    applied to income (after pre-tax deductions) minus
+ *    Minnesota's OWN standard deduction ($15,300 single / $30,600
+ *    married filing jointly / $23,000 head of household — smaller
+ *    than the federal amounts; copying the federal $16,100 would
+ *    understate the tax by about $43 a year at $65,000). The
+ *    $5,300 dependent exemption and the deduction reduction above
+ *    $244,400 of AGI are not modelled. NEW for 2026: Minnesota
+ *    Paid Leave (Minnesota DEED) — the total premium is 0.88% of
+ *    wages up to $184,500 and the employer must pay at least
+ *    half, so the employee share withheld is up to 0.44%,
+ *    returned as its own "mnPaidLeave" line, like CO FAMLI and
+ *    MA PFML. Employers who pay the employee share are not
+ *    modelled. No local income tax.
+ *  - Iowa: flat 3.8% of FEDERAL TAXABLE income (Iowa DOR,
+ *    October 21, 2025 announcement; Iowa Code § 422.5 / § 422.5A;
+ *    Senate File 2442) — the IA 1040 starts from federal taxable
+ *    income, so the base is exactly the federalTaxable figure
+ *    computed above, like Colorado. Iowa has no standard
+ *    deduction or personal exemption of its own, no brackets
+ *    (the graduated system, top rate 8.53% in 2022, is gone) and
+ *    no withheld local tax; the school district surtax (up to
+ *    20% of the state tax) and the six-county EMS surtax are
+ *    settled on the return and are not modelled.
+ *  - Louisiana: flat 3% (Louisiana DOR, RIB 25-012; Act 11 of
+ *    the 2024 Third Extraordinary Session; La. R.S. 47:32)
+ *    applied to income (after pre-tax deductions) minus the
+ *    Louisiana standard deduction — $12,838 single / $25,676
+ *    married filing jointly and head of household for 2026, the
+ *    RIB 26-019 amounts allowed on the RETURN. The withholding
+ *    tables' $12,875 / $25,750 figures and the 3.09% withholding
+ *    rate are deliberately NOT used — this estimates the annual
+ *    liability, like every other state here. There is no
+ *    personal exemption, and no city or parish may levy a local
+ *    income tax.
  * ============================================================================
  */
 (function (global) {
@@ -523,6 +560,25 @@
       var ncTaxable = Math.max(0, ncIncome - stateCfg.standardDeduction[input.filingStatus]);
       stateTax = ncTaxable * stateCfg.rate;
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "LA") {
+      // Louisiana income proxy: gross minus pre-tax deductions
+      // (Louisiana starts from Louisiana AGI, so 401(k)-style
+      // deferrals DO reduce Louisiana taxable income), minus the
+      // Louisiana standard deduction, at the flat 3% rate in
+      // force since January 1, 2025 (Louisiana DOR, RIB 25-012;
+      // Act 11 of the 2024 Third Extraordinary Session repealed
+      // the old 1.85%–4.25% brackets). The deduction used is the
+      // RIB 26-019 RETURN figure — $12,838 single / $25,676
+      // married and head of household — NOT the $12,875 / $25,750
+      // the R-1306 withholding tables were built on (worth $1.11
+      // a year at $65,000), and the rate is the 3.00% liability
+      // rate, NOT the 3.09% withholding rate (the extra 0.09%
+      // withheld comes back with the return). Louisiana has no
+      // personal exemption and no local income tax anywhere.
+      var laIncome = Math.max(0, annualGross - annualPreTax);
+      var laTaxable = Math.max(0, laIncome - stateCfg.standardDeduction[input.filingStatus]);
+      stateTax = laTaxable * stateCfg.rate;
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "NJ") {
       // New Jersey income proxy: gross minus pre-tax deductions —
       // 401(k) deferrals ARE excluded from New Jersey gross income
@@ -651,6 +707,25 @@
       // Colorado standard deduction or personal exemption on top,
       // and no TABOR rate cut for 2026. The FAMLI employee
       // premium is computed below as its own "coFamli" line.
+      stateTax = federalTaxable * stateCfg.rate;
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "IA") {
+      // Iowa: flat 3.8% of FEDERAL TAXABLE income (Iowa DOR,
+      // "IDR Announces 2026 Individual Income Tax and Interest
+      // Rates", Oct 21, 2025; Iowa Code § 422.5 / § 422.5A).
+      // Senate File 2442 (May 2024) replaced the graduated
+      // brackets (top rate 8.53% in 2022) with the flat rate from
+      // January 1, 2025 — any source still showing Iowa brackets
+      // is stale and would overstate the tax by hundreds of
+      // dollars. The IA 1040 begins with federal taxable income,
+      // so the base is exactly the federalTaxable figure computed
+      // above — gross minus pre-tax deductions minus the federal
+      // standard deduction — just as in Colorado. Iowa has no
+      // standard deduction or personal exemption of its own, and
+      // nothing local is withheld: the school district surtax
+      // (up to 20% of the state tax) and the six-county EMS
+      // surtax (up to 1% of the state tax) are settled on the
+      // annual return and are NOT modelled.
       stateTax = federalTaxable * stateCfg.rate;
     }
     if (stateCfg && stateCfg.incomeTax && input.state === "UT") {
@@ -794,6 +869,29 @@
         stateCfg.exemptionAmounts[input.filingStatus] - moFedDeduction);
       stateTax = bracketTax(moTaxable, stateCfg.brackets[input.filingStatus]);
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "MN") {
+      // Minnesota income proxy: gross minus pre-tax deductions
+      // (Minnesota starts from federal AGI, so 401(k)-style
+      // deferrals DO reduce Minnesota taxable income), minus
+      // Minnesota's OWN standard deduction — $15,300 single,
+      // $30,600 married filing jointly, $23,000 head of household
+      // — through the four brackets (5.35% / 6.80% / 7.85% /
+      // 9.85%), with a separate schedule for each filing status
+      // (Minnesota DOR, December 2025 indexing release; Minn.
+      // Stat. § 290.06 / § 290.0123). Two traps avoided: copying
+      // the FEDERAL $16,100 deduction would understate the tax
+      // by about $43 a year at $65,000 single, and using the
+      // single schedule for a married couple would overstate it
+      // (at $65,000 joint the tax is $1,840.40, not $1,856.19).
+      // The $5,300 dependent exemption is not modelled (the
+      // engine has no dependents input for state tax), and
+      // neither is the standard-deduction reduction above
+      // $244,400 of AGI. The Minnesota Paid Leave employee
+      // premium is computed below as its own "mnPaidLeave" line.
+      var mnIncome = Math.max(0, annualGross - annualPreTax);
+      var mnTaxable = Math.max(0, mnIncome - stateCfg.standardDeduction[input.filingStatus]);
+      stateTax = bracketTax(mnTaxable, stateCfg.brackets[input.filingStatus]);
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT
@@ -922,13 +1020,28 @@
       maPfml = maPfmlWages * stateCfg.pfmlRate;
     }
 
+    /* ---- Minnesota Paid Leave, employee share (own line; UP TO
+     * 0.44% of gross wages up to the $184,500 Social Security wage
+     * base — the program starts January 1, 2026, the total premium
+     * is 0.88%, and the employer must pay at least half, so 0.44%
+     * is the standard withheld share. Small employers pay a
+     * reduced 0.66% total, but the employee share stays 0.44%.
+     * Charged on gross wages, so 401(k) deferrals do not reduce
+     * it) ---- */
+    var mnPaidLeave = 0;
+    if (stateCfg && stateCfg.hasMnPaidLeave) {
+      var mnPaidLeaveWages = Math.min(annualGross, stateCfg.mnPaidLeaveWageCap);
+      mnPaidLeave = mnPaidLeaveWages * stateCfg.mnPaidLeaveRate;
+    }
+
     /* ---- Optional local tax (Ohio + Pennsylvania page inputs, % of gross wages) ---- */
     var localTax = annualGross * Math.max(0, (input.localTaxRatePct || 0)) / 100;
 
     /* ---- Net ---- */
     var netAnnual = annualGross - annualPreTax - federalTax - socialSecurity -
       medicareTotal - stateTax - countyTax - sdi - uc - pfl - cityTax - yonkersTax - localTax -
-      waCares - waPaidLeave - njUi - njTdi - njFli - orTransit - orPaidLeave - coFamli - maPfml;
+      waCares - waPaidLeave - njUi - njTdi - njFli - orTransit - orPaidLeave - coFamli - maPfml -
+      mnPaidLeave;
 
     function per(annual) { return round2(annual / periods); }
 
@@ -957,6 +1070,7 @@
         orPaidLeave: round2(orPaidLeave),
         coFamli: round2(coFamli),
         maPfml: round2(maPfml),
+        mnPaidLeave: round2(mnPaidLeave),
         net: round2(netAnnual)
       },
       perPeriod: {
@@ -982,6 +1096,7 @@
         orPaidLeave: per(orPaidLeave),
         coFamli: per(coFamli),
         maPfml: per(maPfml),
+        mnPaidLeave: per(mnPaidLeave),
         net: per(netAnnual)
       }
     };

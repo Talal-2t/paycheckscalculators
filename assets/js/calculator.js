@@ -2,7 +2,7 @@
  * Paychecks Calculators — calculator UI wiring.
  * Math lives in paycheck-engine.js; tax numbers live in tax-data.js.
  * Each page includes ONE <section class="calculator" id="paycheck-calculator"
- * data-state="TX|FL|OH|CA|IL|GA|PA|NY|WA|AZ|VA|NC|NJ|MI|OR|MD|IN|CO|UT|WI|AL|OK|MA|TN|MO|NV" data-lock-state="true|false"> block.
+ * data-state="TX|FL|OH|CA|IL|GA|PA|NY|WA|AZ|VA|NC|NJ|MI|OR|MD|IN|CO|UT|WI|AL|OK|MA|TN|MO|NV|MN|IA|LA" data-lock-state="true|false"> block.
  */
 (function () {
   "use strict";
@@ -127,6 +127,9 @@
     if (a.maPfml > 0 || (TAX.states[input.state] && TAX.states[input.state].hasPfml)) {
       rows.push(["Massachusetts PFML (0.46%)", -p.maPfml, -a.maPfml, "var(--state)"]);
     }
+    if (a.mnPaidLeave > 0 || (TAX.states[input.state] && TAX.states[input.state].hasMnPaidLeave)) {
+      rows.push(["Minnesota Paid Leave (0.44%)", -p.mnPaidLeave, -a.mnPaidLeave, "var(--state)"]);
+    }
     if (a.county > 0 || (TAX.states[input.state] && TAX.states[input.state].hasCountySelect)) {
       rows.push(["County income tax", -p.county, -a.county, "var(--local)"]);
     }
@@ -184,7 +187,7 @@
       ["bar-fed", a.federal, "Federal tax"],
       ["bar-ss", a.socialSecurity, "Social Security"],
       ["bar-med", a.medicare, "Medicare"],
-      ["bar-state", a.state + a.local + (a.county || 0) + (a.sdi || 0) + (a.uc || 0) + (a.pfl || 0) + (a.city || 0) + (a.yonkers || 0) + (a.waCares || 0) + (a.waPaidLeave || 0) + (a.njUi || 0) + (a.njTdi || 0) + (a.njFli || 0) + (a.orTransit || 0) + (a.orPaidLeave || 0) + (a.coFamli || 0) + (a.maPfml || 0), "State/local tax"],
+      ["bar-state", a.state + a.local + (a.county || 0) + (a.sdi || 0) + (a.uc || 0) + (a.pfl || 0) + (a.city || 0) + (a.yonkers || 0) + (a.waCares || 0) + (a.waPaidLeave || 0) + (a.njUi || 0) + (a.njTdi || 0) + (a.njFli || 0) + (a.orTransit || 0) + (a.orPaidLeave || 0) + (a.coFamli || 0) + (a.maPfml || 0) + (a.mnPaidLeave || 0), "State/local tax"],
       ["bar-pretax", a.preTax, "Pre-tax deductions"]
     ];
     var legend = $("bar-legend");

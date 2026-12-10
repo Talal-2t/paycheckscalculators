@@ -327,6 +327,54 @@
  *    exemption, plus $250 at age 65+ (not modelled). Social
  *    Security benefits are fully exempt (DOR Publication 126).
  *    No city or county income tax in Wisconsin.
+ *  - Minnesota: Minnesota Department of Revenue, "Minnesota Income
+ *    Tax Brackets, Standard Deduction and Dependent Exemption
+ *    Amounts for Tax Year 2026" (December 2025 indexing release,
+ *    revenue.state.mn.us) — four brackets, 5.35% / 6.80% / 7.85% /
+ *    9.85%, with a separate schedule per filing status (indexed
+ *    +2.369% for 2026); Minn. Stat. § 290.06 (rates) and
+ *    § 290.0123 (standard deduction). Minnesota's standard
+ *    deduction is its OWN — $15,300 single / married filing
+ *    separately, $30,600 married filing jointly, $23,000 head of
+ *    household — smaller than the federal amounts. The $5,300
+ *    dependent exemption is NOT modelled (the engine has no
+ *    dependents input for state tax). Minnesota Paid Leave
+ *    (Minnesota DEED, Paid Leave Division, mn.gov/deed): the
+ *    program starts January 1, 2026 — total premium 0.88% of
+ *    wages up to the $184,500 Social Security cap, the employer
+ *    pays at least half, so the employee share withheld is up to
+ *    0.44% ($286.00 a year at $65,000); small employers (30 or
+ *    fewer workers) pay a reduced 0.66% total, but the employee
+ *    share stays 0.44%. It is an employee payroll premium, not
+ *    an income tax, so the engine returns it as its own line
+ *    ("mnPaidLeave"), like Colorado FAMLI.
+ *  - Iowa: Iowa Department of Revenue, "IDR Announces 2026
+ *    Individual Income Tax and Interest Rates" (October 21,
+ *    2025) — a FLAT 3.8% on all Iowa taxable income (Senate File
+ *    2442, May 2024; Iowa Code § 422.5 / § 422.5A), in force
+ *    since January 1, 2025. Iowa has NO standard deduction or
+ *    personal exemption of its own: the IA 1040 starts from
+ *    FEDERAL TAXABLE income, so the federal standard deduction
+ *    is already in the base and the engine applies the rate to
+ *    federal taxable income, exactly like Colorado. The school
+ *    district surtax (up to 20% of the state tax, settled on the
+ *    return, never withheld) and the six-county EMS surtax are
+ *    NOT modelled — disclosed on the page only.
+ *  - Louisiana: Louisiana Department of Revenue, Revenue
+ *    Information Bulletin No. 25-012 (March 7, 2025) — Act 11 of
+ *    the 2024 Third Extraordinary Session repealed the graduated
+ *    rates (1.85%–4.25%) in favour of a FLAT 3% on all taxable
+ *    income from January 1, 2025 (La. R.S. 47:32); RIB 26-019
+ *    (September 28, 2026) — the 2026 standard deduction allowed
+ *    on the return is $12,838 single / married filing separately
+ *    and $25,676 married filing jointly / head of household /
+ *    qualifying surviving spouse. The engine uses the RIB 26-019
+ *    RETURN figures, NOT the $12,875 / $25,750 the 2026
+ *    withholding tables (R-1306) were built on, and the 3.00%
+ *    liability rate, NOT the 3.09% withholding rate — the extra
+ *    0.09% withheld is refunded at filing. There is no personal
+ *    exemption (Act 11 repealed the extra $1,000 deductions),
+ *    and no city or parish may levy a local income tax.
  * ============================================================================
  */
 (function (global) {
@@ -1625,6 +1673,134 @@
         // never withheld from a paycheck and must never appear as a
         // deduction line.
         flatNote: "No state income tax"
+      },
+      MN: {
+        code: "MN",
+        name: "Minnesota",
+        incomeTax: true,
+        // Minnesota 2026 (Minnesota Department of Revenue,
+        // "Minnesota Income Tax Brackets, Standard Deduction and
+        // Dependent Exemption Amounts for Tax Year 2026", December
+        // 2025 indexing release; Minn. Stat. § 290.06 and
+        // § 290.0123): four brackets — 5.35% / 6.80% / 7.85% /
+        // 9.85% — with a SEPARATE schedule for each filing status
+        // (thresholds indexed +2.369% for 2026). Minnesota starts
+        // from federal AGI, so 401(k)-style pre-tax deductions DO
+        // reduce Minnesota taxable income. Its standard deduction
+        // is its OWN — $15,300 single / married filing separately,
+        // $30,600 married filing jointly, $23,000 head of
+        // household — smaller than the federal amounts; copying
+        // the federal $16,100 would understate the tax by about
+        // $43 a year at $65,000 single. The $5,300 dependent
+        // exemption is NOT modelled (the engine has no dependents
+        // input for state tax — the same convention as the other
+        // states), and neither is the standard-deduction reduction
+        // above $244,400 of AGI. No city or county in Minnesota
+        // levies an income tax on wages. Brackets are [upper
+        // limit of taxable income, marginal rate].
+        standardDeduction: {
+          single: 15300,
+          married: 30600, // married filing jointly
+          head: 23000 // head of household
+        },
+        brackets: {
+          single: [
+            [33310, 0.0535], [109430, 0.068], [203150, 0.0785],
+            [Infinity, 0.0985]
+          ],
+          married: [
+            [48700, 0.0535], [193480, 0.068], [337930, 0.0785],
+            [Infinity, 0.0985]
+          ],
+          head: [
+            [41010, 0.0535], [164800, 0.068], [270060, 0.0785],
+            [Infinity, 0.0985]
+          ]
+        },
+        // Minnesota Paid Leave (Minnesota DEED, Paid Leave
+        // Division): the program starts January 1, 2026. The
+        // total premium is 0.88% of wages up to the $184,500
+        // Social Security wage base; the employer must pay at
+        // least half, so the EMPLOYEE share withheld from the
+        // paycheck is UP TO 0.44% — $286.00 a year at $65,000,
+        // $811.80 at the cap. This models the standard case, in
+        // which the employee share is withheld; an employer may
+        // pay some or all of it instead (not modelled —
+        // disclosed on the page). Small employers (30 or fewer
+        // workers) pay a reduced total premium of 0.66%, but the
+        // employee share stays 0.44%. An employee payroll
+        // premium, not an income tax, so the engine returns it
+        // as its own line ("mnPaidLeave"), like Colorado FAMLI
+        // and Massachusetts PFML. Charged on gross wages:
+        // 401(k) deferrals do not reduce it.
+        mnPaidLeaveRate: 0.0044,
+        mnPaidLeaveWageCap: 184500,
+        hasMnPaidLeave: true
+      },
+      IA: {
+        code: "IA",
+        name: "Iowa",
+        incomeTax: true,
+        // Iowa 2026 (Iowa Department of Revenue, "IDR Announces
+        // 2026 Individual Income Tax and Interest Rates", October
+        // 21, 2025; Iowa Code § 422.5 / § 422.5A): a FLAT 3.8% on
+        // all Iowa taxable income, every filing status — Senate
+        // File 2442 (May 2024) replaced the old graduated
+        // brackets (top rate 8.53% in 2022) with the flat rate
+        // from January 1, 2025. Any guide still showing Iowa
+        // brackets is stale. Iowa starts from FEDERAL TAXABLE
+        // INCOME (the IA 1040 begins with federal taxable
+        // income), so there is no Iowa standard deduction or
+        // personal exemption of its own — the federal standard
+        // deduction is already in the base, and the engine
+        // applies the rate to the federal taxable income it has
+        // already computed, exactly like Colorado. No city or
+        // county wage tax is withheld anywhere in Iowa; the
+        // school district surtax (up to 20% of the STATE TAX,
+        // ~87% of districts levy one) and the EMS surtax in six
+        // counties (up to 1% of the state tax) are settled on
+        // the annual return, never withheld, and are NOT
+        // modelled — disclosed on the page only.
+        rate: 0.038
+        // No SDI and no state paid-leave premium in Iowa.
+        // Retirement income is fully exempt at age 55+ — not
+        // modelled on a salary page.
+      },
+      LA: {
+        code: "LA",
+        name: "Louisiana",
+        incomeTax: true,
+        // Louisiana 2026 (Louisiana Department of Revenue,
+        // Revenue Information Bulletin No. 25-012, March 7, 2025;
+        // RIB 26-019, September 28, 2026; La. R.S. 47:32): a FLAT
+        // 3% on all Louisiana taxable income, every filing status
+        // — Act 11 of the 2024 Third Extraordinary Session
+        // repealed the old graduated brackets (1.85%–4.25%) from
+        // January 1, 2025. Louisiana taxable income is Louisiana
+        // AGI (for a salary worker, gross pay after pre-tax
+        // deductions — Louisiana starts from AGI, so 401(k)-style
+        // deferrals DO reduce it) minus the Louisiana standard
+        // deduction: $12,838 single / married filing separately
+        // and $25,676 married filing jointly / head of household
+        // / qualifying surviving spouse for 2026. Those are the
+        // RIB 26-019 amounts allowed on the 2026 RETURN, which is
+        // what this engine models — NOT the $12,875 / $25,750
+        // the 2026 withholding tables (R-1306) were built on (a
+        // $37 difference worth $1.11 a year of tax), and NOT the
+        // 3.09% withholding rate: paychecks are withheld at 3.09%
+        // against the 3.00% liability and the extra 0.09% comes
+        // back with the return. There is NO personal exemption —
+        // Act 11 also repealed the old extra $1,000 deductions
+        // for dependents, age 65+ and blindness. No city or
+        // parish may levy a local income tax (barred by the
+        // state constitution), and there is no SDI or paid-leave
+        // premium.
+        rate: 0.03,
+        standardDeduction: {
+          single: 12838,
+          married: 25676, // married filing jointly
+          head: 25676 // head of household
+        }
       }
     },
 
