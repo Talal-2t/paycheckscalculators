@@ -161,6 +161,21 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://paycheckscalculators.com/paycheck-calculator/arkansas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://paycheckscalculators.com/paycheck-calculator/idaho</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://paycheckscalculators.com/paycheck-calculator/kansas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://paycheckscalculators.com/overtime-calculator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -184,6 +199,11 @@
     <loc>https://paycheckscalculators.com/salary-to-hourly</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://paycheckscalculators.com/salary-to-hourly/40000-a-year</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://paycheckscalculators.com/salary-to-hourly/50000-a-year</loc>
@@ -242,6 +262,11 @@
   </url>
   <url>
     <loc>https://paycheckscalculators.com/hourly-to-salary/26-an-hour</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://paycheckscalculators.com/hourly-to-salary/28-an-hour</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

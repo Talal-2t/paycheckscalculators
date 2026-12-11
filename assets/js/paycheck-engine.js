@@ -325,6 +325,52 @@
  *    liability, like every other state here. There is no
  *    personal exemption, and no city or parish may levy a local
  *    income tax.
+ *  - Arkansas: five bands (0% / 2% / 3% / 3.4% / 3.7%, the
+ *    same thresholds for every filing status; Arkansas DFA
+ *    withholding formula effective January 1, 2026, reissued
+ *    May 29, 2026; Ark. Code Ann. § 26-51-201 as amended by
+ *    Act 1 / Act 2 of the 2026 First Extraordinary Session)
+ *    applied to income (after pre-tax deductions) minus the
+ *    Arkansas standard deduction ($2,470 single / head of
+ *    household, $4,940 married filing jointly). The top rate
+ *    was cut from 3.9% to 3.7% in May 2026, retroactive to
+ *    January 1, 2026 — the stale 3.9% overstates the tax by
+ *    about $108 a year at $65,000, and skipping the 0% first
+ *    band ($0–$5,599) overstates it by about $112. Above
+ *    $94,700 of net taxable income the upper-income table
+ *    applies (2% on the first $4,700, then 3.7%, less a
+ *    bracket adjustment phasing out by $97,600). There is no
+ *    personal exemption: a $29 personal tax CREDIT per
+ *    taxpayer is subtracted from the tax, floored at $0 (the
+ *    dependent credit and the low-income tax table are not
+ *    modelled). No local income tax, no employee premium.
+ *  - Idaho: flat 5.3% (Idaho State Tax Commission; Idaho Code
+ *    § 63-3024; House Bill 40 of 2025 cut the rate from
+ *    5.695% retroactive to January 1, 2025 — the stale rate
+ *    overstates the tax by about $174 a year at $65,000)
+ *    applied to income (after pre-tax deductions) minus the
+ *    standard deduction, which conforms to the federal
+ *    amount exactly ($16,100 / $32,200 / $24,150), minus the
+ *    ZERO BRACKET — the first $4,938 of Idaho taxable income
+ *    ($9,876 married filing jointly / head of household) is
+ *    never taxed. Skipping the zero bracket overstates the
+ *    tax by about $262 a year. Idaho withholding ignores the
+ *    zero bracket, so a real stub usually withholds more
+ *    than this annual-liability estimate; the difference
+ *    comes back at filing. No personal exemption, no local
+ *    income tax, no employee premium; the $120 grocery
+ *    credit is settled on the return and not modelled.
+ *  - Kansas: two brackets (5.2% to $23,000, 5.58% above;
+ *    $46,000 break married filing jointly; K.S.A. 79-32,110;
+ *    KDOR Notices 25-06 / 26-11 — no SB 269 cut certified
+ *    for 2026 or 2027) applied to income (after pre-tax
+ *    deductions) minus TWO subtractions fixed in statute and
+ *    not indexed: the standard deduction ($3,605 / $8,240 /
+ *    $6,180) and the personal exemption ($9,160 / $18,320 /
+ *    $9,160). The top rate is 5.58%, not 5.57%. Modelling
+ *    only the standard deduction overstates the tax by about
+ *    $511 a year at $65,000. The dependent exemption is not
+ *    modelled. No local income tax, no employee premium.
  * ============================================================================
  */
 (function (global) {
@@ -390,7 +436,7 @@
 
   /*
    * input = {
-   *   state: 'TX' | 'FL' | 'OH' | 'CA' | 'IL' | 'GA' | 'PA' | 'NY' | 'WA' | 'AZ' | 'VA' | 'NC' | 'NJ' | 'MI' | 'OR' | 'MD' | 'IN' | 'CO' | 'UT' | 'WI' | 'AL' | 'OK' | 'MA' | 'TN' | 'MO' | 'NV',
+   *   state: 'TX' | 'FL' | 'OH' | 'CA' | 'IL' | 'GA' | 'PA' | 'NY' | 'WA' | 'AZ' | 'VA' | 'NC' | 'NJ' | 'MI' | 'OR' | 'MD' | 'IN' | 'CO' | 'UT' | 'WI' | 'AL' | 'OK' | 'MA' | 'TN' | 'MO' | 'NV' | 'MN' | 'IA' | 'LA' | 'AR' | 'ID' | 'KS',
    *   payType: 'hourly' | 'salary',
    *   hourlyRate: number, hoursPerWeek: number,          // if hourly
    *   salaryAmount: number, salaryBasis: 'annual' | 'perPeriod', // if salary
@@ -891,6 +937,80 @@
       var mnIncome = Math.max(0, annualGross - annualPreTax);
       var mnTaxable = Math.max(0, mnIncome - stateCfg.standardDeduction[input.filingStatus]);
       stateTax = bracketTax(mnTaxable, stateCfg.brackets[input.filingStatus]);
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "AR") {
+      // Arkansas income proxy: gross minus pre-tax deductions
+      // (Arkansas starts from federal AGI, so 401(k)-style
+      // deferrals DO reduce Arkansas taxable income), minus
+      // the Arkansas standard deduction, through the five
+      // bands (0% / 2% / 3% / 3.4% / 3.7% — the top rate cut
+      // from 3.9% in May 2026, retroactive to January 1, 2026;
+      // Arkansas DFA withholding formula reissued May 29,
+      // 2026). The thresholds are the SAME for every filing
+      // status. Net taxable income over $94,700 uses the
+      // upper-income table instead: 2% on the first $4,700,
+      // then 3.7% on the rest, less a bracket adjustment of
+      // $290 falling $10 per $100 band to $0 at $97,600.
+      // There is no personal exemption: the $29 personal tax
+      // credit per taxpayer is subtracted from the TAX and
+      // the result is floored at $0. The dependent credit and
+      // the low-income tax table are not modelled.
+      var arIncome = Math.max(0, annualGross - annualPreTax);
+      var arTaxable = Math.max(0, arIncome - stateCfg.standardDeduction[input.filingStatus]);
+      if (arTaxable > stateCfg.upperIncomeThreshold) {
+        var arAdjustment = 0;
+        if (arTaxable <= stateCfg.bracketAdjustmentEnd) {
+          arAdjustment = Math.max(0, stateCfg.bracketAdjustment -
+            Math.floor((arTaxable - stateCfg.upperIncomeThreshold) / 100) * 10);
+        }
+        stateTax = stateCfg.upperIncomeBase * stateCfg.upperIncomeBaseRate +
+          (arTaxable - stateCfg.upperIncomeBase) * stateCfg.topRate - arAdjustment;
+      } else {
+        stateTax = bracketTax(arTaxable, stateCfg.brackets);
+      }
+      stateTax = Math.max(0, stateTax -
+        stateCfg.personalCredit * (stateCfg.personalCreditCount[input.filingStatus] || 1));
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "ID") {
+      // Idaho income proxy: gross minus pre-tax deductions
+      // (Idaho starts from federal AGI, so 401(k)-style
+      // deferrals DO reduce Idaho taxable income), minus the
+      // standard deduction — which conforms to the federal
+      // amount exactly ($16,100 / $32,200 / $24,150) — minus
+      // the ZERO BRACKET ($4,938 single, $9,876 married /
+      // head of household), at the flat 5.3% rate in force
+      // since January 1, 2025 (House Bill 40; the stale
+      // 5.695% rate would overstate the tax by about $174 a
+      // year at $65,000, and skipping the zero bracket by
+      // about $262). Idaho withholding ignores the zero
+      // bracket, so a real stub withholds more than this
+      // annual-liability estimate. No personal exemption, no
+      // local income tax, no employee premium.
+      var idIncome = Math.max(0, annualGross - annualPreTax);
+      var idTaxable = Math.max(0, idIncome -
+        stateCfg.standardDeduction[input.filingStatus] -
+        stateCfg.zeroBracket[input.filingStatus]);
+      stateTax = idTaxable * stateCfg.rate;
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "KS") {
+      // Kansas income proxy: gross minus pre-tax deductions
+      // (Kansas starts from federal AGI, so 401(k)-style
+      // deferrals DO reduce Kansas taxable income), minus
+      // TWO subtractions fixed in statute and not indexed:
+      // the standard deduction ($3,605 / $8,240 / $6,180)
+      // and the personal exemption ($9,160 / $18,320 /
+      // $9,160) — modelling only the deduction would
+      // overstate the tax by about $511 a year at $65,000 —
+      // then the two brackets: 5.2% to $23,000 ($46,000
+      // married filing jointly), 5.58% above (K.S.A.
+      // 79-32,110; the top rate is 5.58%, not 5.57%). The
+      // dependent exemption is not modelled. No local income
+      // tax, no employee premium.
+      var ksIncome = Math.max(0, annualGross - annualPreTax);
+      var ksTaxable = Math.max(0, ksIncome -
+        stateCfg.standardDeduction[input.filingStatus] -
+        stateCfg.exemptionAmounts[input.filingStatus]);
+      stateTax = bracketTax(ksTaxable, stateCfg.brackets[input.filingStatus]);
     }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other

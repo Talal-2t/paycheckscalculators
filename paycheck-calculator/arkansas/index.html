@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arkansas Paycheck Calculator — Take-Home Pay (2026)</title>
+<meta name="description" content="Free Arkansas paycheck calculator for 2026. Take-home pay after the new 3.7% top rate, the 0% first bracket and the $29 personal tax credit.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator/arkansas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arkansas Paycheck Calculator — Take-Home Pay (2026)">
+<meta property="og:description" content="Free Arkansas paycheck calculator for 2026. Take-home pay after the new 3.7% top rate, the 0% first bracket and the $29 personal tax credit.">
+<meta property="og:url" content="https://paycheckscalculators.com/paycheck-calculator/arkansas">
+<meta property="og:site_name" content="Paychecks Calculators">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Arkansas Paycheck Calculator — Take-Home Pay (2026)">
+<meta name="twitter:description" content="Free Arkansas paycheck calculator for 2026. Take-home pay after the new 3.7% top rate, the 0% first bracket and the $29 personal tax credit.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Arkansas Paycheck Calculator",
+  "url": "https://paycheckscalculators.com/paycheck-calculator/arkansas",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free paycheck calculator for Arkansas workers. Estimate take-home pay after federal income tax, FICA and Arkansas state income tax for 2026 \u2014 the new 3.7% top rate, the 0% first bracket and the $29 personal tax credit, using 2026 tax tables."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckscalculators.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Arkansas Paycheck Calculator", "item": "https://paycheckscalculators.com/paycheck-calculator/arkansas" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What taxes are taken out of an Arkansas paycheck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Arkansas state income tax. Nothing else: no Arkansas city or county charges an income tax, and there is no employee-paid state premium. The state tax runs through five bands from 0% to 3.7% after a $2,470 standard deduction, less a $29 personal tax credit. On a $65,000 salary, single, the Arkansas tax is $1,917.45 a year and take-home pay is $2,018.85 per bi-weekly paycheck."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Arkansas’s income tax rate for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The top rate is 3.7%, cut from 3.9% by Act 1 and Act 2 of the 2026 First Extraordinary Session in May 2026 and backdated to January 1, 2026. Below the top rate the bands are 0% on the first $5,599 of taxable income, then 2%, 3% and 3.4%. Any calculator still using 3.9% is working from pre-May-2026 law and overstates the tax by about $108 a year on a $65,000 salary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Arkansas’s standard deduction for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$2,470 for single filers and heads of household, and $4,940 for married couples filing jointly — the figures in the Department of Finance and Administration’s 2026 withholding formula. There is no personal exemption on top of it; instead, Arkansas gives a $29 personal tax credit per taxpayer (and per dependent), subtracted from the tax itself rather than from income."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Arkansas tax higher than the 3.7% rate suggests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the deduction underneath the rate is small. The federal return shelters the first $16,100 of a single filer’s pay; Arkansas shelters only $2,470, so almost the whole paycheck sits inside the bands. On a $65,000 salary the Arkansas tax of $1,917.45 is about 2.9% of gross pay — close to the top rate, even though the first $5,599 of taxable income is taxed at 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Little Rock or Fayetteville charge a local income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. No city, county or school district in Arkansas levies an income tax, and state law does not authorise one. The state tax in the calculator is the whole state-and-local story — there is no local line to add, wherever in Arkansas you live or work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is retirement income taxed in Arkansas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lightly. Social Security benefits are fully exempt, military retirement pay is fully exempt, and from age 59½ you can exclude up to $6,000 a year of pension, IRA or 401(k) income. Wages are taxed normally through the five bands while you are working."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/paycheck-calculator/ohio">Ohio</a>
+<a href="/paycheck-calculator/florida">Florida</a>
+<a href="/paycheck-calculator/illinois">Illinois</a>
+<a href="/paycheck-calculator/georgia">Georgia</a>
+<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
+<a href="/paycheck-calculator/new-york">New York</a>
+<a href="/paycheck-calculator/washington">Washington</a>
+<a href="/paycheck-calculator/arizona">Arizona</a>
+<a href="/paycheck-calculator/virginia">Virginia</a>
+<a href="/paycheck-calculator/north-carolina">North Carolina</a>
+<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Arkansas Paycheck Calculator</p>
+<h1>Arkansas Paycheck Calculator</h1>
+<p class="lede">If you are searching for an <strong>arkansas paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator arkansas</strong> — check the rate first: Arkansas cut its top income tax rate to <strong>3.7%</strong> in May 2026, backdated to January 1, and most of the web still shows the old 3.9%. This calculator uses the real 2026 figures from the Arkansas Department of Finance and Administration: on a $65,000 salary, the state tax is $1,917.45 a year and take-home pay is <strong>$2,018.85 per bi-weekly paycheck</strong>. Two Arkansas details do quiet work in that number — the first $5,599 of taxable income is taxed at 0%, and a $29 personal tax credit comes straight off the tax.</p>
+
+<section class="calculator" id="paycheck-calculator" data-state="AR" data-lock-state="true" aria-label="Arkansas paycheck calculator">
+  <div class="calc-grid">
+    <form id="calc-form" novalidate>
+      <div class="locked-note">State is set to <strong>Arkansas</strong> on this page. Need a different state? Try the <a href="/paycheck-calculator/texas">Texas</a>, <a href="/paycheck-calculator/florida">Florida</a>, <a href="/paycheck-calculator/ohio">Ohio</a>, <a href="/paycheck-calculator/california">California</a>, <a href="/paycheck-calculator/illinois">Illinois</a>, <a href="/paycheck-calculator/georgia">Georgia</a>, <a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>, <a href="/paycheck-calculator/new-york">New York</a>, <a href="/paycheck-calculator/washington">Washington</a>, <a href="/paycheck-calculator/arizona">Arizona</a>, <a href="/paycheck-calculator/virginia">Virginia</a>, <a href="/paycheck-calculator/north-carolina">North Carolina</a>, <a href="/paycheck-calculator/new-jersey">New Jersey</a>, <a href="/paycheck-calculator/michigan">Michigan</a>, <a href="/paycheck-calculator/oregon">Oregon</a>, <a href="/paycheck-calculator/maryland">Maryland</a>, <a href="/paycheck-calculator/indiana">Indiana</a>, <a href="/paycheck-calculator/colorado">Colorado</a>, <a href="/paycheck-calculator/utah">Utah</a>, <a href="/paycheck-calculator/wisconsin">Wisconsin</a>, <a href="/paycheck-calculator/alabama">Alabama</a>, <a href="/paycheck-calculator/oklahoma">Oklahoma</a>, <a href="/paycheck-calculator/massachusetts">Massachusetts</a>, <a href="/paycheck-calculator/tennessee">Tennessee</a>, <a href="/paycheck-calculator/missouri">Missouri</a>, <a href="/paycheck-calculator/nevada">Nevada</a>, <a href="/paycheck-calculator/minnesota">Minnesota</a>, <a href="/paycheck-calculator/iowa">Iowa</a>, <a href="/paycheck-calculator/louisiana">Louisiana</a>, <a href="/paycheck-calculator/idaho">Idaho</a>, or <a href="/paycheck-calculator/kansas">Kansas</a> calculator.</div>
+      <div class="field">
+        <label for="calc-state">State</label>
+        <select id="calc-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA">California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA">Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA">Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option><option value="MI">Michigan</option><option value="OR">Oregon</option><option value="MD">Maryland</option><option value="IN">Indiana</option><option value="CO">Colorado</option><option value="UT">Utah</option><option value="WI">Wisconsin</option><option value="AL">Alabama</option><option value="OK">Oklahoma</option><option value="MA">Massachusetts</option><option value="TN">Tennessee</option><option value="MO">Missouri</option><option value="NV">Nevada</option><option value="MN">Minnesota</option><option value="IA">Iowa</option><option value="LA">Louisiana</option><option value="AR" selected>Arkansas</option><option value="ID">Idaho</option><option value="KS">Kansas</option></select>
+      </div>
+      <div class="field">
+        <label for="calc-pay-type">How are you paid?</label>
+        <select id="calc-pay-type">
+          <option value="salary" selected>Salary</option>
+          <option value="hourly">Hourly wage</option>
+        </select>
+      </div>
+      <div id="salary-fields">
+        <div class="input-row">
+          <div class="field"><label for="calc-salary">Salary amount ($)</label><input type="number" id="calc-salary" value="65000" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-salary-basis">Salary is</label><select id="calc-salary-basis"><option value="annual" selected>Per year</option><option value="perPeriod">Per paycheck</option></select></div>
+        </div>
+      </div>
+      <div id="hourly-fields" style="display:none">
+        <div class="input-row">
+          <div class="field"><label for="calc-hourly-rate">Hourly rate ($)</label><input type="number" id="calc-hourly-rate" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-hours">Hours per week</label><input type="number" id="calc-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-frequency">Pay frequency</label>
+        <select id="calc-frequency">
+          <option value="weekly">Weekly (52 paychecks)</option>
+          <option value="biweekly" selected>Bi-weekly — every 2 weeks (26)</option>
+          <option value="semimonthly">Semi-monthly — twice a month (24)</option>
+          <option value="monthly">Monthly (12)</option>
+          <option value="annual">Annual (1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-filing">Filing status</label>
+        <select id="calc-filing">
+          <option value="single" selected>Single</option>
+          <option value="married">Married filing jointly</option>
+          <option value="head">Head of household</option>
+        </select>
+      </div>
+      <div class="field" id="location-row" style="display:none">
+        <label for="calc-location">Where do you live? (New York only)</label>
+        <select id="calc-location">
+          <option value="outside" selected>Outside New York City</option>
+          <option value="nyc">New York City resident</option>
+          <option value="yonkers">Yonkers resident</option>
+        </select>
+        <div class="hint">Only applies when your state is New York: New York City residents pay the city income tax on top of state tax, and Yonkers residents pay a surcharge of 16.75% of their state tax.</div>
+      </div>
+      <div class="field" id="local-row" style="display:none">
+        <label for="calc-local-rate">Local income tax rate % (optional)</label>
+        <input type="number" id="calc-local-rate" value="0" min="0" step="any" inputmode="decimal">
+        <div class="hint">Arkansas has no local income tax anywhere in the state. Leave this at 0.</div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced options (W-4 and deductions)</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="calc-dependents">Dependents amount — Form W-4 Step 3 ($ per year)</label>
+          <input type="number" id="calc-dependents" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">The annual amount from Step 3 of your W-4 (for example $2,000 per qualifying child under 17). It reduces your federal tax in this estimate.</div>
+        </div>
+        <div class="field">
+          <label for="calc-pretax">Pre-tax deductions ($ per paycheck)</label>
+          <input type="number" id="calc-pretax" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Traditional 401(k), HSA and similar. Modelled like a 401(k): they lower income tax but not Social Security/Medicare tax.</div>
+        </div>
+        <div class="field">
+          <label for="calc-extra-withholding">Extra withholding ($ per paycheck)</label>
+          <input type="number" id="calc-extra-withholding" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Any extra amount from Step 4(c) of your W-4. Added to your federal tax.</div>
+        </div>
+      </details>
+      <button class="calc-btn" id="calc-btn" type="button">Calculate my take-home pay</button>
+      <p class="small">Uses 2026 tax tables. Results update automatically as you type.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your estimated take-home pay in Arkansas</h2>
+      <div class="net-big" id="res-net-period">$2,018.85</div>
+      <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$52,490.05 per year</span></div>
+      <div class="bar" role="img" aria-label="Breakdown of gross pay">
+        <div id="bar-net" title="Take-home: $52,490.05 (80.8%)" style="background:var(--net);width:80.75392307692309%"></div>
+        <div id="bar-fed" title="Federal tax: $5,620.00 (8.6%)" style="background:var(--fed);width:8.646153846153846%"></div>
+        <div id="bar-ss" title="Social Security: $4,030.00 (6.2%)" style="background:var(--ss);width:6.2%"></div>
+        <div id="bar-med" title="Medicare: $942.50 (1.5%)" style="background:var(--med);width:1.4500000000000002%"></div>
+        <div id="bar-state" title="State/local tax: $1,917.45 (2.9%)" style="background:var(--state);width:2.949923076923077%"></div>
+        <div id="bar-pretax" title="Pre-tax deductions: $0.00 (0.0%)" style="background:var(--pretax);width:0%"></div>
+      </div>
+      <div class="bar-legend" id="bar-legend"><span>Take-home 80.8%</span><span>Federal tax 8.6%</span><span>Social Security 6.2%</span><span>Medicare 1.5%</span><span>State/local tax 2.9%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,500.00</td><td>$65,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$-0.00</td><td>$-0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$216.15</td><td>−$5,620.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$155.00</td><td>−$4,030.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$36.25</td><td>−$942.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>−$73.75</td><td>−$1,917.45</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$2,018.85</td><td>$52,490.05</td></tr></tbody></table>
+      <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+    </div>
+  </div>
+</section>
+<div class="card">
+<h2 style="margin-top:.2em">Arkansas paycheck quick facts (2026)</h2>
+<table class="data">
+<tbody>
+<tr><td><strong>State income tax</strong></td><td>Five bands: 0% · 2% · 3% · 3.4% · 3.7% — same thresholds for every filing status</td></tr>
+<tr><td><strong>Top rate for 2026</strong></td><td>3.7% — cut from 3.9% in May 2026, retroactive to January 1, 2026</td></tr>
+<tr><td><strong>Standard deduction</strong></td><td>$2,470 single · $4,940 married filing jointly · $2,470 head of household</td></tr>
+<tr><td><strong>Personal exemption</strong></td><td>None — instead a $29 personal tax credit per taxpayer, taken off the tax itself</td></tr>
+<tr><td><strong>Local income tax</strong></td><td>None — no Arkansas city, county or school district charges one</td></tr>
+<tr><td><strong>Minimum wage</strong></td><td>$11.00 an hour — set by Arkansas law, well above the federal $7.25</td></tr>
+<tr><td><strong>State tax return due</strong></td><td>April 15, on Form AR1000F</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2 style="margin-top:.2em">Five bands, a small deduction and a $29 credit</h2>
+<p>Arkansas taxes wages with a <strong>five-band table</strong> that starts at <strong>0%</strong>. For 2026 the bands on net taxable income are: <strong>0% on the first $5,599</strong>, 2% from $5,600 to $11,199, 3% from $11,200 to $15,999, 3.4% from $16,000 to $26,399, and <strong>3.7% on everything above $26,399</strong>. The thresholds are the same for single filers, married couples and heads of household — Arkansas does not double them for joint filers the way the federal system does. Before the bands apply, you subtract the <strong>standard deduction</strong>: $2,470 for a single filer or head of household, $4,940 for a married couple filing jointly. There is <strong>no personal exemption</strong>; instead, a <strong>$29 personal tax credit</strong> per taxpayer is subtracted from the tax itself at the end, plus $29 for each dependent.</p>
+<p>Here is the walk-through on a <strong>$65,000 salary, single filer</strong> (the calculator’s default). Taxable income is $65,000 − $2,470 = <strong>$62,530</strong>. The bands take: 0% on the first $5,599 ($0), 2% on the next $5,600 ($112.00), 3% on the next $4,800 ($144.00), 3.4% on the next $10,400 ($353.60), and 3.7% on the remaining $36,131 ($1,336.85). That totals $1,946.45, and the $29 credit brings it to <strong>$1,917.45 a year</strong>, or $73.75 per bi-weekly paycheck. Take-home pay is <strong>$2,018.85 per paycheck, $52,490.05 a year</strong>. Across the river in Tennessee, where wages are not taxed at all, the same salary takes home $2,092.60 a check — the gap is exactly the Arkansas tax, because nothing else state-level comes out of an Arkansas check.</p>
+<p>A married couple on $65,000 subtracts the doubled deduction: $65,000 − $4,940 = $60,060 of taxable income, a band tax of $1,855.06, and two $29 credits, for a tax of <strong>$1,797.06 a year</strong> and take-home pay of <strong>$2,107.32 per paycheck</strong>. Notice how small the married saving is compared with the federal system: because the band thresholds do not double, marriage shelters only the extra $2,470 of deduction and one extra $29 credit.</p>
+<table class="data"><caption>Arkansas income tax bands for 2026 (net taxable income up to $94,700)</caption><thead><tr><th>Taxable income</th><th>Rate</th></tr></thead><tbody><tr><td>$0 – $5,599</td><td>0%</td></tr><tr><td>$5,600 – $11,199</td><td>2%</td></tr><tr><td>$11,200 – $15,999</td><td>3%</td></tr><tr><td>$16,000 – $26,399</td><td>3.4%</td></tr><tr><td>Above $26,399</td><td>3.7%</td></tr></tbody></table>
+<p>Above $94,700 of net taxable income, Arkansas switches to an <strong>upper-income table</strong>: 2% on the first $4,700, then 3.7% on the rest, with a small bracket adjustment that phases out by $97,600. The calculator applies that table automatically at high incomes, so a six-figure salary is handled correctly too. One honest detail: the printed tax table on the Arkansas return rounds in $100 bands, so a filed return can differ from exact band maths by a few dollars — this calculator uses the exact maths, like every other state page here.</p>
+</div>
+
+<h2>Five cuts in five years — and the 3.9% trap</h2>
+<p>Arkansas has cut its top income tax rate <strong>five times since 2021</strong>, from 5.9% down to 3.7% — the most aggressive run of rate cuts in the South. The latest cut is the one that catches people out: it passed in a <strong>May 2026 special session</strong> (Act 1 and Act 2 of the 2026 First Extraordinary Session) and was made <strong>retroactive to January 1, 2026</strong>, with the Department of Finance and Administration reissuing its withholding formula and tables on May 29, 2026. Every guide, table and calculator written before that session — and plenty updated since — still computes Arkansas tax at the dead <strong>3.9%</strong> top rate. At $65,000 that stale rate overstates the tax by about <strong>$108 a year</strong>.</p>
+<p>Two smaller traps ride along with the headline rate. The first is the <strong>0% band</strong>: a calculator that starts taxing from dollar one overstates the bill by about $112 a year at this salary. The second is the <strong>$29 credit</strong>: it is subtracted from the tax, not from income, so it is worth a full $29 — treating it as a deduction would shrink its value to about a dollar. If a website shows you an Arkansas tax much above $1,917 on a $65,000 salary, it has almost certainly fallen into one of these three traps. Our guide to <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> shows how the federal, FICA and state layers stack up on a full pay stub.</p>
+
+<h2>The honest trade-off: a tiny deduction under a low rate</h2>
+<p>The 3.7% top rate looks small, and it is — but look at what it applies to. Arkansas’s standard deduction is only <strong>$2,470</strong>, against $16,100 on the federal return, so almost the whole paycheck is inside the bands. That is why the effective rate on a $65,000 salary is about <strong>2.9% of gross pay</strong>, not far below the top rate itself: the low rate and the small deduction mostly cancel out. The genuinely progressive piece is the 0% first band, which shelters the first $5,599 completely — worth more, proportionally, the less you earn.</p>
+<p>What Arkansas does not do is add anything local. <strong>No city, county or school district in Arkansas charges an income tax</strong> — Little Rock, Fayetteville and Bentonville add nothing to a paycheck, and state law does not authorise a local wage tax. There is also no employee-paid state premium of any kind: no disability, paid-leave or unemployment contribution comes out of an Arkansas check. For later life, Arkansas is kind: <strong>Social Security benefits are fully exempt</strong>, military retirement pay is fully exempt, and up to $6,000 a year of other pension or IRA income can be excluded from age 59½. Half of long-term capital gains are excluded too — a detail for investors, not for a salary.</p>
+
+<h2>Arkansas take-home pay examples (2026)</h2>
+<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<table class="data">
+<thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>$40,000</td><td>$1,538.46</td><td>$256.63</td><td><strong>$1,281.83</strong></td><td>$33,327.55</td></tr>
+<tr><td>$50,000</td><td>$1,923.08</td><td>$346.43</td><td><strong>$1,576.64</strong></td><td>$40,992.55</td></tr>
+<tr><td>$65,000</td><td>$2,500.00</td><td>$481.15</td><td><strong>$2,018.85</strong></td><td>$52,490.05</td></tr>
+<tr><td>$75,000</td><td>$2,884.62</td><td>$603.66</td><td><strong>$2,280.96</strong></td><td>$59,305.05</td></tr>
+<tr><td>$100,000</td><td>$3,846.15</td><td>$934.99</td><td><strong>$2,911.17</strong></td><td>$75,690.29</td></tr>
+</tbody>
+</table>
+<p class="small">"Total tax" is federal income tax + Social Security + Medicare + Arkansas state tax. On $65,000, the Arkansas-only part is $73.75 per paycheck ($1,917.45 a year) — an effective rate of about 2.9% of gross pay. At $120,000 the Arkansas tax is $4,239.71 a year and take-home pay is $3,423.47 per paycheck.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">How pay works in Arkansas</h2>
+<p><strong>Minimum wage and overtime.</strong> Arkansas sets its own minimum wage of <strong>$11.00 an hour</strong>, well above the federal $7.25 — voters approved the schedule that reached $11.00 in 2021, and it has stayed there. Overtime follows the federal rule: time and a half after <strong>40 hours in a week</strong>. Our <a href="/overtime-calculator">overtime calculator</a> works through the maths, and our guide explains whether <a href="/blog/is-overtime-taxed-more">overtime is taxed more</a> (it is not — it is withheld harder, which is a different thing).</p>
+<p><strong>Withholding, paydays and filing.</strong> You set your Arkansas withholding on <strong>Form AR4EC</strong> when you start a job; it records your filing status and the credits you expect, including the $29 personal credit. Bi-weekly and semi-monthly schedules are both common, and our guide to <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly pay</a> shows why the two are not the same thing. Your Arkansas return, Form AR1000F, is due <strong>April 15</strong>, the same day as the federal return.</p>
+</div>
+
+<h2>Frequently asked questions about Arkansas paychecks</h2>
+<div class="faq">
+<details><summary>What taxes are taken out of an Arkansas paycheck?</summary><p>Federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Arkansas state income tax. Nothing else: no Arkansas city or county charges an income tax, and there is no employee-paid state premium. The state tax runs through five bands from 0% to 3.7% after a $2,470 standard deduction, less a $29 personal tax credit. On a $65,000 salary, single, the Arkansas tax is $1,917.45 a year and take-home pay is $2,018.85 per bi-weekly paycheck.</p></details>
+<details><summary>What is Arkansas’s income tax rate for 2026?</summary><p>The top rate is 3.7%, cut from 3.9% by Act 1 and Act 2 of the 2026 First Extraordinary Session in May 2026 and backdated to January 1, 2026. Below the top rate the bands are 0% on the first $5,599 of taxable income, then 2%, 3% and 3.4%. Any calculator still using 3.9% is working from pre-May-2026 law and overstates the tax by about $108 a year on a $65,000 salary.</p></details>
+<details><summary>What is Arkansas’s standard deduction for 2026?</summary><p>$2,470 for single filers and heads of household, and $4,940 for married couples filing jointly — the figures in the Department of Finance and Administration’s 2026 withholding formula. There is no personal exemption on top of it; instead, Arkansas gives a $29 personal tax credit per taxpayer (and per dependent), subtracted from the tax itself rather than from income.</p></details>
+<details><summary>Why is my Arkansas tax higher than the 3.7% rate suggests?</summary><p>Because the deduction underneath the rate is small. The federal return shelters the first $16,100 of a single filer’s pay; Arkansas shelters only $2,470, so almost the whole paycheck sits inside the bands. On a $65,000 salary the Arkansas tax of $1,917.45 is about 2.9% of gross pay — close to the top rate, even though the first $5,599 of taxable income is taxed at 0%.</p></details>
+<details><summary>Do Little Rock or Fayetteville charge a local income tax?</summary><p>No. No city, county or school district in Arkansas levies an income tax, and state law does not authorise one. The state tax in the calculator is the whole state-and-local story — there is no local line to add, wherever in Arkansas you live or work.</p></details>
+<details><summary>Is retirement income taxed in Arkansas?</summary><p>Lightly. Social Security benefits are fully exempt, military retirement pay is fully exempt, and from age 59½ you can exclude up to $6,000 a year of pension, IRA or 401(k) income. Wages are taxed normally through the five bands while you are working.</p></details>
+</div>
+<h2>Compare nearby states</h2>
+<div class="state-cards">
+  <a class="state-card" href="/paycheck-calculator/tennessee"><span class="state-badge" aria-hidden="true">TN</span><h3>Tennessee Paycheck Calculator</h3><p>Across the Mississippi River, Tennessee taxes no wages at all — on $65,000 its take-home pay is $2,092.60 a check, exactly the Arkansas tax more.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/missouri"><span class="state-badge" aria-hidden="true">MO</span><h3>Missouri Paycheck Calculator</h3><p>North of Arkansas, Missouri runs bands of 0% to 4.7% — and Kansas City and St. Louis add a 1% earnings tax Arkansas cities never charge.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/oklahoma"><span class="state-badge" aria-hidden="true">OK</span><h3>Oklahoma Paycheck Calculator</h3><p>West of Arkansas, Oklahoma’s new HB 2764 bands run from 0% to 4.5% with its own $6,350 standard deduction.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator/louisiana"><span class="state-badge" aria-hidden="true">LA</span><h3>Louisiana Paycheck Calculator</h3><p>South of Arkansas, Louisiana rebuilt its tax around a flat 3% and a $12,838 standard deduction — a very different shape from Arkansas’s bands.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+</div>
+
+<h2>Sources</h2>
+<p>The 2026 tax figures on this page are checked against these official sources:</p>
+<ul class="tight">
+<li><a href="https://www.irs.gov/individuals/employees/tax-withholding">IRS — Tax Withholding</a></li>
+<li><a href="https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/withholding-tax-branch/withholding-tax-forms-instructions/">Arkansas Department of Finance and Administration — withholding tax forms and instructions, including the 2026 withholding formula (reissued May 29, 2026)</a></li>
+</ul>
+
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/hourly-to-salary">Hourly to Salary Calculator</a></li>
+<li><a href="/salary-to-hourly">Salary to Hourly Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+</body>
+</html>

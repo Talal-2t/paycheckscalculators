@@ -375,6 +375,66 @@
  *    0.09% withheld is refunded at filing. There is no personal
  *    exemption (Act 11 repealed the extra $1,000 deductions),
  *    and no city or parish may levy a local income tax.
+ *  - Arkansas: Arkansas Department of Finance and Administration
+ *    (DFA), Withholding Tax Formula effective January 1, 2026
+ *    (reissued May 29, 2026 after the May special session);
+ *    Ark. Code Ann. § 26-51-201 as amended by Act 1 (HB 1001)
+ *    and Act 2 (SB 1) of the 2026 First Extraordinary Session.
+ *    The top rate was cut from 3.9% to 3.7%, retroactive to
+ *    January 1, 2026 — any source still showing 3.9% is stale.
+ *    Standard table (net taxable income up to $94,700, same
+ *    thresholds for every filing status): 0% to $5,599, 2% to
+ *    $11,199, 3% to $15,999, 3.4% to $26,399, 3.7% above.
+ *    Above $94,700 the upper-income table applies (2% on the
+ *    first $4,700, then 3.7%, less a bracket adjustment that
+ *    phases out by $97,600). Standard deduction $2,470 single
+ *    / head of household / married filing separately, $4,940
+ *    married filing jointly (the DFA 2026 withholding-formula
+ *    figure; the final 2026 AR1000F return figure is flagged
+ *    for January re-verification). No personal exemption —
+ *    instead a $29 personal tax CREDIT per taxpayer (and per
+ *    dependent, not modelled) subtracted from the tax. The
+ *    low-income tax table is not modelled. No city or county
+ *    income tax anywhere in Arkansas, and no employee-paid
+ *    state premium.
+ *  - Idaho: Idaho State Tax Commission, Individual Income Tax
+ *    Rate Schedule and Table for Percentage Computation Method
+ *    of Withholding (EPB00744, July 23, 2026); Idaho Code
+ *    § 63-3024 (flat rate + zero bracket) and § 63-3022(j)
+ *    (standard deduction = the federal amount); House Bill 40
+ *    (2025). FLAT 5.3% — cut from 5.695% retroactive to
+ *    January 1, 2025; any source still showing 5.695% or 5.8%
+ *    is stale. The standard deduction conforms to the federal
+ *    amount exactly ($16,100 / $32,200 / $24,150 for 2026),
+ *    and the first slice of Idaho taxable income is never
+ *    taxed: the zero bracket is $4,938 single / married filing
+ *    separately and $9,876 married filing jointly / head of
+ *    household for 2026 (CPI-computed from the statutory
+ *    formula; the published 2026 Form 40 figure is flagged for
+ *    January re-verification). No personal exemption. Idaho
+ *    withholding ignores the zero bracket, so a real stub
+ *    usually withholds more than the annual liability — this
+ *    engine models the liability (Form 40). No local income
+ *    tax and no employee-paid state premium; the $120 grocery
+ *    credit is claimed on the return, never withheld.
+ *  - Kansas: Kansas Department of Revenue, Form K-40ES (2026
+ *    estimated tax) and the Individual Income Tax booklet;
+ *    K.S.A. 79-32,110 (rates), 79-32,119 (standard deduction),
+ *    79-32,121 (personal exemption); KDOR Notices 25-06 and
+ *    26-11 (no SB 269 rate cut certified for 2026 or 2027).
+ *    Two brackets: 5.2% on the first $23,000 of Kansas
+ *    taxable income ($46,000 married filing jointly), 5.58%
+ *    above — the top rate is 5.58%, NOT the 5.57% some
+ *    secondary sources print. TWO subtractions, both fixed
+ *    in statute and NOT indexed: the standard deduction
+ *    ($3,605 single, $8,240 married filing jointly, $6,180
+ *    head of household, $4,120 married filing separately) AND
+ *    the personal exemption ($9,160 single / head of
+ *    household / married filing separately, $18,320 married
+ *    filing jointly; +$2,320 per dependent, not modelled).
+ *    Dropping the exemption overstates the tax by about $511
+ *    a year at $65,000. No local income tax and no
+ *    employee-paid state premium.
  * ============================================================================
  */
 (function (global) {
@@ -1800,6 +1860,144 @@
           single: 12838,
           married: 25676, // married filing jointly
           head: 25676 // head of household
+        }
+      },
+      AR: {
+        code: "AR",
+        name: "Arkansas",
+        incomeTax: true,
+        // Arkansas 2026 (Arkansas DFA, Withholding Tax Formula
+        // effective January 1, 2026, reissued May 29, 2026;
+        // Ark. Code Ann. § 26-51-201 as amended by Act 1 /
+        // Act 2 of the 2026 First Extraordinary Session): the
+        // top rate was CUT from 3.9% to 3.7% in May 2026,
+        // retroactive to January 1, 2026 — any calculator
+        // still showing 3.9% overstates the tax by about $108
+        // a year at $65,000. The standard table below applies
+        // to net taxable income up to $94,700 with the SAME
+        // thresholds for every filing status, and its first
+        // band is taxed at 0% — skipping that band overstates
+        // the tax by about $112 a year. Above $94,700 the
+        // upper-income table applies instead (see
+        // upperIncomeThreshold). Arkansas taxable income is
+        // the income proxy (gross minus pre-tax deductions —
+        // Arkansas starts from federal AGI, so 401(k)-style
+        // deferrals DO reduce it) minus the standard
+        // deduction: $2,470 single / head of household /
+        // married filing separately, $4,940 married filing
+        // jointly (the DFA 2026 withholding-formula figure;
+        // the final 2026 AR1000F return figure is flagged for
+        // January re-verification). There is NO personal
+        // exemption: Arkansas gives a $29 personal tax CREDIT
+        // per taxpayer, subtracted from the TAX (not from
+        // income), floored at $0; the $29-per-dependent credit
+        // and the low-income tax table are not modelled. No
+        // city or county income tax anywhere in Arkansas, and
+        // no SDI or paid-leave premium.
+        standardDeduction: {
+          single: 2470,
+          married: 4940, // married filing jointly
+          head: 2470 // head of household
+        },
+        brackets: [
+          [5599, 0], [11199, 0.02], [15999, 0.03],
+          [26399, 0.034], [Infinity, 0.037]
+        ],
+        // Upper-income table for net taxable income over
+        // $94,700: 2% on the first $4,700, then 3.7% on the
+        // rest (tax = 3.7% x NTI - $79.90), less a bracket
+        // adjustment of $290 that falls $10 per $100 band
+        // between $94,701 and $97,600 and is $0 above $97,600.
+        upperIncomeThreshold: 94700,
+        upperIncomeBase: 4700,
+        upperIncomeBaseRate: 0.02,
+        topRate: 0.037,
+        bracketAdjustment: 290,
+        bracketAdjustmentEnd: 97600,
+        personalCredit: 29,
+        personalCreditCount: { single: 1, married: 2, head: 1 }
+      },
+      ID: {
+        code: "ID",
+        name: "Idaho",
+        incomeTax: true,
+        // Idaho 2026 (Idaho State Tax Commission rate schedule
+        // and withholding tables EPB00744, July 23, 2026;
+        // Idaho Code § 63-3024 and § 63-3022(j); House
+        // Bill 40 of 2025): a FLAT 5.3% — cut from 5.695%
+        // retroactive to January 1, 2025, so any source still
+        // showing 5.695% (or the older 5.8%) is stale and
+        // overstates the tax by about $174 a year at $65,000.
+        // Idaho taxable income is the income proxy (gross
+        // minus pre-tax deductions — Idaho starts from federal
+        // AGI, so 401(k)-style deferrals DO reduce it) minus
+        // the standard deduction, which CONFORMS to the
+        // federal amount exactly ($16,100 / $32,200 / $24,150
+        // for 2026). Then the ZERO BRACKET comes off: the
+        // first $4,938 of Idaho taxable income ($9,876 married
+        // filing jointly / head of household) is never taxed
+        // (§ 63-3024(2), CPI-indexed; the 2026 figure is
+        // CPI-computed and flagged for January
+        // re-verification against the published Form 40).
+        // Skipping the zero bracket overstates the tax by
+        // about $262 a year at $65,000. There is no personal
+        // exemption, no local income tax and no SDI or
+        // paid-leave premium. Idaho withholding ignores the
+        // zero bracket, so stubs usually withhold more than
+        // the annual liability this engine models.
+        rate: 0.053,
+        standardDeduction: {
+          single: 16100,
+          married: 32200, // married filing jointly
+          head: 24150 // head of household
+        },
+        zeroBracket: {
+          single: 4938,
+          married: 9876, // married filing jointly
+          head: 9876 // head of household
+        }
+      },
+      KS: {
+        code: "KS",
+        name: "Kansas",
+        incomeTax: true,
+        // Kansas 2026 (Kansas Department of Revenue, Form
+        // K-40ES 2026; K.S.A. 79-32,110 / 79-32,119 /
+        // 79-32,121; KDOR Notices 25-06 and 26-11): two
+        // brackets — 5.2% on the first $23,000 of Kansas
+        // taxable income ($46,000 married filing jointly),
+        // then 5.58% above. The top rate is 5.58%, NOT the
+        // 5.57% some secondary sources print. No SB 269
+        // revenue-trigger cut was certified for 2026 or 2027,
+        // so the rates stand. Kansas taxable income is the
+        // income proxy (gross minus pre-tax deductions —
+        // Kansas starts from federal AGI, so 401(k)-style
+        // deferrals DO reduce it) minus TWO subtractions,
+        // both fixed in statute and NOT inflation-indexed:
+        // the standard deduction ($3,605 single / $8,240
+        // married filing jointly / $6,180 head of household)
+        // AND the personal exemption ($9,160 single / head
+        // of household, $18,320 married filing jointly). The
+        // exemption does most of the sheltering — modelling
+        // only the standard deduction overstates the tax by
+        // about $511 a year at $65,000. The +$2,320 dependent
+        // exemption and the age 65+ / blind additions are
+        // not modelled. No local income tax anywhere in
+        // Kansas, and no SDI or paid-leave premium.
+        standardDeduction: {
+          single: 3605,
+          married: 8240, // married filing jointly
+          head: 6180 // head of household
+        },
+        exemptionAmounts: {
+          single: 9160,
+          married: 18320, // married filing jointly
+          head: 9160 // head of household
+        },
+        brackets: {
+          single: [[23000, 0.052], [Infinity, 0.0558]],
+          married: [[46000, 0.052], [Infinity, 0.0558]],
+          head: [[23000, 0.052], [Infinity, 0.0558]]
         }
       }
     },
