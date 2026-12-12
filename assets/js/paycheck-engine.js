@@ -17,6 +17,8 @@
  *    (floored at $0), mirroring how it reduces withholding in IRS Pub. 15-T.
  *  - Social Security is capped at the SSA annual wage base; the additional
  *    0.9% Medicare tax applies to wages over $200,000.
+ *  - Kentucky local occupational tax (optional, Kentucky page only)
+ *    likewise reuses the local-tax input, default 0.
  *  - Ohio local tax (optional, Ohio page only) is a user-entered flat % of
  *    gross wages, because municipal / school-district rates vary by address.
  *  - California: nine FTB brackets applied to income (after pre-tax
@@ -1012,6 +1014,63 @@
         stateCfg.exemptionAmounts[input.filingStatus]);
       stateTax = bracketTax(ksTaxable, stateCfg.brackets[input.filingStatus]);
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "KY") {
+      // Kentucky: flat 3.5% (House Bill 1 of 2025, from
+      // January 1, 2026 — not the stale 4.0%) applied to
+      // income (after pre-tax deductions) minus the
+      // standard deduction of $3,360. The deduction is the
+      // SAME for every filing status, married filing
+      // jointly included — it is not doubled. Kentucky has
+      // no personal or dependent exemption. The local
+      // occupational license tax reuses the Ohio local-tax
+      // machinery below: a user-entered flat % of GROSS
+      // wages (default 0 on the Kentucky page), because
+      // hundreds of districts set their own rates and
+      // 401(k) deferrals are added back for the local base.
+      var kyIncome = Math.max(0, annualGross - annualPreTax);
+      var kyTaxable = Math.max(0, kyIncome -
+        stateCfg.standardDeduction[input.filingStatus]);
+      stateTax = kyTaxable * stateCfg.rate;
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "HI") {
+      // Hawaii: twelve brackets (1.4% to 11%, HRS 235-51)
+      // applied to income (after pre-tax deductions) minus
+      // the Act 46 standard deduction ($8,000 single /
+      // $16,000 married filing jointly / $12,000 head of
+      // household for 2026 — nearly double the 2025 amount)
+      // and the $1,144 personal exemption per exemption.
+      // Married thresholds are twice single; head of
+      // household 1.5 times single. Temporary Disability
+      // Insurance is disclose-only (employer-optional,
+      // capped at $7.50 a week in 2026), so there is no TDI
+      // line; Booklet A withholding is not modelled — this
+      // estimates the annual liability.
+      var hiIncome = Math.max(0, annualGross - annualPreTax);
+      var hiTaxable = Math.max(0, hiIncome -
+        stateCfg.standardDeduction[input.filingStatus] -
+        stateCfg.exemptionAllowance *
+          stateCfg.exemptionCount[input.filingStatus]);
+      stateTax = bracketTax(hiTaxable, stateCfg.brackets[input.filingStatus]);
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "NE") {
+      // Nebraska: three effective rates (2.46% / 3.51% /
+      // 4.55% for 2026 under the LB 754 glide-path — not
+      // the stale 5.20% top rate) applied to income (after
+      // pre-tax deductions) minus Nebraska's own standard
+      // deduction ($8,850 single / $17,700 married filing
+      // jointly / $12,950 head of household), then the
+      // $176-per-exemption personal exemption CREDIT is
+      // subtracted from the tax itself, floored at $0. It
+      // is a credit, not a deduction. No local wage tax
+      // and no employee premium.
+      var neIncome = Math.max(0, annualGross - annualPreTax);
+      var neTaxable = Math.max(0, neIncome -
+        stateCfg.standardDeduction[input.filingStatus]);
+      stateTax = Math.max(0,
+        bracketTax(neTaxable, stateCfg.brackets[input.filingStatus]) -
+        stateCfg.exemptionCreditPerExemption *
+          stateCfg.exemptionCount[input.filingStatus]);
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT
@@ -1154,7 +1213,7 @@
       mnPaidLeave = mnPaidLeaveWages * stateCfg.mnPaidLeaveRate;
     }
 
-    /* ---- Optional local tax (Ohio + Pennsylvania page inputs, % of gross wages) ---- */
+    /* ---- Optional local tax (Ohio, Pennsylvania, Michigan, Missouri + Kentucky page inputs, % of gross wages) ---- */
     var localTax = annualGross * Math.max(0, (input.localTaxRatePct || 0)) / 100;
 
     /* ---- Net ---- */

@@ -1999,6 +1999,146 @@
           married: [[46000, 0.052], [Infinity, 0.0558]],
           head: [[23000, 0.052], [Infinity, 0.0558]]
         }
+      },
+      KY: {
+        code: "KY",
+        name: "Kentucky",
+        incomeTax: true,
+        // Kentucky 2026 (Kentucky Department of Revenue, 2026
+        // Withholding Tax Formula 42A003 (TCF)(10-2025); KRS
+        // 141.020(2)(f), as amended by House Bill 1 of 2025):
+        // a FLAT 3.5% on Kentucky taxable income for every
+        // filing status. The rate was cut from 4.0% from
+        // January 1, 2026; sources still showing 4.0% are
+        // stale and overstate the tax by about $308 a year at
+        // $65,000. Kentucky taxable income is the income proxy
+        // (gross minus pre-tax deductions — Kentucky follows
+        // the federal wage definition, so 401(k)-style
+        // deferrals DO reduce it) minus the standard
+        // deduction: $3,360 for single, married filing
+        // jointly, head of household and married filing
+        // separately alike (KRS 141.081, CPI-indexed). It is
+        // NOT doubled for a joint return. There is NO
+        // personal or dependent exemption. The family size
+        // tax credit and the small age/blind/National Guard
+        // credits are at-filing items and are not modelled.
+        // Kentucky's local occupational license taxes are
+        // employee-paid and withheld from wages in hundreds
+        // of city/county/school districts (Louisville Metro
+        // 2.2% for residents, Lexington-Fayette 2.25%), with
+        // no single statewide rate — so the Kentucky page
+        // offers the same optional local tax rate % input
+        // as Ohio and Michigan, default 0. The local line is
+        // charged on gross wages: 401(k) deferrals are added
+        // back for the local base (KRS 67.750).
+        rate: 0.035,
+        standardDeduction: {
+          single: 3360,
+          married: 3360, // married filing jointly — NOT doubled
+          head: 3360 // head of household
+        },
+        hasLocalTaxInput: true
+      },
+      HI: {
+        code: "HI",
+        name: "Hawaii",
+        incomeTax: true,
+        // Hawaii 2026 (Hawaii Department of Taxation
+        // Announcement 2024-03; HRS 235-51, 235-2.4(a)(2)(F)
+        // and 235-54; Act 46, SLH 2024): TWELVE graduated
+        // brackets from 1.4% to 11% — the most in the nation
+        // — applied to the income proxy (gross minus pre-tax
+        // deductions) minus the standard deduction and the
+        // personal exemption. Act 46 nearly doubled the
+        // standard deduction for 2026: $8,000 single,
+        // $16,000 married filing jointly and $12,000 head of
+        // household (not the 2025 $4,400/$8,800/$6,424, and
+        // not the $5,000 figure some explainer pages print).
+        // The personal exemption is $1,144 per exemption,
+        // subtracted from income; counts here are one for
+        // single and head of household and two for married
+        // filing jointly. Dependent and age-65+ exemptions
+        // are not modelled. Married thresholds are exactly
+        // twice single; head-of-household thresholds are
+        // exactly 1.5 times single. No county or city income
+        // tax. Temporary Disability Insurance is NOT a
+        // modelled line: coverage is employer-provided and
+        // the employer may deduct at most half the premium,
+        // capped at 0.5% of weekly wages and $7.50 a week in
+        // 2026 — many employers pay it all, so the page
+        // discloses the cap instead of inventing a rate.
+        // Booklet A withholding (a $4,350 lump-sum allowance
+        // plus $1,144 per HW-4 allowance, tables stopping at
+        // 7.9%) is not modelled either; this estimates the
+        // annual liability.
+        standardDeduction: {
+          single: 8000,
+          married: 16000, // married filing jointly
+          head: 12000 // head of household
+        },
+        exemptionAllowance: 1144,
+        exemptionCount: { single: 1, married: 2, head: 1 },
+        brackets: {
+          single: [
+            [9600, 0.014], [14400, 0.032], [19200, 0.055],
+            [24000, 0.064], [36000, 0.068], [48000, 0.072],
+            [125000, 0.076], [175000, 0.079], [225000, 0.0825],
+            [275000, 0.09], [325000, 0.10], [Infinity, 0.11]
+          ],
+          married: [
+            [19200, 0.014], [28800, 0.032], [38400, 0.055],
+            [48000, 0.064], [72000, 0.068], [96000, 0.072],
+            [250000, 0.076], [350000, 0.079], [450000, 0.0825],
+            [550000, 0.09], [650000, 0.10], [Infinity, 0.11]
+          ],
+          head: [
+            [14400, 0.014], [21600, 0.032], [28800, 0.055],
+            [36000, 0.064], [54000, 0.068], [72000, 0.072],
+            [187500, 0.076], [262500, 0.079], [337500, 0.0825],
+            [412500, 0.09], [487500, 0.10], [Infinity, 0.11]
+          ]
+        }
+      },
+      NE: {
+        code: "NE",
+        name: "Nebraska",
+        incomeTax: true,
+        // Nebraska 2026 (Nebraska Department of Revenue 2026
+        // Tax Calculation Schedule 8-460-2026 and draft 2026
+        // Form 1040N, published August 2026; Neb. Rev. Stat.
+        // 77-2715.03 as amended by LB 754 of 2023): three
+        // effective rates — 2.46%, 3.51% and 4.55%. The top
+        // rate fell from 5.20% in 2025 on the LB 754
+        // glide-path and is already in law at 3.99% for
+        // 2027, with no revenue trigger. Nebraska taxable
+        // income is the income proxy (gross minus pre-tax
+        // deductions) minus Nebraska's OWN standard
+        // deduction — $8,850 single, $17,700 married filing
+        // jointly, $12,950 head of household — not the
+        // federal amount. There is no exemption deduction:
+        // instead a nonrefundable personal exemption CREDIT
+        // of $176 per exemption is subtracted from the TAX
+        // (one for single and head of household, two for
+        // married filing jointly here; dependent credits
+        // are not modelled). Treating the $176 as a
+        // deduction, or dropping it, overstates the tax.
+        // No city or county wage tax anywhere in Nebraska,
+        // and no employee-paid state premium. The 2026
+        // figures rest on the DOR's published draft forms
+        // and are flagged for January re-verification
+        // against the final schedule.
+        standardDeduction: {
+          single: 8850,
+          married: 17700, // married filing jointly
+          head: 12950 // head of household
+        },
+        brackets: {
+          single: [[4130, 0.0246], [24760, 0.0351], [Infinity, 0.0455]],
+          married: [[8250, 0.0246], [49530, 0.0351], [Infinity, 0.0455]],
+          head: [[7700, 0.0246], [39620, 0.0351], [Infinity, 0.0455]]
+        },
+        exemptionCreditPerExemption: 176,
+        exemptionCount: { single: 1, married: 2, head: 1 }
       }
     },
 
