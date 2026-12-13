@@ -163,13 +163,13 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
 .main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
-.state-search{display:block;padding:2px 2px 6px}
-.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
-.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
-.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
-.state-list a:not([data-default]){display:none}
-.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
-.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
+.state-search,.rate-search{display:block;padding:2px 2px 6px}
+.state-search-input,.rate-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus,.rate-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list,.rate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}.rate-list{max-height:32vh}.nav-drop-label{display:block;padding:9px 10px 2px;margin-top:4px;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6b62}
+.state-list a:not([data-default]),.rate-list a:not([data-default]){display:none}
+.state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
@@ -297,11 +297,28 @@ ul.tight li{margin:.3em 0}
 <span class="state-none" hidden>No state found</span>
 <a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
-<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
 <a href="/">Paycheck Calculator</a>
 <a href="/overtime-calculator">Overtime Calculator</a>
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator" class="active">CD Calculator</a>
+<span class="nav-drop-label">Hourly to Salary</span>
+<span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
+<span class="rate-list">
+<a href="/hourly-to-salary/20-an-hour" data-default aria-label="$20 an hour is how much a year">$20 an hour</a>
+<a href="/hourly-to-salary/22-an-hour" aria-label="$22 an hour is how much a year">$22 an hour</a>
+<a href="/hourly-to-salary/23-an-hour" aria-label="$23 an hour is how much a year">$23 an hour</a>
+<a href="/hourly-to-salary/24-an-hour" aria-label="$24 an hour is how much a year">$24 an hour</a>
+<a href="/hourly-to-salary/25-an-hour" data-default aria-label="$25 an hour is how much a year">$25 an hour</a>
+<a href="/hourly-to-salary/26-an-hour" aria-label="$26 an hour is how much a year">$26 an hour</a>
+<a href="/hourly-to-salary/27-an-hour" aria-label="$27 an hour is how much a year">$27 an hour</a>
+<a href="/hourly-to-salary/28-an-hour" aria-label="$28 an hour is how much a year">$28 an hour</a>
+<a href="/hourly-to-salary/30-an-hour" data-default aria-label="$30 an hour is how much a year">$30 an hour</a>
+<a href="/hourly-to-salary/35-an-hour" data-default aria-label="$35 an hour is how much a year">$35 an hour</a>
+<a href="/hourly-to-salary/40-an-hour" data-default aria-label="$40 an hour is how much a year">$40 an hour</a>
+</span>
+<span class="rate-none" hidden>No rate found</span>
+<a class="rate-all" href="/hourly-to-salary">All rates →</a>
 </span></span>
 <a href="/blog">Blog</a>
 <a href="/about">About</a>
@@ -480,6 +497,6 @@ ul.tight li{margin:.3em 0}
 </div>
 </div></footer>
 <script src="/assets/js/cd-calculator.js"></script>
-<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
+<script>(function(){function setup(inputSel,listSel,noneSel,match){var i=document.querySelector(inputSel);if(!i)return;var links=[].slice.call(document.querySelectorAll(listSel+" a"));var none=document.querySelector(noneSel);function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?match(a,q):a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});}setup(".state-search-input",".state-list",".state-none",function(a,q){return a.textContent.toLowerCase().indexOf(q)>-1;});setup(".rate-search-input",".rate-list",".rate-none",function(a,q){var d=q.replace(/[^0-9]/g,"");if(d){var r=a.textContent.replace(/[^0-9]/g,"");return r.indexOf(d)===0;}return a.textContent.toLowerCase().indexOf(q)>-1;});})();</script>
 </body>
 </html>

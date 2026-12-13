@@ -163,13 +163,13 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
 .main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
-.state-search{display:block;padding:2px 2px 6px}
-.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
-.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
-.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
-.state-list a:not([data-default]){display:none}
-.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
-.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
+.state-search,.rate-search{display:block;padding:2px 2px 6px}
+.state-search-input,.rate-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus,.rate-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list,.rate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}.rate-list{max-height:32vh}.nav-drop-label{display:block;padding:9px 10px 2px;margin-top:4px;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6b62}
+.state-list a:not([data-default]),.rate-list a:not([data-default]){display:none}
+.state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
@@ -219,7 +219,7 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "Which states have no income tax on paychecks?",
-      "acceptedAnswer": { "@type": "Answer", "text": "As of 2026, nine states do not tax wages with a broad state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Workers there still pay federal income tax and FICA. This site currently covers Texas, Florida, Ohio, California, Illinois, Georgia, Pennsylvania, New York, Washington, Arizona, Virginia, North Carolina and New Jersey, with more states on the way." }
+      "acceptedAnswer": { "@type": "Answer", "text": "As of 2026, nine states do not tax wages with a broad state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Workers there still pay federal income tax and FICA. This site covers 35 states — including no-tax Texas, Florida, Nevada, Tennessee and Washington — plus a dedicated New York City calculator, with the remaining states being added in batches." }
     },
     {
       "@type": "Question",
@@ -312,11 +312,28 @@ ul.tight li{margin:.3em 0}
 <span class="state-none" hidden>No state found</span>
 <a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
-<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
 <a href="/">Paycheck Calculator</a>
 <a href="/overtime-calculator">Overtime Calculator</a>
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator">CD Calculator</a>
+<span class="nav-drop-label">Hourly to Salary</span>
+<span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
+<span class="rate-list">
+<a href="/hourly-to-salary/20-an-hour" data-default aria-label="$20 an hour is how much a year">$20 an hour</a>
+<a href="/hourly-to-salary/22-an-hour" aria-label="$22 an hour is how much a year">$22 an hour</a>
+<a href="/hourly-to-salary/23-an-hour" aria-label="$23 an hour is how much a year">$23 an hour</a>
+<a href="/hourly-to-salary/24-an-hour" aria-label="$24 an hour is how much a year">$24 an hour</a>
+<a href="/hourly-to-salary/25-an-hour" data-default aria-label="$25 an hour is how much a year">$25 an hour</a>
+<a href="/hourly-to-salary/26-an-hour" aria-label="$26 an hour is how much a year">$26 an hour</a>
+<a href="/hourly-to-salary/27-an-hour" aria-label="$27 an hour is how much a year">$27 an hour</a>
+<a href="/hourly-to-salary/28-an-hour" aria-label="$28 an hour is how much a year">$28 an hour</a>
+<a href="/hourly-to-salary/30-an-hour" data-default aria-label="$30 an hour is how much a year">$30 an hour</a>
+<a href="/hourly-to-salary/35-an-hour" data-default aria-label="$35 an hour is how much a year">$35 an hour</a>
+<a href="/hourly-to-salary/40-an-hour" data-default aria-label="$40 an hour is how much a year">$40 an hour</a>
+</span>
+<span class="rate-none" hidden>No rate found</span>
+<a class="rate-all" href="/hourly-to-salary">All rates →</a>
 </span></span>
 <a href="/blog">Blog</a>
 <a href="/about">About</a>
@@ -332,8 +349,42 @@ ul.tight li{margin:.3em 0}
     <form id="calc-form" novalidate>
       <div class="field">
         <label for="calc-state">State</label>
-        <select id="calc-state"><option value="TX" selected>Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA">California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA">Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA">Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option></select>
-        <div class="hint">Currently available: Texas, Florida, Ohio, California, Illinois, Georgia, Pennsylvania, New York, Washington, Arizona, Virginia, North Carolina and New Jersey. More states are being added.</div>
+        <select id="calc-state"><option value="TX" selected>Texas</option>
+<option value="FL">Florida</option>
+<option value="OH">Ohio</option>
+<option value="CA">California</option>
+<option value="IL">Illinois</option>
+<option value="GA">Georgia</option>
+<option value="PA">Pennsylvania</option>
+<option value="NY">New York</option>
+<option value="WA">Washington</option>
+<option value="AZ">Arizona</option>
+<option value="VA">Virginia</option>
+<option value="NC">North Carolina</option>
+<option value="NJ">New Jersey</option>
+<option value="MI">Michigan</option>
+<option value="OR">Oregon</option>
+<option value="MD">Maryland</option>
+<option value="IN">Indiana</option>
+<option value="CO">Colorado</option>
+<option value="UT">Utah</option>
+<option value="WI">Wisconsin</option>
+<option value="AL">Alabama</option>
+<option value="OK">Oklahoma</option>
+<option value="MA">Massachusetts</option>
+<option value="TN">Tennessee</option>
+<option value="MO">Missouri</option>
+<option value="NV">Nevada</option>
+<option value="MN">Minnesota</option>
+<option value="IA">Iowa</option>
+<option value="LA">Louisiana</option>
+<option value="AR">Arkansas</option>
+<option value="ID">Idaho</option>
+<option value="KS">Kansas</option>
+<option value="KY">Kentucky</option>
+<option value="HI">Hawaii</option>
+<option value="NE">Nebraska</option></select>
+        <div class="hint">35 states covered, from Alabama to Wisconsin — pick yours above, or search the full list on our <a href="/paycheck-calculator">paycheck calculator by state</a> page. The remaining states are being added in batches.</div>
       </div>
       <div class="field">
         <label for="calc-pay-type">How are you paid?</label>
@@ -442,13 +493,14 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/virginia"><span class="state-badge" aria-hidden="true">VA</span><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/north-carolina"><span class="state-badge" aria-hidden="true">NC</span><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/new-jersey"><span class="state-badge" aria-hidden="true">NJ</span><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/paycheck-calculator"><span class="state-badge" aria-hidden="true">US</span><h3>All State Calculators</h3><p>36 calculators in all — 35 states from Alabama to Wisconsin, plus New York City. Search the full list and find yours.</p><span class="card-cta">See all states <span class="arr" aria-hidden="true">→</span></span></a>
 </div>
 
 <div class="tool-cards">
 <a class="tool-card" href="/overtime-calculator"><span class="tool-badge tb-ot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h2>Overtime Calculator</h2><p>Paid by the hour? Your paycheck depends on your overtime as much as your tax. Our <strong>overtime calculator</strong> works out what extra hours pay at time and a half (1.5×) or double time (2×) — per week, per paycheck and per year — explains the FLSA's 40-hour rule and California's daily overtime rules, and can estimate what is left after tax.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="tool-card" href="/loan-payment-calculator"><span class="tool-badge tb-loan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.3 9.3h.01M17.7 14.7h.01"/></svg></span><h2>Loan Payment Calculator</h2><p>Borrowing for a car, a degree or a home? Our <strong>loan payment calculator</strong> works out the monthly payment, total interest and total cost of any fixed-rate loan, shows a full amortization schedule year by year, and lets you model extra monthly payments to see how much interest they save and how much sooner the loan is gone.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="tool-card" href="/cd-calculator"><span class="tool-badge tb-cd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5 11 11.5l3 2.5 4.5-5"/><path d="M15 9h3.5v3.5"/></svg></span><h2>CD Calculator</h2><p>Saving instead of borrowing? Our <strong>CD calculator</strong> works out what a certificate of deposit will be worth at maturity — the end balance, the interest earned and the APY — for annual, quarterly, monthly, daily or continuous compounding, with a year-by-year accumulation schedule and an optional after-tax result.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
-<a class="tool-card" href="/hourly-to-salary"><span class="tool-badge tb-pay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h2>Hourly to Salary Calculator</h2><p>Paid by the hour and comparing a salary offer? Our <strong>hourly to salary calculator</strong> turns any wage into a yearly salary — with monthly, bi-weekly, weekly and daily figures — and our per-rate guides for $20, $25, $30, $35 and $40 an hour add part-time, overtime and after-tax breakdowns.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="tool-card" href="/hourly-to-salary"><span class="tool-badge tb-pay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h2>Hourly to Salary Calculator</h2><p>Paid by the hour and comparing a salary offer? Our <strong>hourly to salary calculator</strong> turns any wage into a yearly salary — with monthly, bi-weekly, weekly and daily figures — and our per-rate guides from $20 to $40 an hour add part-time, overtime and after-tax breakdowns.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 </div>
 
 <div class="card">
@@ -474,7 +526,7 @@ ul.tight li{margin:.3em 0}
 <details><summary>How is my take-home pay calculated?</summary><p>Start with your gross pay, then subtract federal income tax, Social Security tax (6.2% up to $184,500 in 2026), Medicare tax (1.45%), any state and local income tax, and your deductions. What is left is your net, or take-home, pay. This calculator annualizes your pay, applies the 2026 annual tax tables, and divides the result by your number of pay periods.</p></details>
 <details><summary>Why is my net pay lower than my salary suggests?</summary><p>Your salary is your gross pay before deductions. Federal income tax, the 7.65% FICA payroll tax, state income tax in most states, and benefit deductions such as a 401(k) or health insurance all come out before you are paid, so a typical worker takes home roughly 70–85% of gross pay.</p></details>
 <details><summary>What is the difference between bi-weekly and semi-monthly pay?</summary><p>Bi-weekly means you are paid every two weeks — 26 paychecks a year, so two months have three paychecks. Semi-monthly means twice a month, usually on the 1st and 15th — 24 paychecks a year. Semi-monthly paychecks are slightly larger because the same salary is split into fewer checks.</p></details>
-<details><summary>Which states have no income tax on paychecks?</summary><p>As of 2026, nine states do not tax wages with a broad state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Workers there still pay federal income tax and FICA. This site currently covers Texas, Florida, Ohio, California, Illinois, Georgia, Pennsylvania, New York, Washington, Arizona, Virginia, North Carolina and New Jersey, with more states on the way.</p></details>
+<details><summary>Which states have no income tax on paychecks?</summary><p>As of 2026, nine states do not tax wages with a broad state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Workers there still pay federal income tax and FICA. This site covers 35 states — including no-tax Texas, Florida, Nevada, Tennessee and Washington — plus a dedicated New York City calculator, with the remaining states being added in batches.</p></details>
 <details><summary>Is this paycheck calculator exact?</summary><p>No calculator can be exact for everyone. This tool gives a close estimate using the official 2026 federal and state tax tables, but your real withholding depends on your W-4, your employer's payroll system, and deductions or credits we cannot see. Treat the result as an estimate, not tax advice.</p></details>
 </div>
 </div></main>
@@ -512,6 +564,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
-<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
+<script>(function(){function setup(inputSel,listSel,noneSel,match){var i=document.querySelector(inputSel);if(!i)return;var links=[].slice.call(document.querySelectorAll(listSel+" a"));var none=document.querySelector(noneSel);function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?match(a,q):a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});}setup(".state-search-input",".state-list",".state-none",function(a,q){return a.textContent.toLowerCase().indexOf(q)>-1;});setup(".rate-search-input",".rate-list",".rate-none",function(a,q){var d=q.replace(/[^0-9]/g,"");if(d){var r=a.textContent.replace(/[^0-9]/g,"");return r.indexOf(d)===0;}return a.textContent.toLowerCase().indexOf(q)>-1;});})();</script>
 </body>
 </html>
