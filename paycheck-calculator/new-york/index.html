@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york" class="active">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" class="active" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -269,6 +307,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › New York Paycheck Calculator</p>
 <h1>New York Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>new york paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator new york</strong> — you need one that handles the three layers most calculators blur together: New York State's <strong>nine tax brackets for 2026</strong> (including this year's rate cut), the <strong>New York City resident tax</strong> or the <strong>Yonkers surcharge</strong> that depends on where you live, and the <strong>0.432% Paid Family Leave deduction</strong>. Enter your pay below, tell us where you live, and see your real 2026 take-home pay after federal tax, FICA, state tax, city tax and Paid Family Leave.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and New York sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="NY" data-lock-state="true" aria-label="New York paycheck calculator">
   <div class="calc-grid">
@@ -392,7 +431,7 @@ ul.tight li{margin:.3em 0}
 </tbody>
 </table>
 <h2>New York take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, living outside New York City — calculated with the same engine as the calculator above:</p>
+<p>New York examples for someone living outside New York City — state brackets and the 0.432% Paid Family Leave deduction, no city tax: single filer, paid bi-weekly, standard deduction only:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax &amp; PFL per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -417,6 +456,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Minimum wage and overtime.</strong> New York sets its minimum wage by region: from January 1, 2026 it is <strong>$17.00 an hour in New York City, Long Island and Westchester County</strong>, and <strong>$16.00 an hour in the rest of the state</strong> (New York State Department of Labor) — among the highest in the country, and more than double the federal $7.25. From 2027 the rates are indexed to inflation. On overtime, New York follows the federal rule — 1.5× pay after <strong>40 hours in a week</strong> — and adds a state twist called <strong>spread of hours</strong>: if your workday spans more than 10 hours, you are owed one extra hour of pay at the minimum wage. Our <a href="/overtime-calculator">overtime calculator</a> works through the overtime math.</p>
 <p><strong>Paydays and filing.</strong> New York's Labor Law sets pay frequency by job type — manual workers must be paid at least weekly, most other private-sector workers at least semi-monthly — and requires a detailed pay statement with every check, which is where you will see the state, city and Paid Family Leave lines this page explains. Your New York return — the <strong>IT-201</strong> — is due <strong>April 15, 2027</strong> for tax year 2026, filed with the Department of Taxation and Finance; New York City and Yonkers taxes are filed on the same return, not separately. If a number on your pay stub ever looks off, check it against this calculator — and remember that a stub from the first half of the year should already reflect the 2026 rate cut, so a state line that matches the old 4%–6% tables is worth a question to payroll.</p>
 </div>
+<p>To compare a New York salary with an hourly offer, use the <a href="/salary-to-hourly">salary-to-hourly converter</a>; our guide to <a href="/blog/why-is-my-paycheck-different-every-month">why a paycheck changes every month</a> explains the PFL and withholding swings.</p>
 <h2>Frequently asked questions about New York paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a New York paycheck?</summary><p>Federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), New York State income tax through the nine 2026 brackets (3.9% to 10.9%) after the state standard deduction, and the Paid Family Leave deduction of 0.432% of gross wages (capped at $411.91 a year). If you live in New York City, add the city resident tax of 3.078% to 3.876%; if you live in Yonkers, add a surcharge of 16.75% of your state tax instead. On a $65,000 salary outside the city, the New York layer is $2,913.00 of state tax plus $280.80 of Paid Family Leave a year.</p></details>
@@ -430,17 +470,17 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/new-york-city"><h3>New York City Paycheck Calculator</h3><p>Live in the five boroughs? The dedicated NYC calculator has the city tax of 3.078%–3.876% switched on from the start, with the city brackets and worked city examples.</p></a>
   <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — on $65,000, a Texas paycheck is $3,193.80 a year bigger than a New York one outside the city.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare New York's nine brackets with Ohio's flat 2.75% state tax — Ohio also has a local tax input.</p></a>
-  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with a New York one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>See the same salary in Florida, with no state or city income tax, instead of New York's nine brackets.</p></a>
   <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>The other nine-bracket state: California runs 1% to 12.3% plus the 1.3% CA SDI deduction — compare it with New York's brackets and Paid Family Leave.</p></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare New York's nine brackets with Illinois' single flat 4.95% — and a $2,925 exemption instead of a standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Compare New York's brackets with Georgia's flat 4.99% — and a $15,000 standard deduction instead of $8,000.</p></a>
   <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare New York's location selector with Pennsylvania's local EIT input — flat 3.07% state tax, 0.07% UC and a local rate set by your address.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — New York follows the federal 40-hour rule, plus spread-of-hours pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Washington skips the income tax but not the deductions: WA Cares at 0.58% plus the Paid Leave premium, a different mix from New York's nine brackets.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Swap New York's nine brackets for Arizona's approach: a flat 2.5% on pay above a $16,100 standard deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Compare New York's nine brackets with Virginia's ladder: 2% up to 5.75%, an $8,750 standard deduction, and no city or county income tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>Try the same pay under North Carolina's flat 3.99% (after a $12,750 deduction, no city tax) instead of New York's nine brackets.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>See the same salary under New Jersey rules instead of New York's nine brackets — rates from 1.4% to 10.75% and three payroll deductions few calculators include.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>New York pays 1.5× after 40 hours and adds spread-of-hours pay for long days — both are worked through here.</p></a>
 </div>
 </div>
 
@@ -468,6 +508,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -485,5 +526,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

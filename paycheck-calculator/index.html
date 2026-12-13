@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -322,6 +360,7 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/loan-payment-calculator"><span class="state-badge" aria-hidden="true">$</span><h3>Loan Payment Calculator</h3><p>Monthly payment, total interest and the payoff date for any loan — and what one extra payment a month saves you.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/cd-calculator"><span class="state-badge" aria-hidden="true">%</span><h3>CD Calculator</h3><p>See what a certificate of deposit earns at any rate and term, with the APY worked out for you.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 </div>
+<h2>Paycheck guides</h2><p>Start with <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> for the full picture, then compare your state with the <a href="/blog/states-with-no-income-tax">states with no income tax</a> if a move is on the table.</p>
 </div></main>
 
 <footer class="site-footer"><div class="wrap">
@@ -339,6 +378,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -356,5 +396,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

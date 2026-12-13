@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -208,7 +216,7 @@ ul.tight li{margin:.3em 0}
       "name": "What taxes are taken out of a North Carolina paycheck?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and North Carolina state income tax at a flat 3.99% of your pay after the North Carolina standard deduction ($12,750 single / married filing separately, $25,500 married filing jointly, $19,125 head of household in 2026). There is no local income tax and no SDI-style or paid-leave deduction in North Carolina. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your North Carolina tax, because North Carolina starts from federal adjusted gross income."
+        "text": "A North Carolina stub shows three tax lines: federal income tax from your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and state income tax at a flat 3.99% on pay above the standard deduction — $12,750 single or married filing separately, $25,500 married filing jointly, $19,125 head of household in 2026. No city or county adds a wage tax, and there is no disability or paid-leave premium. Further lines are your own elections, like a 401(k) or health premiums — and a traditional 401(k) lowers the state line too, because North Carolina starts from federal adjusted gross income."
       }
     },
     {
@@ -216,7 +224,7 @@ ul.tight li{margin:.3em 0}
       "name": "What is the North Carolina state income tax rate for 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A flat 3.99% for everyone, on every dollar of taxable income. North Carolina has used a single flat rate for years, and the rate keeps stepping down — it was 4.5% in 2024 and 4.25% in 2025, and more cuts are scheduled if state revenue hits its targets. After the $12,750 standard deduction, a single worker on $65,000 pays $2,084.78 a year — an effective rate of about 3.2% of gross pay."
+        "text": "North Carolina charges one rate, 3.99% of taxable income, for 2026. It has used a flat rate for years and keeps cutting it — 4.5% in 2024, 4.25% in 2025, with more reductions scheduled if revenue targets are met. After the $12,750 standard deduction, a single worker on $65,000 pays $2,084.78 a year, about 3.2% of gross pay."
       }
     },
     {
@@ -232,7 +240,7 @@ ul.tight li{margin:.3em 0}
       "name": "Does Charlotte, Raleigh or any North Carolina city take a local income tax out of paychecks?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. No city or county in North Carolina levies an income tax on wages — unlike Ohio, where most workers also pay a city tax, or Pennsylvania, where workers pay a local earned income tax. Charlotte, Raleigh, Durham and every other North Carolina city can charge property and sales taxes, but they cannot tax your wages. The only state-level line on a North Carolina pay stub is the 3.99% North Carolina income tax."
+        "text": "No North Carolina city or county can tax wages, so Charlotte and Raleigh workers never see the city line common in Ohio or the local earned income tax in Pennsylvania. Cities here rely on property and sales taxes instead. Your stub carries one state line: North Carolina income tax at 3.99%."
       }
     },
     {
@@ -240,7 +248,7 @@ ul.tight li{margin:.3em 0}
       "name": "Why is a North Carolina paycheck smaller than a Texas paycheck?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One line: the North Carolina income tax. On a $65,000 salary, a single North Carolina worker takes home about $52,323 a year in 2026, versus about $54,408 in Texas — a difference of about $2,085, which is the North Carolina tax after the standard deduction. Federal tax and FICA are identical in both states."
+        "text": "The state tax line is the entire difference. At $65,000 a single filer keeps about $52,323 a year in North Carolina and about $54,408 in Texas in 2026 — roughly $2,085 apart, matching the North Carolina tax after the $12,750 standard deduction. Federal tax and FICA are the same in both states."
       }
     }
   ]
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina" class="active">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" class="active" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -283,7 +321,8 @@ ul.tight li{margin:.3em 0}
 <main><div class="wrap">
 <p class="small"><a href="/">Home</a> › North Carolina Paycheck Calculator</p>
 <h1>North Carolina Paycheck Calculator</h1>
-<p class="lede">If you are searching for a <strong>north carolina paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator north carolina</strong> — you need one that handles North Carolina's flat tax: a single rate of <strong>3.99%</strong> on taxable pay, after a <strong>standard deduction of $12,750</strong> for single filers ($25,500 married filing jointly). Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and North Carolina tax.</p>
+<p class="lede">North Carolina keeps cutting its flat tax, and a <strong>north carolina paycheck calculator</strong> has to keep up: the 2026 rate is <strong>3.99%</strong> on pay above a $12,750 standard deduction for single filers ($25,500 married filing jointly). Enter your pay below — <strong>paycheck calculator north carolina</strong> searches belong here too — for your real 2026 take-home pay after federal tax, FICA and North Carolina tax.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and North Carolina sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="NC" data-lock-state="true" aria-label="North Carolina paycheck calculator">
   <div class="calc-grid">
@@ -386,12 +425,12 @@ ul.tight li{margin:.3em 0}
 
 <div class="card">
 <h2 style="margin-top:.2em">One flat rate for everyone — and it keeps getting smaller</h2>
-<p>North Carolina is one of the simplest states in the country to work out, because it has a single <strong>flat rate of 3.99%</strong> that applies to every worker, on every dollar of taxable wages, whether they earn $30,000 or $300,000. The rate has been falling for years: it was 4.5% in 2024 and 4.25% in 2025, and the law promises more cuts if state revenue hits its targets, down toward a floor of 2.49%. And the rate is only half the story: before it applies, you subtract North Carolina's <strong>standard deduction</strong> — <strong>$12,750</strong> for single filers (and married people filing separately), <strong>$25,500</strong> for married couples filing jointly, and <strong>$19,125</strong> for heads of household in 2026. North Carolina sets that deduction by law (N.C.G.S. § 105-153.5) and has not changed it since 2022 — unlike Arizona, it does not follow the federal amounts. Compare that with Illinois' flat 4.95% with only a $2,925 exemption, or Georgia's flat 4.99% with a $15,000 deduction: North Carolina pairs a falling flat rate with a solid deduction, so the share of your pay the state really takes is well below the headline 3.99%.</p>
-<p>On a $65,000 salary, a single filer is taxed on $65,000 − $12,750 = $52,250, and owes <strong>$2,084.78 a year</strong> of North Carolina tax — $80.18 per bi-weekly paycheck, an effective rate of about 3.2% of gross pay. Federal tax and FICA are the same in every state, so that tax is the whole reason a North Carolina paycheck is smaller than a Texas one at the same salary: Texas takes home $54,407.50 a year, North Carolina $52,322.73. A married couple on the same $65,000 owes less: $65,000 − $25,500 = $39,500 taxable, $1,576.05 a year. A head of household owes $1,830.41. And because the rate is flat, the North Carolina share barely moves as pay rises: the state takes 3.0% of gross at $50,000 and 3.5% at $100,000.</p>
-<p>Two more things make a North Carolina pay stub simple to read. First, North Carolina has <strong>no local income tax anywhere in the state</strong> — no city or county, not Charlotte, Raleigh or Durham, takes an income tax out of wages, unlike Ohio, where most workers also pay a city tax. Second, there is no SDI-style payroll deduction like California's 1.3%, and no state paid-leave premium like New York's or Washington's. On a North Carolina pay stub, the state layer is exactly one line: North Carolina income tax. One last point: North Carolina starts from your <strong>federal adjusted gross income</strong>, so money you put into a traditional 401(k) or HSA lowers your North Carolina tax too — a $200-per-paycheck 401(k) contribution cuts the North Carolina tax from $2,084.78 to $1,877.29 a year.</p>
+<p>Raleigh taxes wages at a single <strong>flat rate of 3.99%</strong>, the same percentage for a Charlotte banker and a Greensboro mechanic. The rate keeps stepping down — 4.5% in 2024, 4.25% in 2025 — and the law promises further cuts toward a 2.49% floor if state revenue hits its targets. Before the rate applies you subtract the standard deduction: <strong>$12,750</strong> single or married filing separately, <strong>$25,500</strong> filing jointly, <strong>$19,125</strong> head of household. That deduction is set by statute (N.C.G.S. § 105-153.5), has not moved since 2022, and — unlike Arizona — does not follow the federal amounts. Beside Illinois' 4.95% with a $2,925 exemption or Georgia's 4.99% after $15,000, North Carolina's falling rate plus a solid deduction keeps the real share of pay well under the 3.99% headline.</p>
+<p>At $65,000 a single filer is taxed on $65,000 − $12,750 = $52,250 and owes <strong>$2,084.78 a year</strong> — $80.18 per bi-weekly paycheck, about 3.2% of gross pay. Federal tax and FICA are the same everywhere, so that bill is the whole reason the paycheck trails Texas: $52,322.73 a year here against $54,407.50 there. Filing jointly on $65,000 shelters $25,500, leaving $39,500 taxable and tax of $1,576.05; a head of household owes $1,830.41. The flat rate keeps the state's share steady as pay rises, from about 3.0% of gross at $50,000 to 3.5% at $100,000.</p>
+<p>A North Carolina stub stays simple for two reasons. Charlotte, Raleigh and Durham cannot levy a wage tax — no city or county in the state can — so there is no local line of the kind Ohio workers see. And there is no disability premium like California's 1.3% SDI or paid-leave charge like New York's. One state line is all you get. That line does respond to retirement saving: North Carolina starts from federal adjusted gross income, so a $200-per-paycheck traditional 401(k) contribution cuts the state tax on $65,000 from $2,084.78 to $1,877.29 a year.</p>
 </div>
 <h2>How North Carolina withholding works: Form NC-4</h2>
-<p>North Carolina does not use your federal W-4 for state tax. You file a separate form, the <strong>NC-4</strong> (Employee's Withholding Allowance Certificate), and it counts <strong>allowances, not filing status</strong> — in most cases you claim one allowance for yourself, and you can claim more for a spouse or dependents in some situations. Withholding then runs at <strong>4.09%</strong> — the 3.99% tax rate plus a 0.10-point cushion built into the withholding tables — on your wages after the North Carolina standard deduction and <strong>$2,500 for each allowance</strong>. Bonuses and other supplemental wages may be withheld at a flat 4.09% too. That withholding number and the tax you actually owe are two different numbers, and the gap is easy to see: at zero allowances, a single worker on $65,000 has about <strong>$2,137.03 withheld</strong> over the year against a real tax bill of $2,084.78 — roughly $52 too much, which comes back as a refund when you file your North Carolina return (Form D-400). Claiming the allowances you are entitled to shrinks the gap. This calculator estimates the <strong>actual annual tax</strong>, not the withheld amount, so compare its number with your return, not with a single pay stub.</p>
+<p>Withholding runs off the <strong>NC-4</strong> (Employee's Withholding Allowance Certificate), not your federal W-4, and it counts allowances rather than filing status — usually one for yourself, sometimes more for a spouse or dependents. Employers withhold at <strong>4.09%</strong>, the 3.99% rate plus a 0.10-point cushion in the Department of Revenue tables, on wages after the standard deduction and $2,500 per allowance; bonuses may be withheld at a flat 4.09% too. The cushion means withholding overshoots: at zero allowances a single worker on $65,000 has about $2,137.03 withheld against a true bill of $2,084.78, roughly $52 back as a refund on Form D-400. Claiming the allowances you are owed narrows the gap. This page estimates the annual tax, not the withheld amount, so compare it with your return rather than one stub.</p>
 <table class="data">
 <caption>North Carolina tax at a glance (2026)</caption>
 <thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
@@ -406,9 +445,9 @@ ul.tight li{margin:.3em 0}
 <tr><td>Form NC-4 withholding</td><td>4.09% on wages after the standard deduction and $2,500 per allowance</td></tr>
 </tbody>
 </table>
-<p>North Carolina's standard deduction is most of the story for most workers: it is the amount of wages the state leaves untaxed, and it is large enough that a single worker earning $12,750 or less owes <strong>no North Carolina income tax at all</strong>. Two honest warnings belong here. First, you may see a <strong>$13,000 standard deduction</strong> quoted for 2026 in some places — that figure comes from a bill that was proposed but never became law; the enacted deduction is $12,750, and that is what this calculator uses. Second, North Carolina gives parents something instead of a personal exemption: a <strong>child deduction of up to $3,000</strong> for each child who qualifies for the federal Child Tax Credit, which phases down as income rises (a couple filing jointly gets the full $3,000 per child up to $100,000 of income). This estimator keeps things simple and consistent with our other state pages: it subtracts only the standard deduction, so the child deduction is not modelled — if you claim it, your real tax will be lower than this estimate, by up to about $120 a year per child. The same goes for North Carolina's itemized deductions, which are limited to a few categories such as mortgage interest and real estate taxes: this page assumes the standard deduction. And one federal change North Carolina has not followed: the 2025–2028 federal deductions for tips and for the overtime premium do <strong>not</strong> reduce North Carolina taxable income — North Carolina taxes tips and overtime pay in full.</p>
+<p>For most workers the standard deduction is the main event — the amount of wages North Carolina never taxes, big enough that a single filer earning $12,750 or less owes nothing. Two warnings. A $13,000 deduction is quoted in some places for 2026, but that came from a bill that never became law; the enacted figure is $12,750 and that is what this calculator uses. And parents get a <strong>child deduction of up to $3,000</strong> per child who qualifies for the federal Child Tax Credit, phasing down as income rises (joint filers get the full $3,000 per child up to $100,000). This estimate subtracts only the standard deduction, so the child deduction is not modelled — claiming it lowers real tax by up to about $120 a year per child. North Carolina itemized deductions, limited to categories like mortgage interest and real estate taxes, are likewise assumed away in favour of the standard deduction. One federal change Raleigh has not copied: the 2025–2028 federal deductions for tips and the overtime premium do not reduce North Carolina taxable income — tips and overtime are taxed in full here.</p>
 <h2>North Carolina take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>North Carolina at its falling flat rate of 3.99% — single filer, bi-weekly paychecks, the $12,750 standard deduction and nothing else, figured with the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -418,37 +457,37 @@ ul.tight li{margin:.3em 0}
 <tr><td>$100,000</td><td>$3,846.15</td><td>$934.66</td><td><strong>$2,911.49</strong></td><td>$75,698.73</td></tr>
 </tbody>
 </table>
-<p class="small">"Total tax" is federal income tax + Social Security + Medicare + North Carolina income tax. On $65,000, the North Carolina-only part is $80.18 per paycheck ($2,084.78 a year) — and, as the examples show, the flat rate means that share barely moves as pay rises: North Carolina takes 3.0% of gross at $50,000 and 3.5% at $100,000. At the top end, a $250,000 salary takes home $6,681.37 per paycheck, with North Carolina tax of $9,466.28 and Social Security capped at the $184,500 wage base.</p>
+<p class="small">The "total tax" column adds federal income tax, Social Security, Medicare and North Carolina income tax together. At $65,000 the North Carolina slice is $80.18 per paycheck ($2,084.78 a year), holding near 3.0% of gross at $50,000 and 3.5% at $100,000. At the top end, a $250,000 salary takes home $6,681.37 per paycheck, with North Carolina tax of $9,466.28 and Social Security capped at the $184,500 wage base. Converting an annual offer to an hourly rate? Start with our <a href="/salary-to-hourly">salary-to-hourly converter</a>.</p>
 
 <div class="card">
 <h2 style="margin-top:.2em">How pay works in North Carolina</h2>
-<p><strong>Minimum wage and overtime.</strong> North Carolina's minimum wage is <strong>$7.25 per hour</strong> statewide — exactly the federal floor, where it has sat since July 24, 2009, because state law ties the North Carolina minimum to the federal one. Tipped workers must be paid at least $2.13 an hour in cash wages, with tips making up the rest up to $7.25, and no North Carolina city can set a higher local minimum wage of its own. On overtime, the North Carolina Wage and Hour Act follows the federal pattern: 1.5× pay after <strong>40 hours in a week</strong>, with no daily overtime — very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Minimum wage and overtime.</strong> North Carolina's minimum wage is <strong>$7.25 per hour</strong> statewide — exactly the federal floor, where it has sat since July 24, 2009, because state law ties the North Carolina minimum to the federal one. Tipped workers must be paid at least $2.13 an hour in cash wages, with tips making up the rest up to $7.25, and no North Carolina city can set a higher local minimum wage of its own. Overtime under the North Carolina Wage and Hour Act follows the federal pattern — time-and-a-half after 40 hours in a week, with no daily overtime, unlike California's after-8-hours system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math, and our guide to <a href="/blog/is-overtime-taxed-more">whether overtime is taxed more</a> covers the tax side.</p>
 <p><strong>Paydays and filing.</strong> North Carolina law (N.C.G.S. § 95-25.6) says your wages are due on your employer's regular payday, and the pay period itself can be daily, weekly, bi-weekly, semi-monthly or monthly — your employer must tell you the payday in writing when you are hired, and if your job ends, your final paycheck is due on or before the next regular payday. So most North Carolina workers are paid every two weeks or twice a month. Your North Carolina return — Form D-400 — is due <strong>April 15</strong>, the same day as the federal return (April 15, 2027 for tax year 2026). Because North Carolina starts from your federal adjusted gross income, your federal standard deduction never reaches your North Carolina return: only North Carolina's own $12,750 / $25,500 / $19,125 standard deduction (or the limited North Carolina itemized deductions) comes off before the 3.99% rate applies. If a number on your pay stub ever looks off, check it against this calculator — and remember that your stub shows the NC-4 withholding figure at 4.09%, not the 3.99% annual liability, so the two will rarely match exactly.</p>
 <p><strong>One more North Carolina-only detail.</strong> North Carolina does not tax Social Security benefits at all. That does not change a working paycheck — FICA still comes out as usual — but it is one reason retirees like North Carolina, and it surprises people who move from states that do tax those benefits. Combined with a flat rate that keeps stepping down, it makes North Carolina's tax system one of the simpler ones in the country: one rate, one deduction, and a return built around a single form.</p>
 </div>
 <h2>Frequently asked questions about North Carolina paychecks</h2>
 <div class="faq">
-<details><summary>What taxes are taken out of a North Carolina paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and North Carolina state income tax at a flat 3.99% of your pay after the North Carolina standard deduction ($12,750 single / married filing separately, $25,500 married filing jointly, $19,125 head of household in 2026). There is no local income tax and no SDI-style or paid-leave deduction in North Carolina. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your North Carolina tax, because North Carolina starts from federal adjusted gross income.</p></details>
-<details><summary>What is the North Carolina state income tax rate for 2026?</summary><p>A flat 3.99% for everyone, on every dollar of taxable income. North Carolina has used a single flat rate for years, and the rate keeps stepping down — it was 4.5% in 2024 and 4.25% in 2025, and more cuts are scheduled if state revenue hits its targets. After the $12,750 standard deduction, a single worker on $65,000 pays $2,084.78 a year — an effective rate of about 3.2% of gross pay.</p></details>
+<details><summary>What taxes are taken out of a North Carolina paycheck?</summary><p>A North Carolina stub shows three tax lines: federal income tax from your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and state income tax at a flat 3.99% on pay above the standard deduction — $12,750 single or married filing separately, $25,500 married filing jointly, $19,125 head of household in 2026. No city or county adds a wage tax, and there is no disability or paid-leave premium. Further lines are your own elections, like a 401(k) or health premiums — and a traditional 401(k) lowers the state line too, because North Carolina starts from federal adjusted gross income.</p></details>
+<details><summary>What is the North Carolina state income tax rate for 2026?</summary><p>North Carolina charges one rate, 3.99% of taxable income, for 2026. It has used a flat rate for years and keeps cutting it — 4.5% in 2024, 4.25% in 2025, with more reductions scheduled if revenue targets are met. After the $12,750 standard deduction, a single worker on $65,000 pays $2,084.78 a year, about 3.2% of gross pay.</p></details>
 <details><summary>What is the North Carolina standard deduction for 2026?</summary><p>It is $12,750 for single filers and married taxpayers filing separately, $25,500 for married couples filing jointly, and $19,125 for heads of household (N.C.G.S. § 105-153.5). The figures have not changed since 2022, and North Carolina does not copy the federal amounts. There is no extra amount for age 65 or blindness, and no personal exemption — instead, parents can claim a child deduction of up to $3,000 per qualifying child, which is not included in this estimate. Be careful with one figure you may see elsewhere: a $13,000 deduction was proposed in a bill, but it did not become law — $12,750 is the enacted amount.</p></details>
-<details><summary>Does Charlotte, Raleigh or any North Carolina city take a local income tax out of paychecks?</summary><p>No. No city or county in North Carolina levies an income tax on wages — unlike Ohio, where most workers also pay a city tax, or Pennsylvania, where workers pay a local earned income tax. Charlotte, Raleigh, Durham and every other North Carolina city can charge property and sales taxes, but they cannot tax your wages. The only state-level line on a North Carolina pay stub is the 3.99% North Carolina income tax.</p></details>
-<details><summary>Why is a North Carolina paycheck smaller than a Texas paycheck?</summary><p>One line: the North Carolina income tax. On a $65,000 salary, a single North Carolina worker takes home about $52,323 a year in 2026, versus about $54,408 in Texas — a difference of about $2,085, which is the North Carolina tax after the standard deduction. Federal tax and FICA are identical in both states.</p></details>
+<details><summary>Does Charlotte, Raleigh or any North Carolina city take a local income tax out of paychecks?</summary><p>No North Carolina city or county can tax wages, so Charlotte and Raleigh workers never see the city line common in Ohio or the local earned income tax in Pennsylvania. Cities here rely on property and sales taxes instead. Your stub carries one state line: North Carolina income tax at 3.99%.</p></details>
+<details><summary>Why is a North Carolina paycheck smaller than a Texas paycheck?</summary><p>The state tax line is the entire difference. At $65,000 a single filer keeps about $52,323 a year in North Carolina and about $54,408 in Texas in 2026 — roughly $2,085 apart, matching the North Carolina tax after the $12,750 standard deduction. Federal tax and FICA are the same in both states.</p></details>
 </div>
 <h2>Other calculators</h2>
 <div class="state-cards">
-  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — see how much bigger the same salary's paycheck is in Texas.</p></a>
-  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with a North Carolina one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>Texas takes no state income tax at all — see how much bigger the same salary's paycheck gets next to North Carolina's flat 3.99%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with one under North Carolina's flat 3.99%.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare North Carolina's single flat rate with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>North Carolina's falling 3.99% flat rate next to California's 1%–12.3% brackets and uncapped 1.3% SDI premium.</p></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with Illinois' flat 4.95% — and a much smaller $2,925 exemption instead of North Carolina's $12,750 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with Georgia's flat 4.99% — the same shape of tax, one point higher, with a $15,000 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with Pennsylvania's flat 3.07% state tax — plus the 0.07% UC deduction and your local earned income tax rate.</p></a>
   <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with New York's nine brackets (3.9% to 10.9%), the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Washington charges no income tax either, but WA Cares (0.58%) and the Paid Leave premium still come out — unlike North Carolina's flat 3.99%.</p></a>
   <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with Arizona's single flat rate of 2.5% after a $16,100 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with Virginia's four brackets from 2% to 5.75% after an $8,750 standard deduction and a $930 personal exemption.</p></a>
   <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Compare North Carolina's flat 3.99% with New Jersey's two progressive tables (1.4% to 10.75%), a $1,000 personal exemption, and the unemployment, disability and family leave deductions on every New Jersey paycheck.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — North Carolina follows the federal 40-hour rule.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>North Carolina overtime is 1.5× after 40 hours in a week, with no daily rule — check the gross here first.</p></a>
 </div>
 </div>
 
@@ -475,6 +514,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -492,5 +532,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

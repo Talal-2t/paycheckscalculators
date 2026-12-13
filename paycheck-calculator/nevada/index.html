@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -265,17 +273,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada" class="active">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -292,6 +330,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Nevada Paycheck Calculator</p>
 <h1>Nevada Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>nevada paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator nevada</strong> — the key fact is that Nevada has <strong>no state income tax at all</strong>: it never enacted one, and its constitution prohibits one. There is no state withholding, no local income tax and no employee payroll charge of any kind — the Modified Business Tax you may have heard of is paid by employers, never taken from a paycheck. On a $65,000 salary, take-home pay is <strong>$2,092.60 per bi-weekly paycheck</strong>, after federal tax and FICA only. This calculator uses the real 2026 rules, checked against the Nevada Department of Taxation.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Nevada sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="NV" data-lock-state="true" aria-label="Nevada paycheck calculator">
   <div class="calc-grid">
@@ -419,7 +458,7 @@ ul.tight li{margin:.3em 0}
 <h2>How Nevada pays its bills instead</h2>
 <p>A state with no income tax still runs schools, roads and police. Nevada funds itself mainly from the visitor economy — gaming taxes on the casinos, hotel and sales taxes — plus the employer-side taxes above and a Commerce Tax on the largest businesses (only those with more than $4 million of Nevada revenue). The honest trade-off for a worker is at the register: Nevada's combined state and local sales tax is among the higher ones in the country. But sales tax only touches what you spend, while an income tax touches everything you earn — on a $65,000 salary, the paycheck side of the deal is worth far more to most workers. Our guide to the <a href="/blog/states-with-no-income-tax">states with no income tax</a> compares all nine wage-tax-free states and what each charges instead, and our guide to <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of your paycheck</a> takes the federal slice apart line by line.</p>
 <h2>Nevada take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above. Because Nevada adds no tax of its own, the "total tax" column is federal tax and FICA only:</p>
+<p>Nevada examples, where the state adds nothing of its own — single filer, paid every two weeks, standard deduction only — so the "total tax" column is federal tax and FICA only:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -437,6 +476,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Minimum wage and overtime.</strong> Nevada's minimum wage is <strong>$12.00 an hour</strong> for every employer. The federal overtime rule — time and a half after <strong>40 hours in a week</strong> — applies, and Nevada adds a daily rule for lower-wage workers: if you earn less than $18.00 an hour (one and a half times the minimum wage), hours past <strong>8 in a day</strong> also pay time and a half. Our <a href="/overtime-calculator">overtime calculator</a> works through the weekly math, and our guide explains whether <a href="/blog/is-overtime-taxed-more">overtime is taxed more</a> (it is not — it just looks that way on a single stub).</p>
 <p><strong>Paydays and filing.</strong> Nevada law requires pay at least semi-monthly, though bi-weekly schedules are common — our guide to <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly pay</a> shows why the two patterns feel different at the same salary. And filing season is short: with no state income tax, a Nevada wage earner files <strong>only a federal return</strong>. Check your first stub at a new job anyway — if a state tax line ever appears on a Nevada paycheck, it is an error worth raising with payroll.</p>
 </div>
+<p>Nevada's hospitality wages are usually hourly: convert yours with the <a href="/hourly-to-salary">hourly-to-salary converter</a>, then confirm here that only federal tax and FICA come out.</p>
 <h2>Frequently asked questions about Nevada paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a Nevada paycheck?</summary><p>Only federal ones: federal income tax based on your W-4, plus FICA — 6.2% Social Security on wages up to $184,500 in 2026 and 1.45% Medicare. Nevada deducts nothing at all: no state income tax, no local tax, and no employee payroll premium of any kind. On a $65,000 salary, single, total tax is $407.40 per bi-weekly paycheck and take-home pay is $2,092.60.</p></details>
@@ -478,6 +518,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -495,5 +536,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

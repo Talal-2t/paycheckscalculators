@@ -162,62 +162,28 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
   html{scroll-behavior:auto}
 }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "$30 an Hour to Salary Converter",
-  "url": "https://paycheckscalculators.com/hourly-to-salary/30-an-hour",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Convert $30 an hour to a yearly salary: $62,400 a year at 40 hours a week, with monthly, bi-weekly, weekly and part-time breakdowns and an after-tax estimate."
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://paycheckscalculators.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Hourly to Salary",
-      "item": "https://paycheckscalculators.com/hourly-to-salary"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "$30 an Hour",
-      "item": "https://paycheckscalculators.com/hourly-to-salary/30-an-hour"
-    }
-  ]
-}
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -228,7 +194,7 @@ ul.tight li{margin:.3em 0}
       "name": "How much is $30 an hour a year?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "$30 an hour is $62,400 a year if you work full time \u2014 40 hours a week for 52 weeks (2,080 hours). That is $1,200.00 a week, $2,400.00 every two weeks and $5,200.00 a month, before tax. Work fewer hours or take unpaid weeks off and the yearly figure falls \u2014 the part-time and time-off tables on this page show the common variations."
+        "text": "Full-time work at $30 an hour grosses $62,400 over a year: $1,200.00 a week, $2,400.00 every two weeks and $5,200.00 a month — roughly the typical full-time wage in the US."
       }
     },
     {
@@ -236,15 +202,7 @@ ul.tight li{margin:.3em 0}
       "name": "What is time and a half at $30 an hour?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Time and a half at $30 an hour is $45.00 an hour \u2014 the rate federal law requires for hours over 40 in a week. Double time is $60.00. Five overtime hours a week at time and a half add $11,700 a year, taking a steady 45-hour week to $74,100 before tax."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is $30 an hour a good wage?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, for most people in most places. $30 an hour is $62,400 a year \u2014 almost exactly the pay of the typical full-time worker in the US (median weekly earnings of about $1,200) and 4.1 times the federal minimum wage. It is a comfortable wage for one person in most areas, and a workable family income in lower-cost states, though high-rent coastal cities will still take a large share of it."
+        "text": "$45.00 an hour for hours beyond 40 in a week; double time is $60.00 where it applies. Five overtime hours a week add $11,700 a year and lift gross pay to $74,100."
       }
     },
     {
@@ -252,7 +210,15 @@ ul.tight li{margin:.3em 0}
       "name": "How much is $30 an hour after tax?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on your state and filing status. In Texas, which has no state income tax, a single worker earning $62,400 takes home about $52,318.40 a year \u2014 $2,012.25 per bi-weekly paycheck \u2014 after federal income tax and FICA, using 2026 tables. In a state with an income tax you would keep less; our paycheck calculators show the figure for your own state."
+        "text": "A single worker in Texas keeps about $52,318.40 a year, or $2,012.25 per bi-weekly paycheck. Washington leaves $51,452.81 after its WA Cares and Paid Leave charges, and North Carolina leaves $50,337.36, on 2026 tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is $30 an hour a good wage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It sits right at the middle of full-time pay — about four times the $7.25 federal minimum wage and roughly equal to the typical full-time wage of about $62,400. It supports a comfortable budget in most areas, though high-rent cities still stretch it."
       }
     },
     {
@@ -260,7 +226,7 @@ ul.tight li{margin:.3em 0}
       "name": "What is $30 an hour at 30 hours a week?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At 30 hours a week, $30 an hour pays $900.00 a week and $46,800 a year, before tax \u2014 three quarters of the full-time figure. The part-time table on this page also shows 20, 25 and 35 hours a week."
+        "text": "$900.00 a week and $46,800 a year before tax. At 20 hours a week it is $600.00 a week and $31,200 a year."
       }
     }
   ]
@@ -277,17 +243,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -303,7 +299,7 @@ ul.tight li{margin:.3em 0}
 <main><div class="wrap">
 <p class="small"><a href="/">Home</a> › <a href="/hourly-to-salary">Hourly to Salary</a> › $30 an Hour</p>
 <h1>$30 an Hour Is How Much a Year?</h1>
-<p class="lede"><strong>$30 an hour is $62,400 a year</strong> if you work full time — 40 hours a week for 52 weeks — before tax. That is $1,200.00 a week, $2,400.00 per bi-weekly paycheck and $5,200.00 a month. It is a useful benchmark because it lands almost exactly on the pay of the typical full-time worker in the United States — about $1,200 a week. Nurses, experienced tradespeople and junior developers cluster around this rate. This page converts it every way it is paid, shows the part-time and overtime versions, and shows what survives tax.</p>
+<p class="lede"><strong>$30 an hour is $62,400 a year</strong> at 40 hours a week across 52 weeks, before tax — $1,200.00 a week, $2,400.00 in each bi-weekly paycheck, $240.00 a day and $5,200.00 a month. That yearly figure is worth pausing on: it is roughly what the typical full-time worker in the US earns, so $30 an hour is, in a real sense, the middle of the American wage ladder. This page looks at who earns it, what Washington and North Carolina leave after tax, and what part-time and overtime versions pay.</p>
 
 <section class="calculator" id="hourly-converter" aria-label="Hourly to salary converter">
   <div class="calc-grid">
@@ -329,35 +325,14 @@ ul.tight li{margin:.3em 0}
     </div>
   </div>
 </section>
+<h2>The middle of the wage ladder</h2>
+<p>Half of full-time workers earn more than about $62,400 a year and half earn less, which puts $30 an hour right at the centre. It is a little over four times the federal minimum wage of $7.25 — $47,320 a year more than the $15,080 a minimum-wage job pays. The steps around it are wide: $25 an hour is $52,000, a full $10,400 behind, and $35 an hour is $72,800, the same distance ahead. A single dollar raise here is worth $2,080 a year but only a 3.3% increase, so percentage-based pay reviews start to feel small; the dollar figure is what matters. For housing, the 30%-of-gross guideline points to rent around <strong>$1,560 a month</strong>.</p>
 
-<div class="card">
-<h2 style="margin-top:.2em">The math behind $62,400</h2>
-<p>The conversion is one line: <strong>$30 × 40 hours × 52 weeks = $62,400</strong>. A full-time year holds 2,080 work hours, so any hourly rate multiplied by 2,080 gives its yearly salary — and any salary divided by 2,080 gives its hourly rate. A $75,000 salary, for example, works out to $36.06 an hour. That shortcut is why employers and job ads move between the two so easily, and it is exactly what the converter above does with your own hours and weeks.</p>
-</div>
+<h2>Jobs that commonly pay around $30 an hour</h2>
+<p>At this level a licence, a union card or a scarce skill is usually involved. Experienced registered nurses, dental hygienists in many areas, union journeymen in the building trades, and heavy-equipment operators commonly advertise near $30. So do senior IT support specialists, industrial electricians, aircraft and power-plant maintenance technicians, and experienced truck drivers on regional routes. In high-cost cities $30 can be an ordinary hospital or utility wage; in lower-cost states it often marks the top of a trade's local scale. Shift differentials and on-call pay frequently sit on top of the base rate in these roles, so ask what the full package pays, not just the headline.</p>
 
-<h2>$30 an hour part time</h2>
-<p>Not everyone on $30 an hour works 40 hours a week. The yearly figure scales directly with your hours — three-quarter time (30 hours) pays three quarters of the full-time salary:</p>
-<table class="data">
-<thead><tr><th>Schedule</th><th>Per week</th><th>Per year</th></tr></thead>
-<tbody><tr><td>20 hours a week</td><td>$600.00</td><td>$31,200.00</td></tr><tr><td>25 hours a week</td><td>$750.00</td><td>$39,000.00</td></tr><tr><td>30 hours a week</td><td>$900.00</td><td>$46,800.00</td></tr><tr><td>35 hours a week</td><td>$1,050.00</td><td>$54,600.00</td></tr><tr><td>40 hours a week (full time)</td><td>$1,200.00</td><td>$62,400.00</td></tr></tbody></table>
-<p class="small">Before tax, and assuming you are paid for all 52 weeks. School, retail and care work often run on fewer weeks as well as fewer hours.</p>
-
-<h2>What if you take unpaid time off?</h2>
-<p>The $62,400 figure assumes you are paid for all 52 weeks of the year. Hourly workers often are not: take two weeks off unpaid and you work 50 weeks, earning <strong>$60,000</strong>. Four unpaid weeks bring it to 48 weeks and <strong>$57,600</strong>. Paid vacation changes nothing — those weeks are still paid — which is why two jobs at the same hourly rate can pay noticeably different yearly amounts.</p>
-
-<div class="card">
-<h2 style="margin-top:.2em">Overtime at $30 an hour</h2>
-<p>Once you pass 40 hours in a workweek, federal law (the FLSA) requires at least <strong>time and a half</strong> for the extra hours — <strong>$45.00 an hour</strong> at this rate. <strong>Double time</strong>, where an employer policy or a state rule such as California's daily overtime pays it, is <strong>$60.00 an hour</strong>. Regular overtime adds up fast: just five extra hours a week at time and a half add <strong>$11,700 a year</strong>, taking a steady 45-hour week to $74,100 before tax. Our <a href="/overtime-calculator">overtime calculator</a> works out any pattern of hours, including California's daily rules, and can estimate the after-tax result too.</p>
-</div>
-
-<h2>Jobs that pay around $30 an hour</h2>
-<p>Thirty dollars an hour is where several big professions meet: registered nurses in lower-cost states, experienced electricians and plumbers, police officers in many departments, junior web and software developers, executive assistants, construction foremen and senior graphic designers. Dental hygienists are often quoted around this rate too, though in many metros they earn more. The same title can sit a few dollars either side of $30 depending on the state.</p>
-
-<h2>How $30 an hour compares</h2>
-<p>$30 an hour is almost exactly the middle of the American labour market: the Bureau of Labor Statistics reports median usual weekly earnings for full-time workers of about $1,200, which annualizes to $62,400 — this rate, to the dollar. It is 4.1 times the federal minimum wage of $7.25. Earning the median does not feel the same everywhere, of course: $62,400 is a comfortable single income in most mid-size cities and a stretched one in the most expensive coastal metros, especially with children.</p>
-
-<h2>What $30 an hour is after tax</h2>
-<p>Gross pay is not take-home pay. As an example, our paycheck engine runs this salary through the 2026 federal tables for a single worker in <strong>Texas</strong> — a state with no state income tax, so only federal income tax and FICA come out:</p>
+<h2>Take-home pay in Washington, North Carolina and Texas</h2>
+<p>Texas first — no state income tax, so a single filer on $62,400 loses only federal and payroll taxes:</p>
 <table class="data">
 <thead><tr><th>Item (Texas, single, 2026)</th><th>Per year</th></tr></thead>
 <tbody>
@@ -368,12 +343,38 @@ ul.tight li{margin:.3em 0}
 <tr><td>State income tax (Texas)</td><td>$0.00</td></tr>
 <tr><td><strong>Take-home pay</strong></td><td><strong>$52,318.40</strong></td></tr>
 </tbody></table>
-<p>That is <strong>$2,012.25 per bi-weekly paycheck</strong>, about $4,359.87 a month — roughly <strong>84% of the gross</strong> survives tax. Live in a state with an income tax and the take-home figure drops; the difference is exactly what our state pages exist to show. Run your own numbers in the <a href="/paycheck-calculator/texas">Texas paycheck calculator</a>, or pick your state from <a href="/paycheck-calculator">all paycheck calculators</a>.</p>
-<div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables for a single filer with no deductions or credits beyond the standard deduction, using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+<p>That is <strong>$2,012.25 per bi-weekly paycheck</strong>, about $4,359.87 a month. <a href="/paycheck-calculator/washington">Washington</a> has no income tax either, but its WA Cares charge ($361.92 a year) and Paid Leave employee share ($503.67), both administered by the Employment Security Department, bring take-home to $51,452.81, or $1,978.95 a check. <a href="/paycheck-calculator/north-carolina">North Carolina</a> charges a flat state tax through the NC Department of Revenue that comes to $1,981.04 on this salary, leaving $50,337.36 a year and $1,936.05 per check — $76.20 less every two weeks than Texas. The same middle-of-the-ladder wage thus keeps between about 81 and 84 cents of every dollar depending on the state. Try the <a href="/paycheck-calculator/texas">Texas calculator</a> or the <a href="/paycheck-calculator">full state list</a> for your own address.</p>
+<div class="estimate-note"><strong>Estimates only, not tax advice.</strong> Single filer, standard deduction, 2026 tables, annualized method as explained on <a href="/how-we-calculate">How We Calculate</a>. Your actual withholding may differ.</div>
+
+<h2>Part-time schedules at $30</h2>
+<p>A middle-of-the-ladder rate makes shorter weeks genuinely viable:</p>
+<table class="data">
+<thead><tr><th>Schedule</th><th>Per week</th><th>Per year</th></tr></thead>
+<tbody><tr><td>20 hours a week</td><td>$600.00</td><td>$31,200.00</td></tr><tr><td>25 hours a week</td><td>$750.00</td><td>$39,000.00</td></tr><tr><td>30 hours a week</td><td>$900.00</td><td>$46,800.00</td></tr><tr><td>35 hours a week</td><td>$1,050.00</td><td>$54,600.00</td></tr><tr><td>40 hours a week (full time)</td><td>$1,200.00</td><td>$62,400.00</td></tr></tbody></table>
+<p class="small">Before tax, paid for all 52 weeks.</p>
+<p>Thirty hours a week pays $46,800 — more than full-time work at $22 an hour — and even 20 hours pays $31,200, the same as 30 hours at $20. This is why experienced nurses, hygienists and tradespeople at this rate often choose three- or four-day weeks: the hourly figure is strong enough that trading hours for time does not mean falling back to entry-level money. Check paid leave and health cover before cutting hours, though; those benefits are sometimes tied to full-time status.</p>
+
+<div class="card">
+<h2 style="margin-top:.2em">Overtime: $45 an hour</h2>
+<p>Hours past 40 in a week pay time and a half under federal law — <strong>$45.00 an hour</strong> here, with double time at $60.00 where a policy or state rule provides it. Five overtime hours a week add $225 weekly and <strong>$11,700 over a year</strong>, taking gross pay to $74,100. Two extra hours a week add $4,680. At this rate a single overtime shift can be worth more than a week's groceries, which is why overtime rotas in hospitals and plants are contested. Our <a href="/overtime-calculator">overtime calculator</a> prices any pattern, including California's daily rules.</p>
+</div>
+
+<h2>Unpaid weeks: each one costs $1,200</h2>
+<p>The $62,400 headline needs all 52 weeks paid. Unpaid leave trims it fast:</p>
+<ul class="tight">
+<li>50 paid weeks (two unpaid): <strong>$60,000</strong> for the year</li>
+<li>48 paid weeks (four unpaid): <strong>$57,600</strong></li>
+<li>46 paid weeks (six unpaid): <strong>$55,200</strong></li>
+</ul>
+<p>Four unpaid weeks cost $4,800 — more than two $1-an-hour raises combined. A $30 offer with four weeks of paid holiday is therefore worth noticeably more than the same rate without it, and contract workers who only bill 46 weeks should budget on $55,200, not the headline. Put your real paid-week count into the converter above to see your own figure. If your checks vary from month to month, our article on <a href="/blog/why-is-my-paycheck-different-every-month">why your paycheck is different every month</a> explains the usual causes, and the <a href="/salary-to-hourly">salary to hourly converter</a> translates any salaried offer into hourly terms for comparison.</p>
 
 <h2>Frequently asked questions about $30 an hour</h2>
 <div class="faq">
-<details><summary>How much is $30 an hour a year?</summary><p>$30 an hour is $62,400 a year if you work full time — 40 hours a week for 52 weeks (2,080 hours). That is $1,200.00 a week, $2,400.00 every two weeks and $5,200.00 a month, before tax. Work fewer hours or take unpaid weeks off and the yearly figure falls — the part-time and time-off tables on this page show the common variations.</p></details><details><summary>What is time and a half at $30 an hour?</summary><p>Time and a half at $30 an hour is $45.00 an hour — the rate federal law requires for hours over 40 in a week. Double time is $60.00. Five overtime hours a week at time and a half add $11,700 a year, taking a steady 45-hour week to $74,100 before tax.</p></details><details><summary>Is $30 an hour a good wage?</summary><p>Yes, for most people in most places. $30 an hour is $62,400 a year — almost exactly the pay of the typical full-time worker in the US (median weekly earnings of about $1,200) and 4.1 times the federal minimum wage. It is a comfortable wage for one person in most areas, and a workable family income in lower-cost states, though high-rent coastal cities will still take a large share of it.</p></details><details><summary>How much is $30 an hour after tax?</summary><p>It depends on your state and filing status. In Texas, which has no state income tax, a single worker earning $62,400 takes home about $52,318.40 a year — $2,012.25 per bi-weekly paycheck — after federal income tax and FICA, using 2026 tables. In a state with an income tax you would keep less; our paycheck calculators show the figure for your own state.</p></details><details><summary>What is $30 an hour at 30 hours a week?</summary><p>At 30 hours a week, $30 an hour pays $900.00 a week and $46,800 a year, before tax — three quarters of the full-time figure. The part-time table on this page also shows 20, 25 and 35 hours a week.</p></details>
+<details><summary>How much is $30 an hour a year?</summary><p>Full-time work at $30 an hour grosses $62,400 over a year: $1,200.00 a week, $2,400.00 every two weeks and $5,200.00 a month — roughly the typical full-time wage in the US.</p></details>
+<details><summary>What is time and a half at $30 an hour?</summary><p>$45.00 an hour for hours beyond 40 in a week; double time is $60.00 where it applies. Five overtime hours a week add $11,700 a year and lift gross pay to $74,100.</p></details>
+<details><summary>How much is $30 an hour after tax?</summary><p>A single worker in Texas keeps about $52,318.40 a year, or $2,012.25 per bi-weekly paycheck. Washington leaves $51,452.81 after its WA Cares and Paid Leave charges, and North Carolina leaves $50,337.36, on 2026 tables.</p></details>
+<details><summary>Is $30 an hour a good wage?</summary><p>It sits right at the middle of full-time pay — about four times the $7.25 federal minimum wage and roughly equal to the typical full-time wage of about $62,400. It supports a comfortable budget in most areas, though high-rent cities still stretch it.</p></details>
+<details><summary>What is $30 an hour at 30 hours a week?</summary><p>$900.00 a week and $46,800 a year before tax. At 20 hours a week it is $600.00 a week and $31,200 a year.</p></details>
 </div>
 
 <h2>Compare other hourly rates</h2>
@@ -401,6 +402,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -416,5 +418,6 @@ ul.tight li{margin:.3em 0}
 </div>
 </div></footer>
 <script src="/assets/js/hourly-to-salary.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -279,17 +287,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii" class="active">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -306,6 +344,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Hawaii Paycheck Calculator</p>
 <h1>Hawaii Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>hawaii paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator hawaii</strong> — Hawaii runs the densest tax ladder in America: <strong>twelve brackets</strong> from 1.4% to 11%. The big 2026 change is underneath them: the standard deduction has nearly doubled to <strong>$8,000</strong>. On a $65,000 salary, Hawaii tax is $3,136.26 a year and take-home pay is <strong>$1,971.97 per bi-weekly paycheck</strong>.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Hawaii sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="HI" data-lock-state="true" aria-label="Hawaii paycheck calculator">
   <div class="calc-grid">
@@ -441,7 +480,7 @@ ul.tight li{margin:.3em 0}
 <p>Act 46 keeps stepping the standard deduction up in 2028, 2030 and 2031, and a separate 2026 law, <strong>Act 24</strong>, rewrites the brackets from <strong>2027</strong>: the 3.2% rate falls to 2.5%, the 5.5% rate to 5%, the 7.9% bracket disappears, and a new <strong>13% top bracket</strong> appears above $500,000 for a single filer. None of that changes a 2026 paycheck, and this page does not apply it early — but it does mean Hawaii figures need a fresh check every January for the next few years, which is exactly the update cycle described on our <a href="/how-we-calculate">How We Calculate</a> page. Hawaii has also adopted the new federal deduction for qualified tips for 2026, up to $25,000; that is claimed on the return, not in withholding, so it does not change the paycheck estimate here. For later life, <strong>Social Security is fully exempt</strong>, most employer pension income is exempt, and capital gains are capped at 7.25%.</p>
 
 <h2>Hawaii take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no TDI deduction — calculated with the same engine as the calculator above:</p>
+<p>Hawaii examples across its twelve brackets: single filer, paid bi-weekly, standard deduction only and no TDI deduction, calculated with the tool above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -460,6 +499,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Withholding, paydays and filing.</strong> Your Hawaii withholding is set on <strong>Form HW-4</strong>, not the federal W-4, and the allowances you claim decide how close each stub lands to the annual bill. Bi-weekly and semi-monthly schedules are both common, and our guide to <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly pay</a> shows why the two are not the same thing. Your Hawaii return, Form N-11, is due <strong>April 20</strong>.</p>
 </div>
 
+<p>To compare a Hawaii salary with an hourly wage, run the wage through the <a href="/hourly-to-salary">hourly-to-salary converter</a> first — the twelve brackets and TDI line only make sense on an annual gross.</p>
 <h2>Frequently asked questions about Hawaii paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a Hawaii paycheck?</summary><p>Federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Hawaii state income tax through twelve brackets from 1.4% to 11%. No Hawaii county or city charges an income tax. Your employer may also deduct up to half of the Temporary Disability Insurance premium, capped at $7.50 a week in 2026, but many employers pay it all. On a $65,000 salary, single, the Hawaii tax is $3,136.26 a year and take-home pay is $1,971.97 per bi-weekly paycheck.</p></details>
@@ -475,7 +515,7 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/california"><span class="state-badge" aria-hidden="true">CA</span><h3>California Paycheck Calculator</h3><p>The closest West Coast comparison: nine brackets plus 1.3% SDI leave $1,988.05 a check on the same salary — a little more than Hawaii, despite California's reputation.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/oregon"><span class="state-badge" aria-hidden="true">OR</span><h3>Oregon Paycheck Calculator</h3><p>Oregon is the heavier West Coast paycheck: brackets to 9.9%, the transit tax and Paid Leave Oregon leave $1,907.44 a check on the same salary.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/washington"><span class="state-badge" aria-hidden="true">WA</span><h3>Washington Paycheck Calculator</h3><p>Washington has no income tax, only the WA Cares and Paid Leave premiums, so the same salary takes home $2,057.92 a check.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
-  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× under the federal 40-hour rule.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Hawaii overtime follows the federal 40-hour rule at 1.5× — work out what a longer week pays before the brackets take their share.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 </div>
 
 <h2>Sources</h2>
@@ -504,6 +544,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -521,5 +562,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

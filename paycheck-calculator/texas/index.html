@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas" class="active">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" class="active" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -269,6 +307,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › Texas Paycheck Calculator</p>
 <h1>Texas Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>paycheck calculator for Texas</strong>, here is the good news first: Texas takes <strong>nothing</strong> out of your paycheck for state income tax. Enter your pay below and see exactly what you keep in 2026 after the only two deductions every Texas worker has — federal income tax and FICA.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Texas sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="TX" data-lock-state="true" aria-label="Texas paycheck calculator">
   <div class="calc-grid">
@@ -370,6 +409,21 @@ ul.tight li{margin:.3em 0}
 </section>
 
 <div class="card">
+<h2 style="margin-top:.2em">Texas paycheck quick facts (2026)</h2>
+<table class="data">
+<tbody>
+<tr><td><strong>State income tax</strong></td><td>None — banned by the Texas Constitution since Proposition 4 (2019) unless voters approve one</td></tr>
+<tr><td><strong>City or county income tax</strong></td><td>None anywhere in Texas — Houston, Dallas, Austin and San Antonio cannot levy one</td></tr>
+<tr><td><strong>State withholding form</strong></td><td>None — the federal Form W-4 is the only tax form when you start a Texas job</td></tr>
+<tr><td><strong>State tax return</strong></td><td>None for wage earners — there is nothing to file with the Texas Comptroller</td></tr>
+<tr><td><strong>What comes out instead</strong></td><td>Federal income tax plus FICA: 6.2% Social Security up to $184,500, 1.45% Medicare</td></tr>
+<tr><td><strong>Minimum wage</strong></td><td>$7.25 an hour — the federal rate; tipped cash wage $2.13</td></tr>
+<tr><td><strong>Payday rule</strong></td><td>Texas Payday Law: exempt staff at least monthly, everyone else at least twice a month</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
 <h2 style="margin-top:.2em">Why Texas paychecks keep more of your pay</h2>
 <p>Texas is one of only nine US states with <strong>no personal income tax at all</strong> — and unlike most states, it has locked that in. In November 2019, Texas voters approved Proposition 4, a constitutional amendment that prohibits the state from ever taxing personal income unless voters themselves approve it in a statewide referendum, and even then only under strict conditions. So there is no Texas income tax withholding, no Texas state tax return for wage earners, and no Texas version of a W-4 form: your employer uses only your federal W-4.</p>
 <p>There is also <strong>no local income tax anywhere in Texas</strong>. Cities like Houston, Dallas, Austin and San Antonio fund themselves through property and sales taxes instead, so a Texas pay stub never shows a city tax line either. For the state row of your paycheck, the number is always $0 — which is why the same job offer is worth noticeably more in Texas than in a state with a 3–5% income tax. On a $75,000 salary, a single filer in Texas keeps about <strong>$1,619 more per year</strong> than the same worker in Ohio, purely because Ohio has a state income tax and Texas does not.</p>
@@ -377,7 +431,7 @@ ul.tight li{margin:.3em 0}
 </div>
 
 <h2>Texas take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits — calculated with the same engine as the calculator above:</p>
+<p>Texas numbers with the state line at $0: a single filer paid every two weeks, claiming only the federal standard deduction, run through the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -395,6 +449,26 @@ ul.tight li{margin:.3em 0}
 <p><strong>No state paperwork.</strong> Because there is no Texas income tax, starting a job in Texas means one less form: you complete only the federal Form W-4. The entries on that form — your filing status, the dependents amount in Step 3, and any extra withholding in Step 4(c) — are exactly the settings this calculator asks for in its advanced options, so you can mirror your real W-4 to get the closest estimate.</p>
 </div>
 
+<div class="card">
+<h2 style="margin-top:.2em">What Texas taxes instead of your wages</h2>
+<p>No income tax does not mean Texas runs on air — it means the money is collected where you spend and where you live, not where you earn. The state sales tax is 6.25%, and cities, counties and transit districts add their own slice on top, so the combined rate at the till is higher in most metro areas. Property tax does the heavy lifting for local services: there is no state property tax, but school districts, counties and cities levy their own, and Texas homeowners feel that bill every year even though it never touches a pay stub. Businesses pay a franchise tax (often called the margin tax) to the Texas Comptroller instead of a corporate income tax. For a worker, the practical effect is simple: your gross-to-net gap is as small as federal law allows, and the Texas share of your cost of living shows up in rent, house prices and receipts rather than in withholding. Our guide to the <a href="/blog/states-with-no-income-tax">states with no income tax</a> compares all nine, including what each one taxes instead.</p>
+<p>That also changes how a Texas job offer should be read. Two offers at the same salary are not equal if one sits across a state line: the Texas offer keeps the whole state-tax slice. And because there is no Texas withholding form, the only lever you control is the federal W-4 — filing status, the Step 3 dependents amount, and any Step 4(c) extra withholding — plus your own elections. A traditional 401(k) is the biggest of those: putting $200 from each bi-weekly paycheck into one on a $65,000 salary cuts federal tax from $5,620 to $4,996 a year in this calculator's estimate, because the contribution lowers taxable wages (though not Social Security or Medicare tax).</p>
+</div>
+
+<h2>Texas versus its neighbours at the same salary</h2>
+<p>Every state bordering Texas taxes wages. Here is what that costs at two common salaries, single filer, standard deduction only, calculated with the same engine as the calculator above:</p>
+<table class="data">
+<caption>Take-home pay per year: Texas and its three taxing neighbours (2026)</caption>
+<thead><tr><th>State</th><th>State tax on $65,000</th><th>Take-home on $65,000</th><th>State tax on $75,000</th><th>Take-home on $75,000</th></tr></thead>
+<tbody>
+<tr><td><strong>Texas</strong></td><td>$0</td><td><strong>$54,407.50</strong></td><td>$0</td><td><strong>$61,592.50</strong></td></tr>
+<tr><td><a href="/paycheck-calculator/oklahoma">Oklahoma</a></td><td>$2,379.50</td><td>$52,028.00</td><td>$2,829.50</td><td>$58,763.00</td></tr>
+<tr><td><a href="/paycheck-calculator/arkansas">Arkansas</a></td><td>$1,917.45</td><td>$52,490.05</td><td>$2,287.45</td><td>$59,305.05</td></tr>
+<tr><td><a href="/paycheck-calculator/louisiana">Louisiana</a></td><td>$1,564.86</td><td>$52,842.64</td><td>$1,864.86</td><td>$59,727.64</td></tr>
+</tbody>
+</table>
+<p>So at $65,000 the Texas paycheck is worth roughly $1,565 to $2,380 a year more than the same job in Louisiana, Arkansas or Oklahoma — before any difference in housing costs. Hourly offers convert the same way: $25 an hour full-time is $52,000 a year gross, and in Texas that leaves about $43,962 a year after federal tax and FICA ($1,690.85 per bi-weekly paycheck). Our <a href="/hourly-to-salary/25-an-hour">$25-an-hour guide</a> shows the gross conversion, and the <a href="/salary-to-hourly/65000-a-year">$65,000-a-year hourly breakdown</a> works in the other direction. Extra hours are simpler in Texas too: overtime is time-and-a-half after 40 hours in a week under federal law, with no daily rule — price a long week with the <a href="/overtime-calculator">overtime calculator</a>, then bring the gross back here.</p>
+
 <h2>Frequently asked questions about Texas paychecks</h2>
 <div class="faq">
 <details><summary>Does Texas have a state income tax?</summary><p>No. Texas has never had a personal income tax, and in 2019 voters approved a constitutional amendment (Proposition 4) that makes it very hard to introduce one in the future. There is also no city or county income tax anywhere in Texas, so the state line on a Texas pay stub is always $0.</p></details>
@@ -408,18 +482,18 @@ ul.tight li{margin:.3em 0}
 <div class="state-cards">
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare your pay under Ohio's flat 2.75% state tax for 2026, plus optional city and school-district tax.</p></a>
   <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida also has no state income tax — see how a Florida paycheck compares with Texas.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare with Illinois' flat 4.95% state tax and $2,925 personal exemption allowance.</p></a>
-  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Georgia's flat 4.99% state tax with a $15,000 standard deduction ($30,000 joint) — see your Georgia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania's flat 3.07% state tax, the 0.07% employee UC deduction and a local EIT that depends on your address — see your Pennsylvania take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York's nine 2026 brackets (3.9% to 10.9%) with this year's rate cut, the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2×, per week, paycheck and year.</p></a>
-  <a class="state-card" href="/"><h3>All Paycheck Calculators</h3><p>Back to the main paycheck calculator hub, with guides on how US paycheck taxes work.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>See the same salary under California rules — up to 12.3% state tax plus 1.3% SDI — instead of Texas's zero state tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>See the same pay in Illinois, where 4.95% applies almost from the first dollar, instead of Texas's zero state tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Georgia now taxes at a flat 4.99% after a $15,000 standard deduction ($30,000 joint) — compare it with Texas's zero state tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare Texas's zero state tax with Pennsylvania: flat 3.07% from day one, 0.07% for unemployment compensation, plus a local earned income tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Swap Texas's zero state tax for New York: nine brackets from 3.9% to 10.9%, the New York City tax or Yonkers surcharge if they apply, plus 0.432% for Paid Family Leave.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Washington charges no income tax either, but WA Cares (0.58%) and the Paid Leave premium still come out — unlike Texas's zero state tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Swap Texas's zero state tax for Arizona's approach: a flat 2.5% on pay above a $16,100 standard deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Compare Texas's zero state tax with Virginia's ladder: 2% up to 5.75%, an $8,750 standard deduction, and no city or county income tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>Try the same pay under North Carolina's flat 3.99% (after a $12,750 deduction, no city tax) instead of Texas's zero state tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>See the same salary under New Jersey rules instead of Texas's zero state tax — rates from 1.4% to 10.75% and three payroll deductions few calculators include.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Texas has no daily overtime rule — it is 1.5× after 40 hours in a week. Price your extra hours per week, paycheck and year.</p></a>
+  <a class="state-card" href="/"><h3>All Paycheck Calculators</h3><p>The main paycheck calculator hub — every state, plus guides on reading your pay stub line by line.</p></a>
 </div>
 
 <h2>Sources</h2>
@@ -445,6 +519,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -462,5 +537,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

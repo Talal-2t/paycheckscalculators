@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana" class="active">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -284,6 +322,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Indiana Paycheck Calculator</p>
 <h1>Indiana Paycheck Calculator</h1>
 <p class="lede">If you are searching for an <strong>indiana paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator indiana</strong> — you need one that handles Indiana's two layers. The state takes a <strong>flat 2.95%</strong> for 2026 (not the 3.00% most sites still show), and then your county adds its own <strong>Local Income Tax</strong> — all 92 counties charge one, from 0.50% to 3.00%. Pick your county below and see your real 2026 take-home pay after federal tax, FICA, Indiana state tax and your county tax.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Indiana sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="IN" data-lock-state="true" aria-label="Indiana paycheck calculator">
   <div class="calc-grid">
@@ -432,7 +471,7 @@ ul.tight li{margin:.3em 0}
 <p class="small">The calculator's county selector lists all 92 counties at their official Department of Revenue rates (Departmental Notice #1, effective October 1, 2026).</p>
 <p>The swing is bigger than most people expect. On the same $65,000 salary, the county tax is <strong>$320.00 a year in Porter County</strong> and <strong>$1,920.00 in Randolph County</strong> — $1,600 a year apart, taking home pay from $2,007.67 down to $1,946.13 per paycheck, with the same job and the same state tax. Even inside one metro area it matters: the Indianapolis suburbs in <strong>Hamilton County</strong> (Carmel, Fishers, Noblesville) charge 1.10%, a county tax of $704.00, while <strong>Marion County</strong> (Indianapolis itself) charges 2.02%, or $1,292.80. Living one county north saves <strong>$588.80 a year</strong> — a real number to weigh against the commute.</p>
 <h2>Indiana take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, living in Marion County, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>Indiana examples for a Marion County resident — state tax at 2.95% plus the county tax — single filer, paid bi-weekly, standard exemptions only, from the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -450,6 +489,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Paydays and filing.</strong> Indiana's Wage Payment Act lets employees require payment <strong>at least twice a month</strong>, and most employers pay bi-weekly or semi-monthly on regular paydays. Your Indiana return — Form IT-40 — is due <strong>April 15</strong>, the same day as the federal return. One Indiana-only habit worth forming: because your county tax is locked to where you lived on <strong>January 1</strong>, a move across a county line never changes this year's county — it changes next year's. If your January address is wrong on your WH-4, your county withholding will be wrong all year.</p>
 <p><strong>One more Indiana detail.</strong> Indiana is one of the few states taxing wages at two levels everywhere — there is no "no local tax" corner of the state to move to, only cheaper and dearer counties. That is also why the county selector above matters more here than the local-tax box does on most of our other state pages: in Indiana the county choice can move your take-home pay by more than $1,600 a year, which is larger than many raises.</p>
 </div>
+<p>Indiana offers are often quoted hourly in manufacturing and logistics. Annualise the wage with the <a href="/hourly-to-salary">hourly-to-salary converter</a>, then check the county tax here; our guide to <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax comes out of a paycheck</a> explains each line.</p>
 <h2>Frequently asked questions about Indiana paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of an Indiana paycheck?</summary><p>Four things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Indiana state income tax at a flat 2.95% of your pay after the $1,000 personal exemption, and your county income tax — the Local Income Tax charged by all 92 Indiana counties on the same taxable income, from 0.50% to 3.00%. Indiana has no SDI or paid-leave deduction. Your own deductions, such as 401(k) contributions, come out on top of those — and a 401(k) also lowers both Indiana taxes, because Indiana starts from federal adjusted gross income.</p></details>
@@ -464,7 +504,7 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/michigan"><span class="state-badge" aria-hidden="true">MI</span><h3>Michigan Paycheck Calculator</h3><p>Flat 4.25% after a $5,900 exemption, plus city income tax in 24 cities. See how the Indiana paycheck compares.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><span class="state-badge" aria-hidden="true">IL</span><h3>Illinois Paycheck Calculator</h3><p>A flat 4.95% with a $2,925 exemption — and no county tax at all, which makes Illinois the simple neighbour.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/kentucky"><span class="state-badge" aria-hidden="true">KY</span><h3>Kentucky Paycheck Calculator</h3><p>South of Indiana, Kentucky charges a flat 3.5% state tax plus a local occupational tax in most districts — on $65,000, take-home pay is $2,009.62 a check before local tax, against $1,970.26 in Marion County.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
-  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — Indiana follows the federal 40-hour rule.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Indiana overtime kicks in after 40 hours in a week at 1.5×, with no daily rule — see what a long week adds up to.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 </div>
 
 <h2>Sources</h2>
@@ -490,6 +530,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -507,5 +548,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

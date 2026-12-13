@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -208,7 +216,7 @@ ul.tight li{margin:.3em 0}
       "name": "What taxes are taken out of a Virginia paycheck?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Virginia state income tax at rates from 2% to 5.75% on your pay after the Virginia standard deduction ($8,750 single / married filing separately / head of household, $17,500 married filing jointly in 2026) and the $930 personal exemption. There is no local income tax and no SDI-style or paid-leave deduction in Virginia. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your Virginia tax, because Virginia starts from federal adjusted gross income."
+        "text": "A Virginia stub carries three tax lines: federal income tax from your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Virginia income tax at 2% to 5.75% on pay above the standard deduction — $8,750 single, married filing separately or head of household, $17,500 married filing jointly in 2026 — and the $930 personal exemption. No Virginia locality may add a wage tax, and there is no disability or paid-leave premium. Anything further is your own election, like a 401(k) or health premiums — and a traditional 401(k) lowers the Virginia line too, because Virginia starts from federal adjusted gross income."
       }
     },
     {
@@ -232,7 +240,7 @@ ul.tight li{margin:.3em 0}
       "name": "Does Richmond, Virginia Beach or any Virginia city take a local income tax out of paychecks?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Virginia law forbids any county, city or town from taxing income (Va. Code § 58.1-300), so there is no local wage tax anywhere in the state — unlike Ohio, where most workers also pay a city tax, or Pennsylvania, where workers pay a local earned income tax. Richmond, Virginia Beach, Norfolk and every other Virginia city can set local rules and fees, but they cannot tax your wages. The only state-level line on a Virginia pay stub is the Virginia income tax."
+        "text": "Virginia law (Va. Code § 58.1-300) bans every county, city and town from taxing income, so Richmond and Virginia Beach workers never see the city line that Ohio workers pay or the local earned income tax in Pennsylvania. Localities can charge fees and set rules, but not wage taxes. Your stub's only state line is Virginia income tax."
       }
     },
     {
@@ -240,7 +248,7 @@ ul.tight li{margin:.3em 0}
       "name": "Why is a Virginia paycheck smaller than a Texas paycheck?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One line: the Virginia income tax. On a $65,000 salary, a single Virginia worker takes home about $51,484 a year in 2026, versus about $54,408 in Texas — a difference of $2,923.40, which is exactly the Virginia tax after the standard deduction and the personal exemption. Federal tax and FICA are identical in both states."
+        "text": "The Virginia tax line is the whole gap. At $65,000 a single filer keeps about $51,484 a year in Virginia and about $54,408 in Texas in 2026; the $2,923.40 difference matches the Virginia tax after the $8,750 standard deduction and $930 exemption. Federal tax and FICA are the same either way."
       }
     }
   ]
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia" class="active">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" class="active" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -283,7 +321,8 @@ ul.tight li{margin:.3em 0}
 <main><div class="wrap">
 <p class="small"><a href="/">Home</a> › Virginia Paycheck Calculator</p>
 <h1>Virginia Paycheck Calculator</h1>
-<p class="lede">If you are searching for a <strong>virginia paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator virginia</strong> — you need one that handles Virginia's four tax brackets: rates from <strong>2% to 5.75%</strong>, after a <strong>standard deduction of $8,750</strong> for single filers ($17,500 married filing jointly) and a <strong>$930 personal exemption</strong>. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and Virginia tax.</p>
+<p class="lede">Virginia still taxes pay the old-fashioned way, and a <strong>virginia paycheck calculator</strong> must climb its four brackets — <strong>2% to 5.75%</strong> — after an $8,750 standard deduction for single filers ($17,500 married filing jointly) and a $930 personal exemption. Enter your pay below (<strong>paycheck calculator virginia</strong> searches land here as well) for your 2026 take-home pay after federal tax, FICA and Virginia tax.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Virginia sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="VA" data-lock-state="true" aria-label="Virginia paycheck calculator">
   <div class="calc-grid">
@@ -386,12 +425,12 @@ ul.tight li{margin:.3em 0}
 
 <div class="card">
 <h2 style="margin-top:.2em">Four small steps up the ladder &mdash; and one big deduction</h2>
-<p>Virginia's income tax is old-fashioned in a good way: it has <strong>four brackets</strong> &mdash; <strong>2%</strong> on the first $3,000 of taxable income, <strong>3%</strong> on income from $3,001 to $5,000, <strong>5%</strong> on income from $5,001 to $17,000, and <strong>5.75%</strong> on everything above $17,000 &mdash; and the same ladder applies to <strong>every filing status</strong>. The brackets have not changed since 1990, so almost all working income lands in the top 5.75% band. But the rate is only half the story: before it applies, you subtract Virginia's <strong>standard deduction</strong> &mdash; <strong>$8,750</strong> for single filers, married people filing separately and heads of household, and <strong>$17,500</strong> for married couples filing jointly in 2026 &mdash; and a <strong>$930 personal exemption</strong> for yourself, your spouse and each dependent. Virginia sets both figures by law (Va. Code &sect; 58.1-322.03) and does not follow the federal standard deduction. Compare that with Illinois' flat 4.95% with only a $2,925 exemption, or Georgia's flat 4.99% with a $15,000 deduction: Virginia's top rate is higher, but the deduction and the exemption shelter a real chunk of pay first.</p>
-<p>On a $65,000 salary, a single filer is taxed on $65,000 &minus; $8,750 &minus; $930 = $55,320. The tax works out step by step: $60 on the first $3,000 (at 2%), $60 on the next $2,000 (at 3%), $600 on the next $12,000 (at 5%), and $2,203.40 on the remaining $38,320 (at 5.75%) &mdash; <strong>$2,923.40 a year</strong> of Virginia tax, $112.44 per bi-weekly paycheck, an effective rate of about 4.5% of gross pay. That $2,923.40 is also the <em>entire</em> difference between a Virginia paycheck and a Texas paycheck at the same salary, because federal tax and FICA are identical in both states: Texas takes home $54,407.50 a year, Virginia $51,484.10. A married couple on the same $65,000 owes less still: $65,000 &minus; $17,500 &minus; $1,860 = $45,640 taxable, $2,366.80 a year. A head of household takes the single deduction and one exemption, so they owe the same $2,923.40 as a single filer.</p>
-<p>Two more things make a Virginia pay stub simple to read. First, Virginia has <strong>no local income tax anywhere in the state</strong> &mdash; state law forbids any county, city or town from taxing income, unlike Ohio, where most workers also pay a city tax, and Pennsylvania, where workers pay a local earned income tax. Second, there is no SDI-style payroll deduction like California's 1.3%, and no state paid-leave premium like New York's or Washington's. On a Virginia pay stub, the state layer is exactly one line: Virginia income tax. One last point: Virginia starts from your <strong>federal adjusted gross income</strong>, so money you put into a traditional 401(k) or HSA lowers your Virginia tax too &mdash; a $200-per-paycheck 401(k) contribution cuts the Virginia tax from $2,923.40 to $2,624.40 a year. And one warning to carry into January: the $8,750 standard deduction is scheduled to fall back to $3,000 after tax year 2026 unless the law is extended, so the 2027 figures will need a fresh check.</p>
+<p>Richmond has kept the same four brackets since 1990: <strong>2%</strong> on the first $3,000 of taxable income, <strong>3%</strong> from $3,001 to $5,000, <strong>5%</strong> from $5,001 to $17,000, and <strong>5.75%</strong> on everything above $17,000 — one ladder for every filing status, so almost all working income lands in the top band. What softens it is the shelter in front: a standard deduction of <strong>$8,750</strong> for single filers, married filing separately and heads of household, <strong>$17,500</strong> filing jointly, plus a <strong>$930 personal exemption</strong> for yourself, your spouse and each dependent. Both figures are set by law (Va. Code § 58.1-322.03); Virginia does not follow the federal standard deduction. Next to Illinois' flat 4.95% with a $2,925 exemption or Georgia's 4.99% after $15,000, Virginia's top rate looks high — until the deduction and exemption shelter a real chunk of pay first.</p>
+<p>At $65,000 a single filer is taxed on $65,000 − $8,750 − $930 = $55,320. Climbing the ladder: $60 on the first $3,000 at 2%, $60 on the next $2,000 at 3%, $600 on the next $12,000 at 5%, and $2,203.40 on the remaining $38,320 at 5.75% — <strong>$2,923.40 a year</strong>, or $112.44 per bi-weekly paycheck, about 4.5% of gross pay. That $2,923.40 is exactly the distance between a Virginia paycheck and a Texas one at the same salary, federal tax and FICA being equal: $51,484.10 a year here, $54,407.50 there. A couple filing jointly on $65,000 shelters $17,500 plus two exemptions, leaving $45,640 taxable and tax of $2,366.80; a head of household, with the single deduction and one exemption, owes the same $2,923.40 as a single filer.</p>
+<p>Two features keep a Virginia stub readable. State law forbids any county, city or town from taxing income, so Richmond and Virginia Beach workers never see a local line of the Ohio or Pennsylvania kind. And there is no disability premium like California's 1.3% SDI or paid-leave charge like New York's — one state line does all the work. Retirement saving shrinks that line, because Virginia starts from federal adjusted gross income: a $200-per-paycheck traditional 401(k) contribution cuts the tax on $65,000 from $2,923.40 to $2,624.40 a year. One warning for January: the $8,750 standard deduction is scheduled to fall back to $3,000 after tax year 2026 unless the law is extended, so 2027 figures will need a fresh check.</p>
 </div>
 <h2>How Virginia withholding works: Form VA-4</h2>
-<p>Virginia does not use your federal W-4 for state tax. You file a separate form, the <strong>VA-4</strong> (Virginia Form VA-4, Employee's Virginia Withholding Exemption Certificate), and it counts <strong>exemptions, not filing status</strong> &mdash; you claim one exemption for yourself, one for your spouse, one for each dependent, and one more each for age 65 or older or blindness. The withholding formula then gives every job the same <strong>$8,750 deduction</strong> plus $930 per exemption, and runs the result through the same 2% to 5.75% ladder. If you never hand in a VA-4, your employer must withhold as if you claimed <strong>zero exemptions</strong>. Bonuses may be withheld at a flat <strong>5.75%</strong> instead. That withholding number and the tax you actually owe are two different numbers, and the gap matters most for married couples.</p>
+<p>Withholding runs off Virginia's own certificate, the <strong>VA-4</strong> (Employee's Virginia Withholding Exemption Certificate), not the federal W-4. It counts exemptions — one for yourself, one for your spouse, one per dependent, plus one each for age 65 or older or blindness — and the Department of Taxation formula then gives every job the same $8,750 deduction plus $930 per exemption before running the 2% to 5.75% ladder. File no VA-4 and your employer withholds as if you claimed zero exemptions; bonuses may be withheld at a flat 5.75%. The withheld amount and the tax you owe are two different numbers, and married couples feel the gap most.</p>
 <p>For a single filer the two numbers agree exactly: at $65,000, both the withholding formula and the return give $2,923.40 of Virginia tax. For a married couple filing jointly they do not. The return gives the couple the full $17,500 joint deduction, so the real tax is $2,366.80 &mdash; but withholding gives each spouse's job only $8,750, so with one exemption on each of two VA-4s the couple has about <strong>$2,869.93 withheld</strong> over the year, roughly <strong>$503 more</strong> than they owe. The extra comes back as a refund when they file their Virginia return (Form 760) &mdash; but if they would rather keep it in their paychecks, they can claim an extra exemption on a VA-4. This calculator estimates the <strong>actual annual tax</strong>, not the withheld amount, so compare its number with your return, not with a single pay stub.</p>
 <table class="data">
 <caption>Virginia tax at a glance (2026)</caption>
@@ -406,9 +445,9 @@ ul.tight li{margin:.3em 0}
 <tr><td>Reciprocity</td><td>DC, Maryland, West Virginia, Pennsylvania and Kentucky &mdash; residents of those states working in Virginia generally do not pay Virginia tax</td></tr>
 </tbody>
 </table>
-<p>Virginia's standard deduction and the $930 exemption are the whole story for most workers: together they are the amount of wages the state leaves untaxed, and they are large enough that a single worker earning $9,680 or less owes <strong>no Virginia income tax at all</strong>. Two things are not modelled here, and both are disclosed so the estimate stays honest. First, the <strong>dependent exemptions</strong> &mdash; $930 for each dependent &mdash; because this estimator has no dependents input for state tax, so if you claim dependents, your real tax will be a little lower than this estimate, $53.48 a year less for each dependent at the 5.75% top rate. Second, the <strong>age 65+ and blind exemptions</strong> ($800 each) and the age deduction (up to $12,000, phased out at higher incomes) are not modelled either. And if you live in DC, Maryland, West Virginia, Pennsylvania or Kentucky and work in Virginia, you generally do not pay Virginia tax at all under the reciprocity agreements &mdash; you claim the exemption on Form VA-4, line 3, and pay tax only in your home state. This calculator assumes a Virginia resident.</p>
+<p>Together, the standard deduction and the $930 exemption are the wages Virginia leaves untaxed — enough that a single worker earning $9,680 or less owes no Virginia income tax at all. Two exclusions keep this estimate honest. Dependent exemptions ($930 each) are not modelled, because the estimator has no state dependents input, so claiming dependents makes real tax lower by $53.48 a year each at the 5.75% top rate. The age 65+ and blind exemptions ($800 each) and the age deduction (up to $12,000, phased out at higher incomes) are also left out. And if you live in DC, Maryland, West Virginia, Pennsylvania or Kentucky but work in Virginia, reciprocity generally means no Virginia tax at all — you claim the exemption on Form VA-4, line 3, and pay only your home state. This calculator assumes a Virginia resident.</p>
 <h2>Virginia take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones &mdash; calculated with the same engine as the calculator above:</p>
+<p>Virginia examples up its four brackets (2% to 5.75%), after the $8,750 standard deduction and $930 exemption: single filer, paid bi-weekly, nothing else claimed, from the tool above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -417,37 +456,37 @@ ul.tight li{margin:.3em 0}
 <tr><td>$100,000</td><td>$3,846.15</td><td>$990.61</td><td><strong>$2,855.54</strong></td><td>$74,244.10</td></tr>
 </tbody>
 </table>
-<p class="small">&quot;Total tax&quot; is federal income tax + Social Security + Medicare + Virginia income tax. On $65,000, the Virginia-only part is $112.44 per paycheck ($2,923.40 a year). Lower down the scale, a single worker on $50,000 takes home $1,549.77 per paycheck ($40,294.10 a year, Virginia tax $2,060.90); at the top end, a $250,000 salary takes home $6,523.89 per paycheck, with Virginia tax of $13,560.90 and Social Security capped at the $184,500 wage base.</p>
+<p class="small">The "total tax" column combines federal income tax, Social Security, Medicare and Virginia income tax. At $65,000 the Virginia slice is $112.44 per paycheck ($2,923.40 a year). Lower down, a single worker on $50,000 takes home $1,549.77 per paycheck ($40,294.10 a year, Virginia tax $2,060.90); at $250,000 take-home pay is $6,523.89 per paycheck, with Virginia tax of $13,560.90 and Social Security capped at the $184,500 wage base. Paid twice a month rather than every two weeks? Our guide to <a href="/blog/biweekly-vs-monthly-pay">biweekly versus monthly pay</a> shows why the paycheck sizes differ.</p>
 
 <div class="card">
 <h2 style="margin-top:.2em">How pay works in Virginia</h2>
-<p><strong>Minimum wage and overtime.</strong> Virginia's minimum wage is <strong>$12.77 per hour</strong> statewide from January 1, 2026 (up from $12.41), set by the Virginia Minimum Wage Act and raised each year with inflation. Tipped workers must be paid at least $2.13 an hour in cash wages, with tips making up the rest up to $12.77. The wage rises to $13.75 on January 1, 2027, on the path to $15. On overtime, the Virginia Overtime Wage Act says 1.5&times; pay after <strong>40 hours in a week</strong>, with no daily overtime &mdash; very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Minimum wage and overtime.</strong> Virginia's minimum wage is <strong>$12.77 per hour</strong> statewide from January 1, 2026 (up from $12.41), set by the Virginia Minimum Wage Act and raised each year with inflation. Tipped workers must be paid at least $2.13 an hour in cash wages, with tips making up the rest up to $12.77. The wage rises to $13.75 on January 1, 2027, on the path to $15. Overtime under the Virginia Overtime Wage Act is time-and-a-half after 40 hours in a week, with no daily overtime — very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
 <p><strong>Paydays and filing.</strong> Virginia law says hourly workers must be paid at least every two weeks or twice a month, and salaried workers at least once a month &mdash; so most Virginia workers are paid at least twice a month, and many are paid weekly or bi-weekly. Your Virginia return &mdash; Form 760 &mdash; is due <strong>May 1</strong>, not April 15 like the federal return (for tax year 2026, May 1 falls on a Saturday, so the deadline moves to Monday, May 3, 2027). Virginia gives an automatic six-month extension to file, to November 1, but any tax you owe is still due by the May deadline. Because Virginia starts from your federal adjusted gross income, your federal standard deduction never reaches your Virginia return: only Virginia's own $8,750 / $17,500 standard deduction (or your itemized deductions, if you itemize federally) comes off before the brackets apply. If a number on your pay stub ever looks off, check it against this calculator &mdash; and remember that your stub shows the VA-4 withholding figure, not the annual liability, so for a married couple the two will rarely match exactly.</p>
 <p><strong>One more Virginia-only detail.</strong> Virginia is one of the few states whose return deadline is not April 15, which trips up new residents every spring &mdash; mark May 1, not April 15. And Virginia's brackets are older than most of its workers: the same four rates have been in place since 1990, while the standard deduction has moved with the law instead. That is why the deduction matters more than the top rate in Virginia &mdash; it is the part of the tax that actually changes.</p>
 </div>
 <h2>Frequently asked questions about Virginia paychecks</h2>
 <div class="faq">
-<details><summary>What taxes are taken out of a Virginia paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Virginia state income tax at rates from 2% to 5.75% on your pay after the Virginia standard deduction ($8,750 single / married filing separately / head of household, $17,500 married filing jointly in 2026) and the $930 personal exemption. There is no local income tax and no SDI-style or paid-leave deduction in Virginia. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your Virginia tax, because Virginia starts from federal adjusted gross income.</p></details>
+<details><summary>What taxes are taken out of a Virginia paycheck?</summary><p>A Virginia stub carries three tax lines: federal income tax from your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Virginia income tax at 2% to 5.75% on pay above the standard deduction — $8,750 single, married filing separately or head of household, $17,500 married filing jointly in 2026 — and the $930 personal exemption. No Virginia locality may add a wage tax, and there is no disability or paid-leave premium. Anything further is your own election, like a 401(k) or health premiums — and a traditional 401(k) lowers the Virginia line too, because Virginia starts from federal adjusted gross income.</p></details>
 <details><summary>What are Virginia's income tax brackets for 2026?</summary><p>Virginia has four brackets, and the same ladder applies to every filing status: 2% on the first $3,000 of taxable income, 3% on income from $3,001 to $5,000, 5% on income from $5,001 to $17,000, and 5.75% on everything above $17,000. The brackets have not changed since 1990, so almost all working income lands in the top 5.75% band — but the standard deduction and the $930 personal exemption come off first. On a $65,000 salary, a single filer owes $2,923.40 a year of Virginia tax.</p></details>
 <details><summary>What is the Virginia standard deduction and personal exemption for 2026?</summary><p>The standard deduction is $8,750 for single filers, married taxpayers filing separately and heads of household, and $17,500 for married couples filing jointly. On top of that you get a $930 personal exemption for yourself, your spouse and each dependent ($800 extra each for age 65 or older, or blindness). Virginia does not follow the federal standard deduction — it sets its own by law (Va. Code § 58.1-322.03). One warning: the $8,750 figure is scheduled to fall back to $3,000 after tax year 2026 unless the law is extended, so check again in January.</p></details>
-<details><summary>Does Richmond, Virginia Beach or any Virginia city take a local income tax out of paychecks?</summary><p>No. Virginia law forbids any county, city or town from taxing income (Va. Code § 58.1-300), so there is no local wage tax anywhere in the state — unlike Ohio, where most workers also pay a city tax, or Pennsylvania, where workers pay a local earned income tax. Richmond, Virginia Beach, Norfolk and every other Virginia city can set local rules and fees, but they cannot tax your wages. The only state-level line on a Virginia pay stub is the Virginia income tax.</p></details>
-<details><summary>Why is a Virginia paycheck smaller than a Texas paycheck?</summary><p>One line: the Virginia income tax. On a $65,000 salary, a single Virginia worker takes home about $51,484 a year in 2026, versus about $54,408 in Texas — a difference of $2,923.40, which is exactly the Virginia tax after the standard deduction and the personal exemption. Federal tax and FICA are identical in both states.</p></details>
+<details><summary>Does Richmond, Virginia Beach or any Virginia city take a local income tax out of paychecks?</summary><p>Virginia law (Va. Code § 58.1-300) bans every county, city and town from taxing income, so Richmond and Virginia Beach workers never see the city line that Ohio workers pay or the local earned income tax in Pennsylvania. Localities can charge fees and set rules, but not wage taxes. Your stub's only state line is Virginia income tax.</p></details>
+<details><summary>Why is a Virginia paycheck smaller than a Texas paycheck?</summary><p>The Virginia tax line is the whole gap. At $65,000 a single filer keeps about $51,484 a year in Virginia and about $54,408 in Texas in 2026; the $2,923.40 difference matches the Virginia tax after the $8,750 standard deduction and $930 exemption. Federal tax and FICA are the same either way.</p></details>
 </div>
 <h2>Other calculators</h2>
 <div class="state-cards">
   <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas &mdash; see how much bigger the same salary's paycheck is in Texas.</p></a>
-  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax &mdash; compare a Florida paycheck with a Virginia one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>See the same salary in Florida, with no state or city income tax, instead of Virginia's four brackets up to 5.75%.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare Virginia's four brackets with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Virginia's four brackets top out at 5.75%; California runs nine brackets to 12.3% and adds 1.3% SDI on every dollar.</p></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Illinois' flat 4.95% &mdash; and a much smaller $2,925 exemption instead of Virginia's $8,750 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Georgia's flat 4.99% &mdash; a single rate, at about the level of Virginia's top bracket.</p></a>
   <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Pennsylvania's flat 3.07% state tax &mdash; plus the 0.07% UC deduction and your local earned income tax rate.</p></a>
   <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Compare Virginia's four brackets with New York's nine brackets (3.9% to 10.9%), the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss &mdash; WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
   <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Compare Virginia's 2% to 5.75% brackets with Arizona's single flat rate of 2.5% after a $16,100 standard deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5&times; or 2&times; &mdash; Virginia follows the federal 40-hour rule.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>From Virginia's four brackets up to 5.75% to North Carolina's single 3.99% rate — $12,750 sheltered first, and no local tax anywhere in the state.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Swap Virginia's four brackets up to 5.75% for New Jersey's two rate tables (1.4% to 10.75%), a $1,000 exemption and three small payroll deductions most calculators miss.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Virginia's Overtime Wage Act pays 1.5× after 40 hours in a week, with no daily rule — here is what that adds up to.</p></a>
 </div></div>
 </div>
 
@@ -474,6 +513,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -491,5 +531,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

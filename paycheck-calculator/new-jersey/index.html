@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey" class="active">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" class="active" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -284,6 +322,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › New Jersey Paycheck Calculator</p>
 <h1>New Jersey Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>new jersey paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator new jersey</strong> — you need one that handles New Jersey's layered system: <strong>two progressive tax tables</strong> running from <strong>1.4% to 10.75%</strong>, <strong>no standard deduction</strong>, a <strong>$1,000 personal exemption</strong>, and <strong>three small payroll deductions</strong> — unemployment, disability and family leave — that most calculators miss. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and every New Jersey line.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and New Jersey sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="NJ" data-lock-state="true" aria-label="New Jersey paycheck calculator">
   <div class="calc-grid">
@@ -410,7 +449,7 @@ ul.tight li{margin:.3em 0}
 </table>
 <p>A few honest warnings belong here. The <strong>dependent exemption</strong> ($1,500 per dependent, plus $1,000 more for a dependent in college), the extra $1,000 exemptions for being 65 or older or blind, and the $6,000 veteran exemption are all real — but they are not in this estimate, to keep it consistent with our other state pages, so if you claim any of them your real tax will be lower. New Jersey has also <strong>not</strong> followed the federal change for 2025–2028: the federal deductions for tips and for the overtime premium do not reduce New Jersey taxable income — New Jersey taxes tips and overtime pay in full. And the two insurance rates move every year: the state sets them fresh each January (Temporary Disability was 0.23% in 2025 and is 0.19% in 2026; Family Leave was 0.33% and is now 0.23%), which is why those two lines on your pay stub changed size in January even though your salary did not. Finally, a small number of employers cover disability through an approved private plan instead of the state plan — if yours does, your disability deduction may differ slightly from the 0.19% used here.</p>
 <h2>New Jersey take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>New Jersey examples with its three small payroll deductions included: single filer, bi-weekly pay, the $1,000 exemption and no other reliefs, from the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -428,6 +467,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Paydays and filing.</strong> New Jersey law (N.J.S.A. 34:11-4.2) says your employer must pay you <strong>at least twice in every calendar month</strong>, on regular paydays chosen in advance — so most New Jersey workers are paid semi-monthly or bi-weekly. If a payday falls on a day when your workplace is closed, you must be paid on the work day before it. Bosses are the exception: employers may pay executive and supervisory staff once a month instead. Your New Jersey return — Form NJ-1040 — is due <strong>April 15</strong>, the same day as the federal return (April 15, 2027 for tax year 2026). And remember the gap described above: your pay stub shows NJ-W4 table withholding, while this calculator shows the annual liability — if a number on your stub looks off, compare the yearly totals, not a single check.</p>
 <p><strong>One more New Jersey-only detail.</strong> New Jersey is one of only a handful of states where disability and family leave insurance come straight out of every paycheck — and those small TDI and FLI lines are not just taxes into the void: they fund the state programs that pay you if you cannot work through illness or injury, or if you take leave for a new baby or a sick family member. Benefits paid by the state disability plan are not taxed by New Jersey. It is part of why a New Jersey pay stub has more lines than most: federal tax, FICA, a two-table state income tax, and three small insurance-style deductions, each with its own cap.</p>
 </div>
+<p>New Jersey offers near the city are often compared with New York salaries. Annualise an hourly rate with the <a href="/hourly-to-salary">hourly-to-salary converter</a> first, and read <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> for the federal side of the stub.</p>
 <h2>Frequently asked questions about New Jersey paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a New Jersey paycheck?</summary><p>More lines than most states: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), New Jersey state income tax under the progressive rate tables (1.4% to 10.75%, after the $1,000 personal exemption — there is no standard deduction), and three New Jersey payroll deductions: Unemployment &amp; Workforce at 0.425% of your first $44,800 of wages, Temporary Disability Insurance at 0.19%, and Family Leave Insurance at 0.23% (both on wages up to $171,100). There is no local income tax in New Jersey. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those.</p></details>
@@ -450,7 +490,7 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Compare New Jersey's two tables with Arizona's single flat rate of 2.5% after a $16,100 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Compare New Jersey with Virginia's four brackets from 2% to 5.75% after an $8,750 standard deduction and a $930 personal exemption.</p></a>
   <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>Compare New Jersey with North Carolina's flat 3.99% after a $12,750 standard deduction — one rate, one deduction, and no payroll lines at all.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — New Jersey follows the federal 40-hour rule.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>New Jersey overtime follows the federal pattern, 1.5× after 40 hours — see what a longer week is worth before tax.</p></a>
 </div>
 
 <h2>Sources</h2>
@@ -479,6 +519,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -496,5 +537,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

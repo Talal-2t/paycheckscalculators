@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california" class="active">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" class="active" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -269,6 +307,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › California Paycheck Calculator</p>
 <h1>California Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>paycheck calculator for California</strong>, you need one that handles the two deductions most calculators get wrong: California's own income tax — nine brackets from 1% to 12.3%, with a small standard deduction — and <strong>CA SDI</strong>, the 1.3% disability deduction that comes out of every California paycheck. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA, state tax and SDI.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and California sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="CA" data-lock-state="true" aria-label="California paycheck calculator">
   <div class="calc-grid">
@@ -370,6 +409,21 @@ ul.tight li{margin:.3em 0}
 </section>
 
 <div class="card">
+<h2 style="margin-top:.2em">California paycheck quick facts (2026)</h2>
+<table class="data">
+<tbody>
+<tr><td><strong>State income tax</strong></td><td>Nine brackets, 1% to 12.3% — the highest state rates in the country (Franchise Tax Board)</td></tr>
+<tr><td><strong>Standard deduction</strong></td><td>$5,900 single · $11,800 married filing jointly and head of household</td></tr>
+<tr><td><strong>Exemption credit</strong></td><td>$158 single and head of household · $316 joint · $491 per dependent (dependent credit not modelled)</td></tr>
+<tr><td><strong>CA SDI</strong></td><td>1.3% of all wages, no cap — disability and Paid Family Leave premium, shown as CASDI</td></tr>
+<tr><td><strong>Withholding form</strong></td><td>Form DE 4 for state allowances, alongside the federal W-4</td></tr>
+<tr><td><strong>Local wage tax</strong></td><td>None withheld from wages — city payroll taxes fall on employers, not your check</td></tr>
+<tr><td><strong>Minimum wage</strong></td><td>$16.90 an hour in 2026; daily overtime after 8 hours, double time after 12</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
 <h2 style="margin-top:.2em">The two California deductions other calculators miss</h2>
 <p>A California pay stub has <strong>two state lines</strong>, and they behave very differently. The first is the California income tax, run by the Franchise Tax Board (FTB). It uses <strong>nine brackets from 1% to 12.3%</strong> — the highest state rates in the country — and a standard deduction of just <strong>$5,900</strong> for single filers in 2026 ($11,800 for married filing jointly and head of household), barely a third of the federal one. That small deduction is why California tax bites earlier than people expect: on a $75,000 salary, a single filer owes about <strong>$2,665 a year</strong> of California income tax, an effective rate of about 3.6%, even though their marginal bracket is 8%.</p>
 <p>The second line is <strong>CA SDI — State Disability Insurance</strong>. It is not an income tax at all: it is an employee-paid insurance premium, run by the EDD, that funds short-term disability benefits and Paid Family Leave. For 2026 the rate is <strong>1.3% of all wages, with no cap</strong> — the old wage ceiling was abolished on January 1, 2024, so even very high earners pay it on every dollar. On that same $75,000 salary, SDI quietly takes another <strong>$975 a year</strong> ($37.50 per bi-weekly paycheck). Many national paycheck calculators ignore SDI entirely, which is why their California estimates come out too high. This calculator shows SDI on its own line, exactly like your pay stub does.</p>
@@ -396,7 +450,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Credits, not exemptions.</strong> California has no personal exemption <em>deduction</em>. Instead, after your tax is figured, you subtract an <strong>exemption credit</strong>: <strong>$158</strong> for single and head-of-household filers in 2026, <strong>$316</strong> for married filing jointly, plus $491 per dependent (this estimator covers the personal credit; dependent credits are not modelled). At high incomes the credit phases out — the FTB publishes the phase-out thresholds with its full forms in late December — so very high earners may owe slightly more than this estimate.</p>
 
 <h2>California take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>California in three rows — single filer, paid every two weeks, standard deduction only, with the 1.3% CA SDI line included just as the calculator above includes it:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax &amp; SDI per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -414,6 +468,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Paydays.</strong> Under California Labor Code §204, most wages must be paid at least twice a month, on set paydays: work done between the 1st and 15th must be paid by the 26th, and work done between the 16th and month-end by the 10th of the next month. Final pay rules are the strictest in the country — if you are fired, your last check, including unused vacation, is due immediately on your last day; if you quit with 72 hours' notice, it is due on your last day too. Employers must also give you an itemized wage statement showing every deduction, including the CASDI line — worth checking against this calculator if a number ever looks off.</p>
 </div>
 
+<p>Two comparisons help California offers make sense: convert an hourly rate with the <a href="/hourly-to-salary">hourly-to-salary converter</a> before applying the brackets, and read <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> to see the federal, FICA, state and SDI lines side by side.</p>
 <h2>Frequently asked questions about California paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a California paycheck?</summary><p>Four things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), California state income tax under the FTB's nine brackets (1% to 12.3%), and CA SDI at 1.3% of all wages. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those.</p></details>
@@ -427,18 +482,18 @@ ul.tight li{margin:.3em 0}
 <div class="state-cards">
   <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax and no SDI — see how much bigger the same salary's paycheck is in Texas.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare California with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
-  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with a California one.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with one under California's nine brackets and SDI line.</p></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare California with Illinois' single flat rate of 4.95% — no brackets, and no SDI deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Georgia's flat 4.99% state tax with a $15,000 standard deduction ($30,000 joint) — see your Georgia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania's flat 3.07% state tax, the 0.07% employee UC deduction and a local EIT that depends on your address — see your Pennsylvania take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York's nine 2026 brackets (3.9% to 10.9%) with this year's rate cut, the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Georgia now taxes at a flat 4.99% after a $15,000 standard deduction ($30,000 joint) — compare it with California's nine brackets and SDI line.</p></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania charges a flat 3.07% state tax, a 0.07% employee UC deduction and a local EIT set by your address — a different stack from California's nine brackets and SDI line.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York layers nine brackets (3.9% to 10.9%, cut again for 2026), a possible city tax or Yonkers surcharge, and 0.432% Paid Family Leave — far from California's nine brackets and SDI line.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Compare California's nine brackets and SDI line with Washington: no state income tax, yet two employee premiums — WA Cares at 0.58% and Paid Leave — on every stub.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Arizona pairs one flat 2.5% rate with a large $16,100 standard deduction — see how that compares with California's nine brackets and SDI line.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Virginia climbs four brackets from 2% to 5.75% after an $8,750 deduction, with no local tax — different again from California's nine brackets and SDI line.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>North Carolina keeps it simple next to California's nine brackets and SDI line: one flat 3.99% rate after a $12,750 standard deduction, and no local income tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>New Jersey is the opposite of California's nine brackets and SDI line: two tables from 1.4% to 10.75%, a $1,000 personal exemption, and UI, TDI and family-leave deductions on top.</p></a>
   <a class="state-card" href="/paycheck-calculator/hawaii"><h3>Hawaii Paycheck Calculator</h3><p>Twelve brackets from 1.4% to 11% and a standard deduction that nearly doubled to $8,000 — on $65,000, Hawaii take-home pay is $1,971.97 a check, a little below California's $1,988.05.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — including California's daily overtime rules.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>California pays 1.5× after 8 hours in a day and 2× after 12, not just after 40 in a week — the daily rules are built in here.</p></a>
 </div>
 
 <h2>Sources</h2>
@@ -465,6 +520,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -482,5 +538,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

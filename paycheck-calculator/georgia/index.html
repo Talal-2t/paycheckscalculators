@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -206,12 +214,12 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "What taxes are taken out of a Georgia paycheck?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Georgia state income tax at a flat 4.99% of your pay after the Georgia standard deduction ($15,000 single / head of household / married filing separately, $30,000 married filing jointly in 2026). There is no local income tax and no SDI-style deduction in Georgia. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those." }
+      "acceptedAnswer": { "@type": "Answer", "text": "A Georgia stub carries three tax lines: federal income tax from your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Georgia income tax at a flat 4.99% on pay above the standard deduction — $15,000 for single filers, heads of household and married filing separately, $30,000 filing jointly in 2026. No Georgia city adds a wage tax and there is no disability premium. Lines beyond those three are your own choices, like a 401(k) or health premiums." }
     },
     {
       "@type": "Question",
       "name": "What is the Georgia state income tax rate for 2026?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A flat 4.99% for everyone, on every dollar of taxable income. House Bill 463 cut the rate from 5.19% for tax year 2026, retroactive to January 1, 2026; employers withheld at 5.19% until May 11, 2026, then switched to 4.99%. After the $15,000 standard deduction, a single worker on $65,000 pays $2,495 a year — an effective rate of about 3.8% of gross pay." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Georgia charges a single rate of 4.99% on taxable income for 2026. House Bill 463 cut it from 5.19%, retroactive to January 1, 2026, although employers withheld at 5.19% until May 11, 2026 before switching. After the $15,000 standard deduction, a single worker on $65,000 pays $2,495 a year — about 3.8% of gross pay." }
     },
     {
       "@type": "Question",
@@ -221,12 +229,12 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "Does Atlanta or any Georgia city take a local income tax out of paychecks?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. No city or county in Georgia levies an income tax on wages — unlike Ohio, where most workers also pay a city tax. Atlanta cannot set its own minimum wage either, because state law preempts local minimum wages; the federal $7.25 an hour is the floor statewide. The only state-level line on a Georgia pay stub is the 4.99% Georgia income tax." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No Georgia city or county taxes wages, so Atlanta workers never see the extra city line that most Ohio workers pay. State law also stops Atlanta setting its own minimum wage; the federal $7.25 an hour is the floor across Georgia. Your stub's only state line is Georgia income tax at 4.99%." }
     },
     {
       "@type": "Question",
       "name": "Why is a Georgia paycheck smaller than a Texas paycheck?",
-      "acceptedAnswer": { "@type": "Answer", "text": "One line: the Georgia income tax. On a $65,000 salary, a single Georgia worker takes home about $51,913 a year in 2026, versus about $54,408 in Texas — a difference of $2,495, which is exactly the Georgia tax after the standard deduction. Federal tax and FICA are identical in both states." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The Georgia tax line explains the whole difference. At $65,000 a single filer keeps about $51,913 a year in Georgia and about $54,408 in Texas in 2026 — a $2,495 gap, exactly the Georgia tax after the $15,000 standard deduction. Federal tax and FICA are the same either way." }
     }
   ]
 }
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia" class="active">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" class="active" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -268,7 +306,8 @@ ul.tight li{margin:.3em 0}
 <main><div class="wrap">
 <p class="small"><a href="/">Home</a> › Georgia Paycheck Calculator</p>
 <h1>Georgia Paycheck Calculator</h1>
-<p class="lede">If you are searching for a <strong>georgia paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator georgia</strong> — you need one that handles Georgia's 2026 tax change: a single <strong>flat rate of 4.99%</strong>, cut from 5.19% by House Bill 463, with a <strong>standard deduction of $15,000</strong> for single filers ($30,000 married filing jointly). Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and Georgia tax.</p>
+<p class="lede">A <strong>georgia paycheck calculator</strong> worth using has to know about Georgia's 2026 tax cut: House Bill 463 dropped the flat rate to <strong>4.99%</strong> (from 5.19%) and raised the standard deduction to $15,000 for single filers, $30,000 married filing jointly. Enter your pay below — <strong>paycheck calculator georgia</strong> searches land here too — and see your real 2026 take-home pay after federal tax, FICA and Georgia tax.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Georgia sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="GA" data-lock-state="true" aria-label="Georgia paycheck calculator">
   <div class="calc-grid">
@@ -371,12 +410,12 @@ ul.tight li{margin:.3em 0}
 
 <div class="card">
 <h2 style="margin-top:.2em">One flat rate — and a bigger standard deduction — decide your Georgia tax</h2>
-<p>Georgia is one of the simplest states in the country to calculate, because in 2024 it threw out its old six-bracket system and replaced it with a single <strong>flat rate</strong> — the same rate for every worker, on every dollar of taxable wages, whether they earn $30,000 or $300,000. And in 2026 that rate got cheaper still: <strong>House Bill 463</strong> (the Georgia Economic Growth and Tax Relief Act of 2026) cut the flat rate from <strong>5.19% to 4.99%</strong> for tax year 2026, retroactive to January 1, 2026 — three years ahead of the original schedule, which had the rate reaching 4.99% only in 2029. The same Act raised Georgia's standard deduction, from $12,000 to <strong>$15,000</strong> for single filers (and heads of household and married filing separately) and from $24,000 to <strong>$30,000</strong> for married couples filing jointly. Compare that with Illinois' flat 4.95% with only a $2,925 exemption, or with California's nine brackets running from 1% to 12.3%: Georgia now pairs a low flat rate with a genuinely large deduction, so lower earners keep a bigger share than the headline rate suggests.</p>
-<p>On a $65,000 salary, a single filer is taxed on $65,000 − $15,000 = $50,000, and owes <strong>$2,495.00 a year</strong> of Georgia tax — $95.96 per bi-weekly paycheck, an effective rate of about 3.8% of gross pay. That $2,495 is also the <em>entire</em> difference between a Georgia paycheck and a Texas paycheck at the same salary, because federal tax and FICA are identical in both states. A married couple on the same $65,000 owes less still: $65,000 − $30,000 = $35,000 taxable, $1,746.50 a year. And because the rate is flat, the Georgia share barely moves as pay rises: Georgia takes 3.1% of gross at $40,000 and 4.2% at $100,000.</p>
-<p>One timing quirk is worth knowing. Because HB 463 was signed in May 2026 but applies back to January 1, employers were told to keep withholding at the old <strong>5.19%</strong> rate until <strong>May 11, 2026</strong>, and switch to 4.99% after that. So a Georgia pay stub from the first months of 2026 may show the old rate — your annual return (Form 500) reconciles the difference. This calculator uses the <strong>4.99% tax-year rate</strong> throughout, which is the rate that decides what you actually owe for 2026. Two more things: Georgia has <strong>no local income tax anywhere in the state</strong> — unlike Ohio, where most workers also pay a city or school-district tax, no Georgia city or county, not Atlanta, takes an income tax out of wages — and there is no SDI-style payroll deduction like California's 1.3%. On a Georgia pay stub, the state layer is exactly one line: Georgia income tax.</p>
+<p>Georgia ditched its six brackets in 2024 for a single flat rate, and in 2026 that rate fell again. House Bill 463 — the Georgia Economic Growth and Tax Relief Act of 2026 — cut it from 5.19% to <strong>4.99%</strong> for tax year 2026, backdated to January 1, three years sooner than the original schedule that reached 4.99% only in 2029. The same Act lifted the standard deduction from $12,000 to <strong>$15,000</strong> for single filers, heads of household and married filing separately, and from $24,000 to <strong>$30,000</strong> for joint filers. An Atlanta warehouse worker and a Savannah surgeon now pay the same percentage on taxable wages. Against Illinois' 4.95% with a mere $2,925 exemption, or California's nine brackets up to 12.3%, Georgia pairs a mid-range flat rate with a deduction large enough that lower earners keep noticeably more than the headline suggests.</p>
+<p>On $65,000, a single filer is taxed on $65,000 − $15,000 = $50,000, owing <strong>$2,495.00 a year</strong> of Georgia tax — $95.96 per bi-weekly paycheck, about 3.8% of gross pay. That $2,495 is the entire gap between a Georgia paycheck and a Texas one at the same salary, since federal tax and FICA match in both states. A couple filing jointly on $65,000 shelters $30,000, leaving $35,000 taxable and a bill of $1,746.50. The flat rate keeps the state's share of gross pay in a narrow band as income climbs: roughly 3.1% at $40,000 and 4.2% at $100,000.</p>
+<p>One timing quirk catches people out. HB 463 was signed in May 2026 but applies from January 1, so employers kept withholding at the old 5.19% rate until May 11, 2026 and switched to 4.99% only after that date. A Georgia stub from early 2026 can therefore show the higher rate; the annual return (Form 500) settles the difference. This calculator applies 4.99% throughout, because that is the rate that decides what you owe for the year. Atlanta and every other Georgia city are barred from adding a wage tax — no local line like Ohio's city tax — and there is no disability premium like California's SDI. Georgia's take appears as one line: Georgia income tax.</p>
 </div>
 <h2>How Georgia withholding works: Form G-4</h2>
-<p>Georgia does not use your federal W-4 for state tax. You file a separate form, the <strong>G-4</strong> (State of Georgia Employee's Withholding Allowance Certificate), and your employer runs the formula in the Department of Revenue's Employer's Tax Guide: subtract your standard deduction from your wages, then withhold 4.99% of what is left. If you never hand in a G-4, your employer must withhold as if you claimed <strong>zero allowances</strong> — a common reason a first Georgia paycheck looks smaller than expected.</p>
+<p>State withholding runs off a Georgia form, not your federal W-4. The <strong>G-4</strong> (State of Georgia Employee's Withholding Allowance Certificate) tells your employer your allowances, and the Department of Revenue's Employer's Tax Guide formula does the rest: subtract the standard deduction, then withhold 4.99% of what remains. Never file a G-4 and the law makes your employer withhold as if you claimed zero allowances, a frequent reason a first Georgia paycheck disappoints. If your net pay seems to wander from month to month, our guide to <a href="/blog/why-is-my-paycheck-different-every-month">why a paycheck changes every month</a> explains the usual causes.</p>
 <table class="data">
 <caption>Georgia withholding at a glance (2026)</caption>
 <thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
@@ -389,9 +428,9 @@ ul.tight li{margin:.3em 0}
 <tr><td>Local wage income tax</td><td>None anywhere in Georgia</td></tr>
 </tbody>
 </table>
-<p>Georgia's standard deduction is the whole story for most workers: it is the amount of wages the state leaves untaxed instead of a personal exemption, and it is now large enough that a single worker earning $15,000 or less owes <strong>no Georgia income tax at all</strong>. On top of the standard deduction you can claim a <strong>$5,000 exemption for each dependent</strong> (raised from $4,000 by HB 463). This estimator keeps things simple and consistent with our Ohio, California and Illinois pages: it subtracts only the standard deduction for your filing status. Dependent exemptions are not modelled, so if you claim dependents on your G-4, your real per-check withholding will be a little lower than this estimate — the difference is $5,000 × 4.99% = <strong>$249.50 a year for each dependent</strong>, about $9.60 per bi-weekly paycheck.</p>
+<p>The standard deduction is Georgia's main shelter — there is no personal exemption for the filer or spouse any more, that ended in 2024 — and at $15,000 it means a single worker earning that much or less owes no Georgia income tax at all. Each dependent adds a <strong>$5,000 exemption</strong>, raised from $4,000 by HB 463. This estimate subtracts only the standard deduction for your filing status, so dependent exemptions are not modelled: claim one on your G-4 and real withholding runs about $249.50 a year lower per dependent ($5,000 × 4.99%), roughly $9.60 per bi-weekly paycheck.</p>
 <h2>Georgia take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>Georgia at the new 4.99% flat rate — single filer, bi-weekly paychecks, the $15,000 standard deduction and no other reliefs, using the same engine as the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -400,37 +439,37 @@ ul.tight li{margin:.3em 0}
 <tr><td>$100,000</td><td>$3,846.15</td><td>$963.90</td><td><strong>$2,882.25</strong></td><td>$74,938.50</td></tr>
 </tbody>
 </table>
-<p class="small">"Total tax" is federal income tax + Social Security + Medicare + Georgia income tax. On $65,000, the Georgia-only part is $95.96 per paycheck ($2,495.00 a year) — and, as the examples show, the flat rate means that share barely moves as pay rises: Georgia takes 3.1% of gross at $40,000 and 4.2% at $100,000.</p>
+<p class="small">In the "total tax" column you are seeing federal income tax, Social Security, Medicare and Georgia income tax added together. At $65,000 the Georgia part alone is $95.96 per paycheck ($2,495.00 a year), and the flat rate holds it near 3.1% of gross at $40,000 and 4.2% at $100,000. Comparing a salary offer with an hourly one? Our <a href="/salary-to-hourly/65000-a-year">breakdown of $65,000 a year as an hourly wage</a> puts both on the same footing.</p>
 
 <div class="card">
 <h2 style="margin-top:.2em">How pay works in Georgia</h2>
-<p><strong>Minimum wage and overtime.</strong> Georgia's own minimum wage is <strong>$5.15 per hour</strong> — a figure unchanged since 2001 and the lowest state rate in the country — but it almost never applies: the federal minimum of <strong>$7.25 per hour</strong> governs nearly every employer covered by the Fair Labor Standards Act, and state law forbids cities and counties from setting a higher local minimum, so $7.25 is the floor statewide, including in Atlanta. (The tipped cash wage is $2.13 an hour under the federal rules.) On overtime, Georgia simply follows the federal rule: 1.5× pay after <strong>40 hours in a week</strong>, with no daily overtime and no state overtime law of its own — very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Minimum wage and overtime.</strong> Georgia's own minimum wage is <strong>$5.15 per hour</strong> — a figure unchanged since 2001 and the lowest state rate in the country — but it almost never applies: the federal minimum of $7.25 per hour governs nearly every employer covered by the Fair Labor Standards Act, and state law forbids cities and counties from setting a higher local minimum, so $7.25 is the floor statewide, including in Atlanta. (The tipped cash wage is $2.13 an hour under the federal rules.) Georgia leaves overtime to federal law as well — time-and-a-half after 40 hours in a week, with no daily overtime rule of its own, unlike California's after-8-hours system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
 <p><strong>One withholding form — and a retirement break worth knowing.</strong> Starting a job in Georgia means the federal Form W-4 <em>and</em> the G-4 described above. There is no state-run retirement program to be auto-enrolled in, and no state paid-leave law. One Georgia-only feature does matter later in life: the state excludes up to <strong>$65,000 of retirement income</strong> from Georgia tax for taxpayers aged 65 or older (and up to $35,000 for those aged 62 to 64) — it does not change a wage earner's paycheck, but it is one reason Georgia is a popular retirement state, and it is claimed on Form 500 rather than through withholding.</p>
 <p><strong>Paydays and filing.</strong> Georgia employers must pay wages at least <strong>semi-monthly</strong> (twice a month) under state law, and your Georgia return — Form 500 — is due <strong>April 15, 2027</strong> for tax year 2026, filed through the Georgia Tax Center. Because Georgia starts from your federal adjusted gross income, the federal standard deduction, tips and overtime deductions never reach your Georgia return: only Georgia's own $15,000 / $30,000 standard deduction (or your itemized deductions, if you itemize federally) comes off before the 4.99% rate applies. If a number on your pay stub ever looks off, check it against this calculator — and remember that a stub from before May 11, 2026 will show the old 5.19% withholding rate, not the 4.99% you actually owe for the year.</p>
 </div>
 <h2>Frequently asked questions about Georgia paychecks</h2>
 <div class="faq">
-<details><summary>What taxes are taken out of a Georgia paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Georgia state income tax at a flat 4.99% of your pay after the Georgia standard deduction ($15,000 single / head of household / married filing separately, $30,000 married filing jointly in 2026). There is no local income tax and no SDI-style deduction in Georgia. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those.</p></details>
-<details><summary>What is the Georgia state income tax rate for 2026?</summary><p>A flat 4.99% for everyone, on every dollar of taxable income. House Bill 463 cut the rate from 5.19% for tax year 2026, retroactive to January 1, 2026; employers withheld at 5.19% until May 11, 2026, then switched to 4.99%. After the $15,000 standard deduction, a single worker on $65,000 pays $2,495 a year — an effective rate of about 3.8% of gross pay.</p></details>
+<details><summary>What taxes are taken out of a Georgia paycheck?</summary><p>A Georgia stub carries three tax lines: federal income tax from your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Georgia income tax at a flat 4.99% on pay above the standard deduction — $15,000 for single filers, heads of household and married filing separately, $30,000 filing jointly in 2026. No Georgia city adds a wage tax and there is no disability premium. Lines beyond those three are your own choices, like a 401(k) or health premiums.</p></details>
+<details><summary>What is the Georgia state income tax rate for 2026?</summary><p>Georgia charges a single rate of 4.99% on taxable income for 2026. House Bill 463 cut it from 5.19%, retroactive to January 1, 2026, although employers withheld at 5.19% until May 11, 2026 before switching. After the $15,000 standard deduction, a single worker on $65,000 pays $2,495 a year — about 3.8% of gross pay.</p></details>
 <details><summary>What is the Georgia standard deduction for 2026?</summary><p>It is $15,000 for single filers, heads of household and married taxpayers filing separately, and $30,000 for married couples filing jointly. House Bill 463 raised both figures for 2026, from $12,000 and $24,000. On top of the standard deduction you can claim a $5,000 exemption for each dependent. Georgia has no personal exemption for the filer or spouse — that ended in 2024.</p></details>
-<details><summary>Does Atlanta or any Georgia city take a local income tax out of paychecks?</summary><p>No. No city or county in Georgia levies an income tax on wages — unlike Ohio, where most workers also pay a city tax. Atlanta cannot set its own minimum wage either, because state law preempts local minimum wages; the federal $7.25 an hour is the floor statewide. The only state-level line on a Georgia pay stub is the 4.99% Georgia income tax.</p></details>
-<details><summary>Why is a Georgia paycheck smaller than a Texas paycheck?</summary><p>One line: the Georgia income tax. On a $65,000 salary, a single Georgia worker takes home about $51,913 a year in 2026, versus about $54,408 in Texas — a difference of $2,495, which is exactly the Georgia tax after the standard deduction. Federal tax and FICA are identical in both states.</p></details>
+<details><summary>Does Atlanta or any Georgia city take a local income tax out of paychecks?</summary><p>No Georgia city or county taxes wages, so Atlanta workers never see the extra city line that most Ohio workers pay. State law also stops Atlanta setting its own minimum wage; the federal $7.25 an hour is the floor across Georgia. Your stub's only state line is Georgia income tax at 4.99%.</p></details>
+<details><summary>Why is a Georgia paycheck smaller than a Texas paycheck?</summary><p>The Georgia tax line explains the whole difference. At $65,000 a single filer keeps about $51,913 a year in Georgia and about $54,408 in Texas in 2026 — a $2,495 gap, exactly the Georgia tax after the $15,000 standard deduction. Federal tax and FICA are the same either way.</p></details>
 </div>
 <h2>Other calculators</h2>
 <div class="state-cards">
-  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — see how much bigger the same salary's paycheck is in Texas.</p></a>
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>Compare Georgia's flat 4.99% with Texas, where the state line is always $0 and only federal tax and FICA come out.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare Georgia's flat rate with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
-  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with a Georgia one.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare Georgia's single flat rate with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Swap Georgia's flat 4.99% for Florida, where the constitution bans a personal income tax and the state line stays at $0.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Georgia's flat 4.99% against California's nine brackets up to 12.3%, with the 1.3% CA SDI deduction on top.</p></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare Georgia's flat 4.99% with Illinois' flat 4.95% — and a much smaller $2,925 exemption instead of Georgia's $15,000 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare Georgia's flat 4.99% with Pennsylvania's flat 3.07% state tax — plus the 0.07% UC deduction and your local earned income tax rate.</p></a>
   <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Compare Georgia's flat 4.99% with New York's nine brackets (3.9% to 10.9%), the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — Georgia follows the federal 40-hour rule.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Washington charges no income tax either, but WA Cares (0.58%) and the Paid Leave premium still come out — unlike Georgia's flat 4.99%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Arizona taxes wages at a flat 2.5% after sheltering $16,100 — a lighter touch than Georgia's flat 4.99% for most salaries.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Virginia's top rate is 5.75%, but the $8,750 deduction and $930 exemption come off first — see the gap versus Georgia's flat 4.99%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>From Georgia's flat 4.99% to North Carolina's single 3.99% rate — $12,750 sheltered first, and no local tax anywhere in the state.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Swap Georgia's flat 4.99% for New Jersey's two rate tables (1.4% to 10.75%), a $1,000 exemption and three small payroll deductions most calculators miss.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Georgia leaves overtime to federal law: 1.5× once you pass 40 hours in a week. Run your extra hours here.</p></a>
 </div>
 </div>
 
@@ -457,6 +496,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -474,5 +514,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

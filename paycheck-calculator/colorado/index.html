@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado" class="active">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -284,6 +322,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Colorado Paycheck Calculator</p>
 <h1>Colorado Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>colorado paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator colorado</strong> — Colorado looks like the simple case: one flat rate, no brackets, no local income tax. The state takes a <strong>flat 4.40%</strong> of your federal taxable income for 2026. But a Colorado paycheck carries a <strong>second state line</strong> that most calculators get wrong: the <strong>FAMLI premium</strong>, 0.44% of your wages for paid family and medical leave. This calculator uses the real 2026 figures for both — see your take-home pay after federal tax, FICA, Colorado tax and FAMLI.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Colorado sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="CO" data-lock-state="true" aria-label="Colorado paycheck calculator">
   <div class="calc-grid">
@@ -411,7 +450,7 @@ ul.tight li{margin:.3em 0}
 <p>Where you live in Colorado makes <strong>no difference</strong> to your income tax. Denver, Boulder, Aurora and Colorado Springs charge no city tax, and no county charges one either — a sharp contrast with the county taxes in <a href="/paycheck-calculator/maryland">Maryland</a> and <a href="/paycheck-calculator/indiana">Indiana</a>, or the city tax in <a href="/paycheck-calculator/new-york-city">New York City</a>. Move from Denver to Fort Collins and your state lines do not change by a cent.</p>
 <p>The one exception is small enough to miss: <strong>Denver's occupational privilege tax</strong>. If you work in Denver and earn $500 or more in a month, a flat <strong>$4 a month</strong> comes out of your pay (your employer pays another $4). It is a head tax, not a percentage, so it is not part of this calculator's estimate — but if you see a small flat line on a Denver pay stub, that is almost certainly it. Aurora has a smaller version of the same tax. And do not confuse Denver's <strong>local minimum wage</strong> ($19.29 an hour in 2026) with a tax: it sets your gross pay, it never appears as a deduction.</p>
 <h2>Colorado take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>Colorado examples with both state lines in: the flat 4.40% on federal taxable income plus the 0.44% FAMLI premium, for a single filer paid bi-weekly with no extra deductions:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -428,6 +467,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Minimum wage and overtime.</strong> Colorado's minimum wage is <strong>$15.16 an hour</strong> for 2026 — the state adjusts it every year for inflation, and tipped workers can be paid $3.02 an hour less in cash wages. Denver sets a higher local floor, $19.29 an hour in 2026. On overtime, Colorado's COMPS rules add a <strong>daily rule</strong> on top of the federal one: time and a half after <strong>40 hours in a week</strong> and after <strong>12 hours in a single day</strong> (or 12 hours worked straight) — one of the few daily-overtime states, like California. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
 <p><strong>Paydays and filing.</strong> Colorado's Wage Act requires pay at least <strong>once a month</strong>, no later than 10 days after the pay period closes; most employers pay bi-weekly or semi-monthly on regular paydays. Your Colorado return — Form DR 0104 — is due <strong>April 15</strong>, the same day as the federal return. One habit worth forming: glance at the FAMLI line on your first stub of the year. It should read 0.44% of gross pay; if it reads 0.45%, your payroll is using last year's premium and a word with HR will fix it.</p>
 </div>
+<p>Hourly offer instead of a salary? The <a href="/hourly-to-salary">hourly-to-salary converter</a> annualises it, and this page then applies Colorado tax and the FAMLI premium to the right gross figure.</p>
 <h2>Frequently asked questions about Colorado paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a Colorado paycheck?</summary><p>Four things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Colorado state income tax at a flat 4.40% of your federal taxable income, and the FAMLI premium — 0.44% of your gross wages, up to $184,500 of wages, for Colorado's paid family and medical leave program. No city or county in Colorado charges an income tax. Your own deductions, such as 401(k) contributions, come out on top of those — a 401(k) lowers your federal and Colorado tax, but not FICA and not FAMLI, which is charged on full gross wages.</p></details>
@@ -468,6 +508,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -485,5 +526,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

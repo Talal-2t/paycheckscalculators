@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah" class="active">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -284,6 +322,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Utah Paycheck Calculator</p>
 <h1>Utah Paycheck Calculator</h1>
 <p class="lede">If you are searching for a <strong>utah paycheck calculator</strong> — or <strong>paycheck calculator utah</strong> — Utah is a flat-tax state with one moving part: the rate keeps falling. For 2026 it is <strong>4.45%</strong>, the sixth cut in six years, charged on your pay after the federal standard deduction — and there is <strong>no local income tax</strong> anywhere in the state. One warning before you trust any number: many calculators — and even the Tax Commission's own rates page — still show last year's <strong>4.5%</strong>. This calculator uses the statute's 4.45%, so the estimate below matches what your employer actually withholds.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Utah sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="UT" data-lock-state="true" aria-label="Utah paycheck calculator">
   <div class="calc-grid">
@@ -410,7 +449,7 @@ ul.tight li{margin:.3em 0}
 <p>Ask a Utah worker what city tax they pay and the honest answer is: none, wherever they live. Salt Lake City, Ogden, Provo and St. George all sit under the same single statewide rate on the same statewide base. There is no Utah version of the county layer that splits <a href="/paycheck-calculator/maryland">Maryland</a> and <a href="/paycheck-calculator/indiana">Indiana</a> paychecks by address, and no city tax like <a href="/paycheck-calculator/new-york-city">New York City's</a>. Move house inside Utah and your tax lines do not move with you.</p>
 <p>One Utah rule does surprise newcomers, though it never touches a wage paycheck: Utah <strong>taxes Social Security benefits</strong> — one of a small group of states that still do — softened by a Social Security benefits tax credit that wipes the tax out for many retirees. It is settled on the TC-40 at filing time, not withheld from pay, and it is the mirror image of <a href="/paycheck-calculator/wisconsin">Wisconsin</a>, where Social Security is fully exempt. If you are comparing states for retirement rather than for a job, that difference is worth more than a point of wage tax.</p>
 <h2>Utah take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>Utah's flat 4.45% on pay left after the federal standard deduction — single filer, bi-weekly paychecks, no other reliefs, calculated with the same engine as above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -427,6 +466,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Minimum wage and overtime.</strong> Utah's minimum wage is <strong>$7.25 an hour</strong> — the state follows the federal floor and has not set a higher rate of its own, so Utah's many seasonal and part-time jobs price off that number. On overtime, Utah follows the federal pattern exactly: 1.5× pay after <strong>40 hours in a week</strong>, with no daily overtime rule like Colorado's or California's. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
 <p><strong>Paydays and filing.</strong> Utah's Payment of Wages Act has most employees paid <strong>at least twice a month</strong>, on regular paydays fixed in advance. Your Utah return — Form TC-40 — is due <strong>April 15</strong>, the same day as the federal return. One Utah-only habit worth forming: check your first pay stub after any January. The rate has changed six years running, and a payroll department running last year's tables is the most common reason a Utah paycheck looks a few dollars off.</p>
 </div>
+<p>Utah tech salaries are sometimes quoted against hourly contract rates: the <a href="/salary-to-hourly">salary-to-hourly converter</a> levels that comparison before the flat 4.45% applies.</p>
 <h2>Frequently asked questions about Utah paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of a Utah paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Utah state income tax at a flat 4.45% of your pay after the federal standard deduction. That is the whole list — Utah has no local income tax anywhere in the state, and no disability or paid-leave deduction like California's SDI or Colorado's FAMLI. Your own deductions, such as 401(k) contributions, come out on top of those — and a 401(k) also lowers your Utah tax, because Utah starts from federal adjusted gross income.</p></details>
@@ -440,7 +480,7 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/colorado"><span class="state-badge" aria-hidden="true">CO</span><h3>Colorado Paycheck Calculator</h3><p>Also a flat tax — 4.40% of federal taxable income — but Colorado adds the 0.44% FAMLI premium on top. Compare the two neighbours.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/arizona"><span class="state-badge" aria-hidden="true">AZ</span><h3>Arizona Paycheck Calculator</h3><p>The lightest flat tax in the region: 2.5% after a $16,100 standard deduction. See what the same salary keeps south of the border.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
   <a class="state-card" href="/paycheck-calculator/nevada"><span class="state-badge" aria-hidden="true">NV</span><h3>Nevada Paycheck Calculator</h3><p>No state income tax at all. On $65,000, Nevada take-home pay is $2,092.60 a check — $83.70 more than Utah.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
-  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — Utah follows the federal 40-hour rule.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+  <a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Utah has no daily overtime rule, so 1.5× starts after 40 hours in the week. Here is what extra hours are worth.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 </div>
 
 <h2>Sources</h2>
@@ -466,6 +506,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -483,5 +524,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

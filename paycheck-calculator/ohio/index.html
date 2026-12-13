@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio" class="active">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" class="active" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -269,6 +307,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › Ohio Paycheck Calculator</p>
 <h1>Ohio Paycheck Calculator</h1>
 <p class="lede">Looking for a <strong>paycheck calculator for Ohio</strong>? Ohio paychecks have more layers than most states: federal tax, FICA, Ohio's state tax — new and simpler for 2026 — and, for most Ohio workers, a city tax too. Enter your pay below for a clear 2026 estimate, and add your local tax rate if your city or school district charges one.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Ohio sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="OH" data-lock-state="true" aria-label="Ohio paycheck calculator">
   <div class="calc-grid">
@@ -370,6 +409,21 @@ ul.tight li{margin:.3em 0}
 </section>
 
 <div class="card">
+<h2 style="margin-top:.2em">Ohio paycheck quick facts (2026)</h2>
+<table class="data">
+<tbody>
+<tr><td><strong>State income tax</strong></td><td>Flat 2.75% above $26,050 of taxable income (tax = $332 + 2.75% of the excess); 0% below</td></tr>
+<tr><td><strong>Personal exemption</strong></td><td>$2,400 at $40,000 or less · $2,150 to $80,000 · $1,900 above (gone at $500,000)</td></tr>
+<tr><td><strong>Withholding form</strong></td><td>Ohio Form IT-4 — exemptions claimed there drive per-paycheck withholding</td></tr>
+<tr><td><strong>Municipal income tax</strong></td><td>600+ cities and villages, usually 1% to 2.5% — Columbus and Cleveland 2.5%, Cincinnati 1.8%</td></tr>
+<tr><td><strong>School district tax</strong></td><td>About 210 districts, 0.25% to 2%, based on where you live; separate SD 100 return</td></tr>
+<tr><td><strong>Minimum wage</strong></td><td>$11.00 an hour in 2026 for larger employers; rises with inflation each January</td></tr>
+<tr><td><strong>State return</strong></td><td>Form IT 1040, reconciling IT-4 withholding against the flat-rate tax</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
 <h2 style="margin-top:.2em">Ohio's state income tax changed in 2026 — here is the new math</h2>
 <p>Ohio used to have a ladder of income tax brackets. For 2026, House Bill 96 (the state budget signed in June 2025) replaced them with <strong>one flat rate</strong>. The structure is now genuinely simple: after subtracting your personal exemption, the first <strong>$26,050</strong> of Ohio taxable income is taxed at <strong>0%</strong>, and everything above it is taxed as <strong>$332 plus 2.75%</strong> of the excess over $26,050. The old higher bracket for income over $100,000 is gone.</p>
 <p>The personal exemption depends on your income: <strong>$2,400</strong> if your Ohio income is $40,000 or less, <strong>$2,150</strong> between $40,001 and $80,000, and <strong>$1,900</strong> above $80,000 (exemptions disappear entirely at $500,000 of income). So a single worker earning $75,000 has Ohio taxable income of $72,850, and owes $332 + 2.75% × ($72,850 − $26,050) = <strong>$1,619</strong> for the year — an effective state rate of about 2.2%, even though the headline rate is 2.75%. This calculator uses exactly this official formula. One honest caveat: your employer's per-paycheck Ohio withholding is worked out from separate Department of Taxation percentage-method tables and your Form IT-4 exemptions, so individual checks can differ slightly from this annualized estimate; the difference is settled when you file your Ohio IT 1040.</p>
@@ -377,7 +431,7 @@ ul.tight li{margin:.3em 0}
 </div>
 
 <h2>Ohio take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions, <strong>no local tax included</strong> — calculated with the same engine as the calculator above:</p>
+<p>Ohio examples at the new flat 2.75% state rate, with <strong>no local tax included</strong>: single filer, paid every two weeks, personal exemption only, run through the tool above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Ohio state tax per year</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -396,6 +450,26 @@ ul.tight li{margin:.3em 0}
 <p><strong>Payday basics.</strong> Ohio law (Revised Code 4113.15) requires employers to pay wages at least semi-monthly — wages earned in the first half of a month by the 1st of the next month, and wages from the second half by the 15th. Ohio's minimum wage for 2026 is <strong>$11.00 per hour</strong> for employers with over $405,000 in annual gross receipts (smaller employers follow the federal $7.25), and it rises with inflation every January.</p>
 </div>
 
+<div class="card">
+<h2 style="margin-top:.2em">How Ohio withholding works: Form IT-4</h2>
+<p>Ohio withholding runs off its own certificate, <strong>Form IT-4</strong> (Employee's Withholding Exemption Certificate), filed with your employer rather than with the Ohio Department of Taxation. The exemptions you claim there feed the Department's percentage-method tables, which is why the Ohio line on one stub rarely matches the annual flat-rate math to the cent — the difference is settled on your IT 1040. Claim too many exemptions and you will owe in April; claim none and you lend the state money interest-free until your refund. Two-job households should be careful: each employer withholds as if its paycheck were the only income, so the $26,050 zero band is effectively counted twice and the combined withholding can fall short. The same trap exists federally, and our guide to <a href="/blog/why-is-my-paycheck-different-every-month">why a paycheck changes from month to month</a> covers the related surprises.</p>
+<p>Where you live can matter as much as where you work. Municipal tax usually follows the job, but your home city may tax you too, often giving a partial credit for tax paid to the work city — the credit percentage is set by your home city, so two neighbours with identical salaries can owe different totals. School district tax follows your home address only, is often not fully withheld, and is reconciled on the SD 100. If you live in Indiana, Kentucky, Michigan, Pennsylvania or West Virginia and work in Ohio, reciprocity generally exempts you from Ohio state tax (you file an exemption form with your employer and pay your home state instead) — but city tax where you work can still apply. Check both addresses in The Finder on tax.ohio.gov before trusting any single "Ohio rate".</p>
+</div>
+
+<h2>What local tax does to a $75,000 Ohio paycheck</h2>
+<p>The state tax on $75,000 is $1,619 a year for a single filer. Local tax is where Ohio paychecks really diverge — same salary, same state tax, four different local situations, calculated with the calculator above:</p>
+<table class="data">
+<caption>$75,000 salary, single filer: local tax scenarios (2026)</caption>
+<thead><tr><th>Local situation</th><th>Local rate</th><th>Local tax per year</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>No city or school district tax</td><td>0%</td><td>$0</td><td>$2,306.67</td><td><strong>$59,973.50</strong></td></tr>
+<tr><td>Cincinnati (city only)</td><td>1.8%</td><td>$1,350.00</td><td>$2,254.75</td><td><strong>$58,623.50</strong></td></tr>
+<tr><td>Columbus or Cleveland (city only)</td><td>2.5%</td><td>$1,875.00</td><td>$2,234.56</td><td><strong>$58,098.50</strong></td></tr>
+<tr><td>2.5% city + 1% school district</td><td>3.5%</td><td>$2,625.00</td><td>$2,205.71</td><td><strong>$57,348.50</strong></td></tr>
+</tbody>
+</table>
+<p>That is a $2,625-a-year swing on address alone — bigger than the entire state tax. It also means Ohio compares better with its neighbours than the headline suggests: at $75,000, state tax alone leaves $59,973.50 in Ohio against about $59,085 in Kentucky, $58,656 in Michigan and $57,915 in Indiana (before those states' local taxes), while Pennsylvania's flat 3.07% leaves about $59,238 before its local earned income tax. Add a 2.5% Columbus city tax, though, and Ohio drops behind all of them. Enter your combined local rate in the calculator to see your own row, convert an hourly offer with the <a href="/hourly-to-salary">hourly-to-salary converter</a> first if needed, and use the <a href="/salary-to-hourly/60000-a-year">$60,000-a-year hourly breakdown</a> to sanity-check a salary against an hourly alternative.</p>
+
 <h2>Frequently asked questions about Ohio paychecks</h2>
 <div class="faq">
 <details><summary>What is Ohio's income tax rate in 2026?</summary><p>For 2026, Ohio replaced its graduated brackets with a single flat rate under House Bill 96. The first $26,050 of Ohio taxable income (after your personal exemption) is taxed at 0%. Above that, the tax is $332 plus 2.75% of the amount over $26,050. There is no longer a higher bracket for income over $100,000.</p></details>
@@ -409,18 +483,18 @@ ul.tight li{margin:.3em 0}
 <div class="state-cards">
   <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>See what your salary would take home with no state income tax at all.</p></a>
   <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida also has no state income tax — compare it with Ohio's layered system.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare with Illinois' flat 4.95% state tax and $2,925 personal exemption allowance.</p></a>
-  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Georgia's flat 4.99% state tax with a $15,000 standard deduction ($30,000 joint) — see your Georgia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania's flat 3.07% state tax, the 0.07% employee UC deduction and a local EIT that depends on your address — see your Pennsylvania take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York's nine 2026 brackets (3.9% to 10.9%) with this year's rate cut, the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2×, per week, paycheck and year.</p></a>
-  <a class="state-card" href="/"><h3>All Paycheck Calculators</h3><p>Back to the main paycheck calculator hub, with guides on how US paycheck taxes work.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Swap Ohio's flat 2.75% plus city tax for California's nine brackets (1%–12.3%) and the uncapped 1.3% SDI premium, and watch the gap open.</p></a>
+  <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Swap Ohio's flat 2.75% plus city tax for Illinois: one 4.95% rate, no standard deduction, just a $2,925 personal exemption allowance.</p></a>
+  <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>See the same pay under Georgia rules: one 4.99% rate, a $15,000 deduction, and no local income tax, instead of Ohio's flat 2.75% plus city tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania charges a flat 3.07% state tax, a 0.07% employee UC deduction and a local EIT set by your address — a different stack from Ohio's flat 2.75% plus city tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York layers nine brackets (3.9% to 10.9%, cut again for 2026), a possible city tax or Yonkers surcharge, and 0.432% Paid Family Leave — far from Ohio's flat 2.75% plus city tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Compare Ohio's flat 2.75% plus city tax with Washington: no state income tax, yet two employee premiums — WA Cares at 0.58% and Paid Leave — on every stub.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Arizona taxes wages at a flat 2.5% after sheltering $16,100 — a lighter touch than Ohio's flat 2.75% plus city tax for most salaries.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Virginia's top rate is 5.75%, but the $8,750 deduction and $930 exemption come off first — see the gap versus Ohio's flat 2.75% plus city tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>From Ohio's flat 2.75% plus city tax to North Carolina's single 3.99% rate — $12,750 sheltered first, and no local tax anywhere in the state.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Swap Ohio's flat 2.75% plus city tax for New Jersey's two rate tables (1.4% to 10.75%), a $1,000 exemption and three small payroll deductions most calculators miss.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Ohio follows the federal overtime rule: 1.5× after 40 hours a week. See what extra hours add before state and city tax.</p></a>
+  <a class="state-card" href="/"><h3>All Paycheck Calculators</h3><p>Back to the hub: all state calculators in one place, with guides explaining each tax line on a stub.</p></a>
 </div>
 
 <h2>Sources</h2>
@@ -446,6 +520,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -463,5 +538,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

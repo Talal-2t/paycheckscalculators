@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -257,17 +265,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon" class="active">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -284,6 +322,7 @@ ul.tight li{margin:.3em 0}
 <p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › Oregon Paycheck Calculator</p>
 <h1>Oregon Paycheck Calculator</h1>
 <p class="lede">If you are searching for an <strong>oregon paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator oregon</strong> — you need one that handles Oregon properly: four brackets from <strong>4.75% to 9.9%</strong>, a small standard deduction, Oregon's unusual <strong>federal tax subtraction</strong>, plus the two extra payroll lines (the 0.1% statewide transit tax and Paid Leave Oregon) that most calculators miss. Enter your pay below and see your real 2026 take-home pay.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Oregon sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="OR" data-lock-state="true" aria-label="Oregon paycheck calculator">
   <div class="calc-grid">
@@ -407,7 +446,7 @@ ul.tight li{margin:.3em 0}
 <h2>Two more lines on every Oregon paycheck</h2>
 <p>An Oregon pay stub carries two state charges that are not income tax at all. The first is the <strong>statewide transit tax</strong>: one-tenth of 1% — <strong>0.1%, or $1 per $1,000 of wages</strong> — withheld from every Oregon paycheck since July 2018 to fund public transit (ORS 320.550). It has no wage cap and no exemption: on $65,000 it takes $65 a year, $2.50 a paycheck, and it keeps going long after Social Security stops. Do not confuse it with the TriMet payroll tax around Portland (0.8237% for 2026) or the Lane Transit tax around Eugene — those are paid by <strong>employers</strong> and never come out of your wages. The second line is <strong>Paid Leave Oregon</strong>, the state's paid family and medical leave program. The total contribution for 2026 is 1% of wages up to the $184,500 Social Security cap; the <strong>employee share is 60% of it — an effective 0.6%</strong> — while employers with 25 or more workers pay the other 40%. On $65,000 that is $390 a year, $15.00 a paycheck. An employer is allowed to pay some or all of the employee share as a perk; this calculator shows the standard case, where it is withheld from your pay, and labels both lines separately in the breakdown above so you can match them against your stub.</p>
 <h2>Oregon take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>Oregon examples with the transit tax and Paid Leave lines included alongside the state brackets: single filer, paid every two weeks, standard deduction only, from the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -425,6 +464,7 @@ ul.tight li{margin:.3em 0}
 <p><strong>Paydays and filing.</strong> Oregon law requires regular paydays no more than 35 days apart, and its final-paycheck rules are among the strictest in the country: if you are fired, your last check is due by the end of the next business day; if you quit with at least 48 hours' notice, it is due on your last day. Most Oregon workers are paid every two weeks or twice a month. Your Oregon return — Form OR-40 — is due <strong>April 15</strong>, the same day as the federal return (April 15, 2027 for tax year 2026). Because Oregon starts from federal income and then applies its own subtraction, deduction and credit, your federal standard deduction never appears on the Oregon return itself. If a number on your pay stub ever looks off, check it against this calculator — and remember that your stub shows OR-W-4 withholding, which is built from allowances and federal <em>withholding</em>, so it will rarely match the annual liability to the cent.</p>
 <p><strong>One more Oregon-only detail.</strong> Oregon is one of only five states with <strong>no sales tax at all</strong> — not at the state level, and not in Portland or any other city. That is the trade behind the paycheck on this page: Oregon collects from wages what other states split between wages and shopping. It is also why comparing an Oregon offer with a Washington one takes two calculations, not one — Washington's paycheck is bigger, but its sales tax (6.5% state, often 9–10% with local taxes) takes a cut of everything you spend. The paycheck is only half of either state's tax story.</p>
 </div>
+<p>Oregon wages are often hourly in healthcare and retail. Annualise yours with the <a href="/hourly-to-salary">hourly-to-salary converter</a>, then check the transit and Paid Leave lines here; our guide to <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax comes out of a paycheck</a> covers the rest of the stub.</p>
 <h2>Frequently asked questions about Oregon paychecks</h2>
 <div class="faq">
 <details><summary>What taxes are taken out of an Oregon paycheck?</summary><p>Five things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), Oregon state income tax at four rates from 4.75% to 9.9%, the Oregon statewide transit tax of 0.1% of wages, and the Paid Leave Oregon employee contribution of 0.6% of wages (on wages up to $184,500). No city or county income tax is withheld from Oregon wages — the TriMet and Lane Transit payroll taxes around Portland and Eugene are paid by employers, not taken out of your pay. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those.</p></details>
@@ -466,6 +506,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -483,5 +524,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

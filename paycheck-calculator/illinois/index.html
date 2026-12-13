@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -206,12 +214,12 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "What taxes are taken out of an Illinois paycheck?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Illinois state income tax at a flat 4.95% of your pay after the personal exemption allowance ($2,925 per exemption in 2026). There is no local income tax and no SDI-style deduction in Illinois. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those." }
+      "acceptedAnswer": { "@type": "Answer", "text": "An Illinois stub has three tax lines: federal income tax set by your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Illinois income tax at a flat 4.95% on pay above your exemption allowance — $2,925 per exemption in 2026. Chicago and Cook County add no wage tax, and there is no disability premium. Extra lines are your own elections, such as a 401(k) or health premiums." }
     },
     {
       "@type": "Question",
       "name": "What is the Illinois state income tax rate for 2026?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A flat 4.95% for everyone, on every dollar of taxable income. The Illinois constitution requires a single, non-graduated rate, so there are no brackets and no standard deduction. The rate has been 4.95% since July 1, 2017. After one $2,925 exemption, a single worker on $65,000 pays $3,072.71 a year — an effective rate of about 4.7% of gross pay." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Illinois charges 4.95% on taxable income, the same rate for every worker, because the state constitution forbids graduated brackets. There is no standard deduction, and the rate has stood at 4.95% since July 1, 2017. With one $2,925 exemption, a single worker on $65,000 pays $3,072.71 a year — about 4.7% of gross pay." }
     },
     {
       "@type": "Question",
@@ -221,12 +229,12 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "Does Chicago or Cook County take a local income tax out of paychecks?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. No city or county in Illinois levies an income tax on wages — unlike Ohio, where most workers also pay a city tax. Chicago and suburban Cook County do set higher minimum wages ($17.05 and $15.40 an hour from July 1, 2026), but the only state-level line on an Illinois pay stub is the 4.95% Illinois income tax." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Neither Chicago nor Cook County can tax your wages — Illinois simply has no local income tax, unlike Ohio where a city tax is normal. Chicago and suburban Cook County do set higher minimum wages ($17.05 and $15.40 an hour from July 1, 2026), but the only state line on your stub is Illinois income tax at 4.95%." }
     },
     {
       "@type": "Question",
       "name": "Why is an Illinois paycheck smaller than a Texas paycheck?",
-      "acceptedAnswer": { "@type": "Answer", "text": "One line: the Illinois income tax. On a $65,000 salary, a single Illinois worker takes home about $51,335 a year in 2026, versus about $54,408 in Texas — a difference of $3,073, which is exactly the Illinois tax after the exemption. Federal tax and FICA are identical in both states." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The Illinois tax line is the whole gap. At $65,000 a single filer keeps about $51,335 a year in Illinois and about $54,408 in Texas in 2026; the $3,073 difference is the Illinois tax after the $2,925 exemption. Federal tax and FICA match in both states." }
     }
   ]
 }
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois" class="active">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" class="active" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -268,7 +306,8 @@ ul.tight li{margin:.3em 0}
 <main><div class="wrap">
 <p class="small"><a href="/">Home</a> › Illinois Paycheck Calculator</p>
 <h1>Illinois Paycheck Calculator</h1>
-<p class="lede">If you are searching for an <strong>illinois paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator illinois</strong> — you need one that handles Illinois' unusual state tax: a single <strong>flat rate of 4.95%</strong>, with no brackets and no standard deduction, softened only by a <strong>personal exemption allowance of $2,925</strong> for 2026. Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and Illinois tax.</p>
+<p class="lede">Illinois taxes pay in a way no other big state does, and an <strong>illinois paycheck calculator</strong> has to respect it: one flat rate of <strong>4.95%</strong>, no brackets, no standard deduction — just a $2,925 personal exemption allowance for 2026. Type your pay below (this is the page <strong>paycheck calculator illinois</strong> searches are looking for) and see your 2026 take-home pay after federal tax, FICA and Illinois tax.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Illinois sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="IL" data-lock-state="true" aria-label="Illinois paycheck calculator">
   <div class="calc-grid">
@@ -371,13 +410,13 @@ ul.tight li{margin:.3em 0}
 
 <div class="card">
 <h2 style="margin-top:.2em">One flat rate — and one allowance — decide your Illinois tax</h2>
-<p>Illinois is the simplest big state in the country to calculate, because its constitution demands it: Article IX of the Illinois constitution requires a single, non-graduated rate, so Springfield cannot create brackets even if it wants to. Every Illinois worker pays the same <strong>flat 4.95%</strong> — a rate in place since July 1, 2017, when it rose from 3.75% — on every dollar of taxable wages, whether they earn $30,000 or $300,000. There is <strong>no standard deduction</strong> and there are no brackets to climb. Compare that with California's nine brackets running from 1% to 12.3%, or with Texas, which takes nothing at all: Illinois sits in the middle — one moderate rate, applied almost from the first dollar.</p>
-<p>Almost — because of the one relief Illinois does give: the <strong>personal exemption allowance</strong>. Instead of a standard deduction, Illinois shelters the first <strong>$2,925 of wages per exemption</strong> in 2026 (up from $2,850 in 2025; the amount is adjusted most years). Each exemption is worth $2,925 × 4.95% = <strong>$144.79 a year</strong> of tax saved, about $5.57 per bi-weekly paycheck. On a $65,000 salary, a single filer is taxed on $65,000 − $2,925 = $62,075, and owes <strong>$3,072.71 a year</strong> of Illinois tax — $118.18 per bi-weekly paycheck, an effective rate of about 4.7% of gross pay. That $3,072.71 is also the <em>entire</em> difference between an Illinois paycheck and a Texas paycheck at the same salary, because federal tax and FICA are identical in both states.</p>
-<p>Two quirks are worth knowing. First, the exemption has a cliff, not a phase-out: if your federal adjusted gross income passes <strong>$250,000</strong> ($500,000 on a joint return), the exemption is <strong>not allowed at all</strong> — this calculator applies that rule. Second, Illinois has <strong>no local income tax anywhere in the state</strong>: unlike Ohio, where most workers also pay a city or school-district tax, and unlike New York City, no Illinois city or county — not Chicago, not Cook County — takes an income tax out of wages. And there is no SDI-style payroll deduction like California's 1.3%. On an Illinois pay stub, the state layer is exactly one line: Illinois income tax.</p>
+<p>Springfield could not create tax brackets even if it wanted to: Article IX of the Illinois constitution requires a single, non-graduated rate. So a Chicago teacher and a downstate plant manager both pay <strong>4.95%</strong> — the rate since July 1, 2017, when it rose from 3.75% — on taxable wages, with no standard deduction to hide behind. Compare California's nine brackets running from 1% to 12.3%, or Texas taking nothing at all: Illinois sits between them, applying one moderate rate almost from the first dollar.</p>
+<p>Almost — the one shelter Illinois allows is the <strong>personal exemption allowance</strong>: $2,925 of wages per exemption in 2026, up from $2,850 in 2025 and adjusted most years. Each exemption saves $2,925 × 4.95% = $144.79 a year, about $5.57 per bi-weekly paycheck. At $65,000 a single filer is taxed on $65,000 − $2,925 = $62,075 and owes <strong>$3,072.71 a year</strong> — $118.18 per paycheck, roughly 4.7% of gross pay. That $3,072.71 is also the full distance between an Illinois paycheck and a Texas one at the same salary, because federal tax and FICA are identical in both states.</p>
+<p>Two Illinois quirks deserve attention. The exemption ends at a cliff rather than fading out: once federal adjusted gross income passes <strong>$250,000</strong> ($500,000 on a joint return) the exemption is not allowed at all, and this calculator applies that rule. And neither Chicago nor Cook County can touch your wages — Illinois has no local income tax anywhere, unlike Ohio's city taxes or New York City's resident tax — nor is there a disability premium like California's 1.3% SDI. Your stub shows one state line: Illinois income tax.</p>
 </div>
 
 <h2>How Illinois withholding works: Form IL-W-4</h2>
-<p>Illinois does not use your federal W-4 for state tax. You file a separate form, the <strong>IL-W-4</strong> (Employee's Illinois Withholding Allowance Certificate), and your employer runs the formula in the Department of Revenue's Booklet IL-700-T: subtract your allowances from your wages, then withhold 4.95% of what is left. If you never hand in an IL-W-4, your employer must withhold as if you claimed <strong>zero allowances</strong> — a common reason a first Illinois paycheck looks smaller than expected.</p>
+<p>Illinois withholding has its own certificate, the <strong>IL-W-4</strong> (Employee's Illinois Withholding Allowance Certificate), separate from the federal W-4. Your employer follows the formula in the Department of Revenue's Booklet IL-700-T: allowances come off your wages first, then 4.95% is withheld from the rest. Hand in no IL-W-4 and withholding assumes zero allowances, a common reason a first Illinois paycheck looks light.</p>
 <table class="data">
 <caption>Illinois withholding at a glance (2026)</caption>
 <thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
@@ -389,10 +428,10 @@ ul.tight li{margin:.3em 0}
 <tr><td>Local wage income tax</td><td>None anywhere in Illinois</td></tr>
 </tbody>
 </table>
-<p>Line 1 of the IL-W-4 holds your basic allowances: one for yourself, one for a spouse on a joint return, and one for each dependent. Line 2 holds additional allowances — one each for you or your spouse being 65 or older or legally blind, plus allowances generated by large expected deductions — worth $1,000 of sheltered wages each. This estimator keeps things simple and consistent with our Ohio and California pages: it counts <strong>one exemption for single and head-of-household filers and two for married filing jointly</strong>, at $2,925 each. Dependent allowances and Line 2 allowances are not modelled, so if you claim several allowances on your IL-W-4, your real per-check withholding will be a little lower than this estimate — the difference is $144.79 a year for each extra Line 1 allowance.</p>
+<p>Line 1 of the IL-W-4 carries the basic allowances — one for yourself, one for a spouse on a joint return, one per dependent. Line 2 covers extra allowances for being 65 or older, legal blindness, or large expected deductions, each sheltering $1,000 of wages. This estimate counts one exemption for single and head-of-household filers and two for married filing jointly, at $2,925 each; dependent and Line 2 allowances are not modelled, so claiming several allowances on your IL-W-4 makes real withholding a little lower than shown here — $144.79 a year for each extra Line 1 allowance. Wondering how the federal lines compare? Our guide to <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax comes out of a paycheck</a> breaks down the whole stub.</p>
 
 <h2>Illinois take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>Illinois examples with the $2,925 exemption as the only shelter: single filer, bi-weekly pay, no other allowances, run through the same engine as above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -401,38 +440,38 @@ ul.tight li{margin:.3em 0}
 <tr><td>$100,000</td><td>$3,846.15</td><td>$985.59</td><td><strong>$2,860.57</strong></td><td>$74,374.79</td></tr>
 </tbody>
 </table>
-<p class="small">"Total tax" is federal income tax + Social Security + Medicare + Illinois income tax. On $65,000, the Illinois-only part is $118.18 per paycheck ($3,072.71 a year) — and, as the examples show, the flat rate means that share barely moves as pay rises: Illinois takes 4.6% of gross at $40,000 and 4.8% at $100,000.</p>
+<p class="small">"Total tax" here means federal income tax, Social Security, Medicare and Illinois income tax combined. At $65,000 the Illinois part is $118.18 per paycheck ($3,072.71 a year), and with almost no shelter the share barely moves: about 4.6% of gross at $40,000 and 4.8% at $100,000. Paid hourly instead? The <a href="/hourly-to-salary">hourly-to-salary converter</a> turns a wage into the annual figure this page expects.</p>
 
 <div class="card">
 <h2 style="margin-top:.2em">How pay works in Illinois</h2>
-<p><strong>Minimum wage and overtime.</strong> The Illinois minimum wage is <strong>$15.00 per hour</strong> in 2026, where it has stood since January 1, 2025 (the tipped cash wage is $9.00). Two local exceptions pay more: <strong>Chicago is $17.05 per hour</strong> from July 1, 2026 for employers with four or more employees, and suburban <strong>Cook County is $15.40</strong> — but remember, those ordinances raise your wage, not your tax; neither city nor county touches your paycheck with an income tax. On overtime, Illinois simply follows the federal rule: 1.5× pay after <strong>40 hours in a week</strong>, with no daily overtime — very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Minimum wage and overtime.</strong> The Illinois minimum wage is <strong>$15.00 per hour</strong> in 2026, where it has stood since January 1, 2025 (the tipped cash wage is $9.00). Two local exceptions pay more: Chicago is $17.05 per hour from July 1, 2026 for employers with four or more employees, and suburban Cook County is $15.40 — but remember, those ordinances raise your wage, not your tax; neither city nor county touches your paycheck with an income tax. Overtime in Illinois follows the federal pattern — time-and-a-half after 40 hours in a week, nothing extra for a long day, unlike California's daily rules. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
 <p><strong>Two withholding forms — and one deduction that is not a tax.</strong> Starting a job in Illinois means the federal Form W-4 <em>and</em> the IL-W-4 described above. You may also see a deduction for <strong>Illinois Secure Choice</strong>: employers with five or more employees that do not offer a retirement plan must auto-enroll workers in this state-run Roth IRA program (the default contribution is 5% of pay, and you can opt out or change it). It comes out of your check like a 401(k) contribution, but it is your own retirement saving, not a tax — and because it is a Roth IRA it is taken from after-tax pay. This calculator's pre-tax field models traditional 401(k)-style deductions instead.</p>
 <p><strong>Paydays and pay stubs.</strong> Under the Illinois Wage Payment and Collection Act, most employees must be paid at least <strong>semi-monthly</strong> (twice a month), and if you leave a job your final pay is due no later than the next regular payday. Employers must give you an itemized statement of deductions with each payment — worth checking against this calculator if a number ever looks off. Separately, the Paid Leave for All Workers Act guarantees most Illinois workers at least 40 hours of paid leave a year; that is a benefit, not a deduction, so it never shows up as a line on your stub.</p>
 </div>
 
 <h2>Frequently asked questions about Illinois paychecks</h2>
 <div class="faq">
-<details><summary>What taxes are taken out of an Illinois paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Illinois state income tax at a flat 4.95% of your pay after the personal exemption allowance ($2,925 per exemption in 2026). There is no local income tax and no SDI-style deduction in Illinois. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those.</p></details>
-<details><summary>What is the Illinois state income tax rate for 2026?</summary><p>A flat 4.95% for everyone, on every dollar of taxable income. The Illinois constitution requires a single, non-graduated rate, so there are no brackets and no standard deduction. The rate has been 4.95% since July 1, 2017. After one $2,925 exemption, a single worker on $65,000 pays $3,072.71 a year — an effective rate of about 4.7% of gross pay.</p></details>
+<details><summary>What taxes are taken out of an Illinois paycheck?</summary><p>An Illinois stub has three tax lines: federal income tax set by your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Illinois income tax at a flat 4.95% on pay above your exemption allowance — $2,925 per exemption in 2026. Chicago and Cook County add no wage tax, and there is no disability premium. Extra lines are your own elections, such as a 401(k) or health premiums.</p></details>
+<details><summary>What is the Illinois state income tax rate for 2026?</summary><p>Illinois charges 4.95% on taxable income, the same rate for every worker, because the state constitution forbids graduated brackets. There is no standard deduction, and the rate has stood at 4.95% since July 1, 2017. With one $2,925 exemption, a single worker on $65,000 pays $3,072.71 a year — about 4.7% of gross pay.</p></details>
 <details><summary>What is the Illinois personal exemption allowance?</summary><p>It is the amount of wages Illinois leaves untaxed instead of a standard deduction: $2,925 per exemption for 2026 (up from $2,850 in 2025). You claim exemptions as allowances on Form IL-W-4 — one for yourself, one for a spouse on a joint return, and one for each dependent; extra allowances on Line 2 (age 65 or older, blindness, large deductions) shelter $1,000 each. The exemption is not allowed at all if your federal adjusted gross income is over $250,000, or $500,000 on a joint return.</p></details>
-<details><summary>Does Chicago or Cook County take a local income tax out of paychecks?</summary><p>No. No city or county in Illinois levies an income tax on wages — unlike Ohio, where most workers also pay a city tax. Chicago and suburban Cook County do set higher minimum wages ($17.05 and $15.40 an hour from July 1, 2026), but the only state-level line on an Illinois pay stub is the 4.95% Illinois income tax.</p></details>
-<details><summary>Why is an Illinois paycheck smaller than a Texas paycheck?</summary><p>One line: the Illinois income tax. On a $65,000 salary, a single Illinois worker takes home about $51,335 a year in 2026, versus about $54,408 in Texas — a difference of $3,073, which is exactly the Illinois tax after the exemption. Federal tax and FICA are identical in both states.</p></details>
+<details><summary>Does Chicago or Cook County take a local income tax out of paychecks?</summary><p>Neither Chicago nor Cook County can tax your wages — Illinois simply has no local income tax, unlike Ohio where a city tax is normal. Chicago and suburban Cook County do set higher minimum wages ($17.05 and $15.40 an hour from July 1, 2026), but the only state line on your stub is Illinois income tax at 4.95%.</p></details>
+<details><summary>Why is an Illinois paycheck smaller than a Texas paycheck?</summary><p>The Illinois tax line is the whole gap. At $65,000 a single filer keeps about $51,335 a year in Illinois and about $54,408 in Texas in 2026; the $3,073 difference is the Illinois tax after the $2,925 exemption. Federal tax and FICA match in both states.</p></details>
 </div>
 
 <h2>Other calculators</h2>
 <div class="state-cards">
-  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — see how much bigger the same salary's paycheck is in Texas.</p></a>
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>Move the same job to Texas and the state tax disappears entirely — check the difference against Illinois' flat 4.95%.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare Illinois' flat rate with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
   <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with an Illinois one.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare Illinois' single flat rate with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — Illinois follows the federal 40-hour rule.</p></a>
-  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania's flat 3.07% state tax, the 0.07% employee UC deduction and a local EIT that depends on your address — see your Pennsylvania take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>New York's nine 2026 brackets (3.9% to 10.9%) with this year's rate cut, the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>One flat rate: Arizona taxes wages at 2.5% after a $16,100 standard deduction. See your Arizona take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction &mdash; and no local income tax. See your Virginia take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction &mdash; and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Illinois charges one flat 4.95%; California charges up to 12.3% across nine brackets, plus the 1.3% SDI line.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Illinois overtime starts after 40 hours in a week at 1.5×, with no daily rule — price a longer week here.</p></a>
+  <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Pennsylvania has no standard deduction — 3.07% on nearly every dollar, plus UC and local EIT. See it against Illinois' flat 4.95%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>See the same salary under New York's nine 2026 brackets (3.9%–10.9%) with the city or Yonkers add-on and the 0.432% PFL deduction, instead of Illinois' flat 4.95%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Compare Illinois' flat 4.95% with Washington: no state income tax, yet two employee premiums — WA Cares at 0.58% and Paid Leave — on every stub.</p></a>
+  <a class="state-card" href="/paycheck-calculator/arizona"><h3>Arizona Paycheck Calculator</h3><p>Arizona pairs one flat 2.5% rate with a large $16,100 standard deduction — see how that compares with Illinois' flat 4.95%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Virginia climbs four brackets from 2% to 5.75% after an $8,750 deduction, with no local tax — different again from Illinois' flat 4.95%.</p></a>
+  <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>North Carolina keeps it simple next to Illinois' flat 4.95%: one flat 3.99% rate after a $12,750 standard deduction, and no local income tax.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>New Jersey is the opposite of Illinois' flat 4.95%: two tables from 1.4% to 10.75%, a $1,000 personal exemption, and UI, TDI and family-leave deductions on top.</p></a>
 </div>
 
 <h2>Sources</h2>
@@ -458,6 +497,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -475,5 +515,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>

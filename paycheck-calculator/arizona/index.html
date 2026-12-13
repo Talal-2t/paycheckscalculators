@@ -162,14 +162,22 @@ ul.tight li{margin:.3em 0}
 .main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
 .main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
 .main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
-.main-nav .nav-drop-menu.menu-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;width:312px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search{display:block;padding:2px 2px 6px}
+.state-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}
+.state-list a:not([data-default]){display:none}
+.state-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
   .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
   .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{grid-template-columns:1fr;width:224px;max-height:70vh;overflow-y:auto}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
@@ -206,12 +214,12 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "What taxes are taken out of an Arizona paycheck?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Arizona state income tax at a flat 2.5% of your pay after the Arizona standard deduction ($16,100 single / married filing separately, $32,200 married filing jointly, $24,150 head of household in 2026). There is no local income tax and no SDI-style or paid-leave deduction in Arizona. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your Arizona tax, because Arizona starts from federal adjusted gross income." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Expect three tax lines. Federal income tax comes first, set by your Form W-4. FICA comes second: 6.2% for Social Security on wages up to $184,500 in 2026, plus 1.45% for Medicare. The Arizona line is third — a flat 2.5% charged only on pay above the state standard deduction ($16,100 single or married filing separately, $32,200 married filing jointly, $24,150 head of household for 2026). No Arizona city or county adds a wage tax, and there is no disability or paid-leave premium. Anything else on the stub is your own election, such as a 401(k) or health premiums — and a traditional 401(k) also lowers the Arizona line, because Arizona starts from federal adjusted gross income." }
     },
     {
       "@type": "Question",
       "name": "What is the Arizona state income tax rate for 2026?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A flat 2.5% for everyone, on every dollar of taxable income. Arizona replaced its old graduated brackets (which had topped out at 4.5%) with the single 2.5% rate from tax year 2023. After the $16,100 standard deduction, a single worker on $65,000 pays $1,222.50 a year — an effective rate of about 1.9% of gross pay." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Since tax year 2023 Arizona has charged one rate: 2.5% of taxable income, whoever you are and however much you earn. The old graduated brackets, which topped out at 4.5%, are gone. Because the first $16,100 is sheltered for a single filer, a $65,000 salary produces $1,222.50 of Arizona tax a year — about 1.9% of gross pay, well under the headline rate." }
     },
     {
       "@type": "Question",
@@ -221,12 +229,12 @@ ul.tight li{margin:.3em 0}
     {
       "@type": "Question",
       "name": "Does Phoenix, Tucson or any Arizona city take a local income tax out of paychecks?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. No city or county in Arizona levies an income tax on wages — unlike Ohio, where most workers also pay a city tax. Phoenix and Tucson can set a higher local minimum wage (Tucson pays $15.45 an hour in 2026, Flagstaff $18.35), but they cannot tax your wages. The only state-level line on an Arizona pay stub is the 2.5% Arizona income tax." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No Arizona city or county can tax wages. That is a real difference from Ohio, where most workers pay a city income tax on top of the state one. Phoenix, Tucson and Flagstaff can raise the local minimum wage — Tucson is $15.45 an hour in 2026 and Flagstaff $18.35 — but your stub still carries just one state line: Arizona income tax at 2.5%." }
     },
     {
       "@type": "Question",
       "name": "Why is an Arizona paycheck smaller than a Texas paycheck?",
-      "acceptedAnswer": { "@type": "Answer", "text": "One line: the Arizona income tax. On a $65,000 salary, a single Arizona worker takes home about $53,185 a year in 2026, versus about $54,408 in Texas — a difference of $1,222.50, which is exactly the Arizona tax after the standard deduction. Federal tax and FICA are identical in both states." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The Arizona tax line is the whole gap. At $65,000 a single filer keeps about $53,185 a year in Arizona and about $54,408 in Texas in 2026; the $1,222.50 difference is precisely the Arizona tax left after the $16,100 standard deduction. Federal withholding and FICA are the same in both states." }
     }
   ]
 }
@@ -242,17 +250,47 @@ ul.tight li{margin:.3em 0}
 <a href="/paycheck-calculator/texas">Texas</a>
 <a href="/paycheck-calculator/california">California</a>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
-<a href="/paycheck-calculator/ohio">Ohio</a>
-<a href="/paycheck-calculator/florida">Florida</a>
-<a href="/paycheck-calculator/illinois">Illinois</a>
-<a href="/paycheck-calculator/georgia">Georgia</a>
-<a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>
-<a href="/paycheck-calculator/new-york">New York</a>
-<a href="/paycheck-calculator/washington">Washington</a>
-<a href="/paycheck-calculator/arizona" class="active">Arizona</a>
-<a href="/paycheck-calculator/virginia">Virginia</a>
-<a href="/paycheck-calculator/north-carolina">North Carolina</a>
-<a href="/paycheck-calculator/new-jersey">New Jersey</a>
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" class="active" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
 </span></span>
 <span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu">
 <a href="/">Paycheck Calculator</a>
@@ -268,7 +306,8 @@ ul.tight li{margin:.3em 0}
 <main><div class="wrap">
 <p class="small"><a href="/">Home</a> › Arizona Paycheck Calculator</p>
 <h1>Arizona Paycheck Calculator</h1>
-<p class="lede">If you are searching for an <strong>arizona paycheck calculator</strong> — or typing it the other way round, <strong>paycheck calculator arizona</strong> — you need one that handles Arizona's flat tax: a single rate of <strong>2.5%</strong> on taxable pay, after a <strong>standard deduction of $16,100</strong> for single filers ($32,200 married filing jointly). Enter your pay below and see your real 2026 take-home pay after federal tax, FICA and Arizona tax.</p>
+<p class="lede">An <strong>arizona paycheck calculator</strong> has one job the national tools often fumble: Arizona's flat 2.5% state tax, charged only on pay above a $16,100 standard deduction for single filers ($32,200 married filing jointly). Put your salary or hourly wage in below — whether you searched <strong>paycheck calculator arizona</strong> or the other way round — and see your 2026 take-home pay after federal tax, FICA and the Arizona line.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and Arizona sources.</p>
 
 <section class="calculator" id="paycheck-calculator" data-state="AZ" data-lock-state="true" aria-label="Arizona paycheck calculator">
   <div class="calc-grid">
@@ -371,12 +410,12 @@ ul.tight li{margin:.3em 0}
 
 <div class="card">
 <h2 style="margin-top:.2em">One flat rate for everyone — and a large standard deduction</h2>
-<p>Arizona is one of the simplest states in the country to work out, because in 2023 it threw out its old system of several tax brackets — which had topped out at 4.5% — and replaced it with a single <strong>flat rate of 2.5%</strong>. The same rate applies to every worker, on every dollar of taxable wages, whether they earn $30,000 or $300,000. It is one of the lowest flat rates in the country. And the rate is only half the story: before it applies, you subtract Arizona's <strong>standard deduction</strong> — <strong>$16,100</strong> for single filers (and married people filing separately), <strong>$32,200</strong> for married couples filing jointly, and <strong>$24,150</strong> for heads of household in 2026. Arizona sets that deduction by law (A.R.S. 43-1041) and raises it each year in the same way as the federal deduction, so it matches the federal amounts for 2026. Compare that with Illinois' flat 4.95% with only a $2,925 exemption, or Georgia's flat 4.99% with a $15,000 deduction: Arizona pairs the lowest flat rate with a genuinely large deduction, so lower earners keep a bigger share than the headline rate suggests.</p>
-<p>On a $65,000 salary, a single filer is taxed on $65,000 − $16,100 = $48,900, and owes <strong>$1,222.50 a year</strong> of Arizona tax — $47.02 per bi-weekly paycheck, an effective rate of about 1.9% of gross pay. That $1,222.50 is also the <em>entire</em> difference between an Arizona paycheck and a Texas paycheck at the same salary, because federal tax and FICA are identical in both states: Texas takes home $54,407.50 a year, Arizona $53,185. A married couple on the same $65,000 owes less still: $65,000 − $32,200 = $32,800 taxable, $820 a year. A head of household owes $1,021.25. And because the rate is flat, the Arizona share barely moves as pay rises: Arizona takes 1.5% of gross at $40,000 and 2.1% at $100,000.</p>
-<p>Two more things make an Arizona pay stub simple to read. First, Arizona has <strong>no local income tax anywhere in the state</strong> — no city or county, not Phoenix, Tucson or Mesa, takes an income tax out of wages, unlike Ohio, where most workers also pay a city tax. Second, there is no SDI-style payroll deduction like California's 1.3%, and no state paid-leave premium like New York's or Washington's. On an Arizona pay stub, the state layer is exactly one line: Arizona income tax. One last point: Arizona starts from your <strong>federal adjusted gross income</strong>, so money you put into a traditional 401(k) or HSA lowers your Arizona tax too — a $200-per-paycheck 401(k) contribution cuts the Arizona tax from $1,222.50 to $1,092.50 a year.</p>
+<p>Arizona scrapped its graduated brackets in 2023 — the old top rate was 4.5% — and replaced them with <strong>one flat rate of 2.5%</strong>. A Phoenix nurse and a Tucson executive now face the same percentage on every taxable dollar, which makes Arizona one of the lowest-tax states that still charges an income tax. The deduction matters as much as the rate: before the 2.5% applies, you subtract <strong>$16,100</strong> if you file single or married filing separately, <strong>$32,200</strong> filing jointly, or <strong>$24,150</strong> as head of household. State law (A.R.S. 43-1041) ties that deduction to the federal one, so the two match for 2026. Set that beside Illinois, which charges 4.95% with only a $2,925 exemption, or Georgia at 4.99% after $15,000: Arizona shelters more pay, then taxes the rest more lightly.</p>
+<p>Take a $65,000 salary, single filer. Arizona taxes $65,000 − $16,100 = $48,900, so the bill is <strong>$1,222.50 a year</strong> — $47.02 from each bi-weekly paycheck, roughly 1.9% of gross pay. Move that same job to Texas, where there is no state income tax, and take-home pay rises by exactly that $1,222.50, from $53,185 to $54,407.50 a year; federal tax and FICA do not change. Filing jointly on $65,000 leaves only $32,800 taxable and a tax of $820, while a head of household owes $1,021.25. Because the rate never steps up, the state's share of gross pay drifts only slightly with income — about 1.5% at $40,000 and 2.1% at $100,000. If your offer is quoted by the hour instead of as a salary, our <a href="/hourly-to-salary/25-an-hour">guide to what $25 an hour works out to per year</a> converts it before you run the numbers here.</p>
+<p>Reading an Arizona pay stub is refreshingly dull. Phoenix, Tucson and Mesa cannot add a city income tax, and no Arizona county can either, so there is no local line hiding under the state one — the opposite of Ohio, where a city tax rides along on most stubs. Nor will you find a disability premium like California's 1.3% SDI or a paid-leave charge like New York's. The state takes its cut in a single line labelled Arizona income tax. One lever does shrink that line: Arizona starts from federal adjusted gross income, so traditional 401(k) or HSA contributions lower Arizona tax as well as federal — putting $200 per paycheck into a 401(k) trims the Arizona bill on $65,000 from $1,222.50 to $1,092.50 a year.</p>
 </div>
 <h2>How Arizona withholding works: Form A-4</h2>
-<p>Arizona does not use your federal W-4 for state tax. You file a separate form, the <strong>A-4</strong> (Arizona Form A-4, Employee's Arizona Withholding Percentage Election), and you pick a flat <strong>percentage of your gross pay</strong> for your employer to withhold — the form lists choices from <strong>0.5% to 3.5%</strong>. If you never hand in an A-4, your employer must withhold at the default rate of <strong>2.0%</strong> until you elect a different rate. That percentage applies to your <em>gross</em> pay, while the tax itself applies only to pay above the standard deduction — so the withholding percentage and the tax you actually owe are two different numbers, and the gap matters. On $65,000, the real Arizona tax is 1.9% of gross pay: electing 2.5% withholding takes about $403 a year more than you owe, and the default 2.0% takes about $78 more. Either way, the extra comes back to you as a refund when you file your Arizona return (Form 140) — but if you would rather keep it in your paychecks, pick a lower percentage on the A-4. This calculator estimates the <strong>actual annual tax</strong>, not the withheld percentage, so compare its number with your return, not with a single pay stub.</p>
+<p>Your federal W-4 does not control Arizona withholding. New hires file <strong>Form A-4</strong> (Employee's Arizona Withholding Percentage Election) with the Arizona Department of Revenue's system and choose a flat percentage of <em>gross</em> pay to withhold, from 0.5% to 3.5%; hand in nothing and your employer must use the 2.0% default. That percentage is not your tax rate — the real tax applies only above the standard deduction — so the two numbers rarely agree. On $65,000 the true Arizona tax is about 1.9% of gross: electing 2.5% withholding overpays by roughly $403 a year, and even the 2.0% default overpays by about $78. The excess returns as a refund when you file Form 140, but choosing a lower A-4 percentage keeps it in your paychecks instead. This page estimates the annual tax itself rather than the withheld percentage, so judge it against your return, not one stub. For the federal side of the same stub, see <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> in total.</p>
 <table class="data">
 <caption>Arizona withholding at a glance (2026)</caption>
 <thead><tr><th>Item</th><th>2026 figure</th></tr></thead>
@@ -391,9 +430,9 @@ ul.tight li{margin:.3em 0}
 <tr><td>Form A-4 withholding</td><td>0.5%–3.5% of gross pay, chosen by the worker (default 2.0%)</td></tr>
 </tbody>
 </table>
-<p>Arizona's standard deduction is the whole story for most workers: it is the amount of wages the state leaves untaxed, and it is now large enough that a single worker earning $16,100 or less owes <strong>no Arizona income tax at all</strong>. On top of the standard deduction, Arizona gives a <strong>$125 tax credit for each dependent under 17</strong> ($25 for older dependents) — a credit, not an exemption, so it cuts your tax dollar for dollar. This estimator keeps things simple and consistent with our other state pages: it subtracts only the standard deduction for your filing status. The dependent credit is not modelled, so if you claim dependents, your real tax will be a little lower than this estimate — $125 a year less for each dependent under 17. A new 2026 rule also lets you add your actual charitable gifts to the standard deduction, capped at $1,000 for single filers and $2,000 for joint filers; that is not modelled either, and it is worth at most $25 a year for a single filer at the 2.5% rate.</p>
+<p>For most Arizona workers the standard deduction does nearly all the work: it is the slice of wages the state never touches, and at $16,100 it wipes out Arizona tax completely for a single filer earning that much or less. Dependents bring a separate <strong>$125 tax credit</strong> each under 17 ($25 for older dependents) — a credit, so it reduces the tax itself dollar for dollar rather than shrinking taxable pay. This estimate subtracts the standard deduction for your filing status and stops there, so the dependent credit is not modelled: claim it and your real bill falls by $125 per child under 17. A newer 2026 rule also lets you add actual charitable gifts on top of the standard deduction, capped at $1,000 single and $2,000 joint; that is not modelled either, and at 2.5% it is worth at most $25 a year to a single filer.</p>
 <h2>Arizona take-home pay examples (2026)</h2>
-<p>Single filer, paid bi-weekly, no deductions or credits beyond the standard ones — calculated with the same engine as the calculator above:</p>
+<p>What Arizona's flat 2.5% does at three salaries — single filer, bi-weekly pay, the $16,100 standard deduction and nothing else, figured with the calculator above:</p>
 <table class="data">
 <thead><tr><th>Annual salary</th><th>Gross per paycheck</th><th>Total tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
 <tbody>
@@ -402,37 +441,37 @@ ul.tight li{margin:.3em 0}
 <tr><td>$100,000</td><td>$3,846.15</td><td>$881.44</td><td><strong>$2,964.71</strong></td><td>$77,082.50</td></tr>
 </tbody>
 </table>
-<p class="small">"Total tax" is federal income tax + Social Security + Medicare + Arizona income tax. On $65,000, the Arizona-only part is $47.02 per paycheck ($1,222.50 a year) — and, as the examples show, the flat rate means that share barely moves as pay rises: Arizona takes 1.5% of gross at $40,000 and 2.1% at $100,000.</p>
+<p class="small">The "total tax" column bundles federal income tax, Social Security, Medicare and Arizona income tax. At $65,000 the Arizona slice is $47.02 per paycheck ($1,222.50 a year); the flat rate keeps that slice near 1.5% of gross at $40,000 and 2.1% at $100,000.</p>
 
 <div class="card">
 <h2 style="margin-top:.2em">How pay works in Arizona</h2>
-<p><strong>Minimum wage and overtime.</strong> Arizona's minimum wage is <strong>$15.15 per hour</strong> statewide from January 1, 2026 (up from $14.70), set by voter-approved Proposition 206 and raised each year with inflation. Tipped workers must be paid at least $12.15 an hour in cash wages, with tips making up the rest up to $15.15. Two cities pay more: <strong>Tucson $15.45</strong> and <strong>Flagstaff $18.35</strong> an hour, and Flagstaff has no tip credit, so tipped workers there must be paid the full $18.35. On overtime, Arizona has no state overtime law of its own — it simply follows the federal rule: 1.5× pay after <strong>40 hours in a week</strong>, with no daily overtime — very different from California's after-8-hours-in-a-day system. Our <a href="/overtime-calculator">overtime calculator</a> works through the math.</p>
+<p><strong>Minimum wage and overtime.</strong> Arizona's minimum wage is <strong>$15.15 per hour</strong> statewide from January 1, 2026 (up from $14.70), set by voter-approved Proposition 206 and raised each year with inflation. Tipped workers must be paid at least $12.15 an hour in cash wages, with tips making up the rest up to $15.15. Two cities pay more: Tucson $15.45 and Flagstaff $18.35 an hour, and Flagstaff has no tip credit, so tipped workers there must be paid the full $18.35. Arizona has no overtime law of its own, so the federal rule governs — time-and-a-half once you pass 40 hours in a week, and nothing extra for a long day, unlike California's daily overtime. Our <a href="/overtime-calculator">overtime calculator</a> prices those extra hours.</p>
 <p><strong>Paydays and filing.</strong> Arizona law says employers must set two or more paydays in each month, no more than 16 days apart — so most Arizona workers are paid at least twice a month, and many are paid weekly or bi-weekly. Your Arizona return — Form 140 — is due <strong>April 15, 2027</strong> for tax year 2026. Because Arizona starts from your federal adjusted gross income, your federal standard deduction never reaches your Arizona return: only Arizona's own $16,100 / $32,200 / $24,150 standard deduction (or your itemized deductions, if you itemize federally) comes off before the 2.5% rate applies. If a number on your pay stub ever looks off, check it against this calculator — and remember that your stub shows the A-4 withholding percentage you picked, not the 2.5% tax-year rate, so the two will rarely match exactly.</p>
 <p><strong>One more Arizona-only detail.</strong> Arizona has no state-run retirement program to be auto-enrolled in and no state paid-leave law — the only state-level lines on a typical Arizona pay stub are federal tax, FICA and the one Arizona income tax line. That simplicity is the point of the 2023 reform: one rate, one deduction, and a return that fits on the shorter Form 140A or 140EZ for many workers.</p>
 </div>
 <h2>Frequently asked questions about Arizona paychecks</h2>
 <div class="faq">
-<details><summary>What taxes are taken out of an Arizona paycheck?</summary><p>Three things: federal income tax based on your W-4, FICA (6.2% Social Security on wages up to $184,500 in 2026, plus 1.45% Medicare), and Arizona state income tax at a flat 2.5% of your pay after the Arizona standard deduction ($16,100 single / married filing separately, $32,200 married filing jointly, $24,150 head of household in 2026). There is no local income tax and no SDI-style or paid-leave deduction in Arizona. Your own deductions, such as 401(k) contributions or health premiums, come out on top of those — and 401(k) contributions also lower your Arizona tax, because Arizona starts from federal adjusted gross income.</p></details>
-<details><summary>What is the Arizona state income tax rate for 2026?</summary><p>A flat 2.5% for everyone, on every dollar of taxable income. Arizona replaced its old graduated brackets (which had topped out at 4.5%) with the single 2.5% rate from tax year 2023. After the $16,100 standard deduction, a single worker on $65,000 pays $1,222.50 a year — an effective rate of about 1.9% of gross pay.</p></details>
+<details><summary>What taxes are taken out of an Arizona paycheck?</summary><p>Expect three tax lines. Federal income tax comes first, set by your Form W-4. FICA comes second: 6.2% for Social Security on wages up to $184,500 in 2026, plus 1.45% for Medicare. The Arizona line is third — a flat 2.5% charged only on pay above the state standard deduction ($16,100 single or married filing separately, $32,200 married filing jointly, $24,150 head of household for 2026). No Arizona city or county adds a wage tax, and there is no disability or paid-leave premium. Anything else on the stub is your own election, such as a 401(k) or health premiums — and a traditional 401(k) also lowers the Arizona line, because Arizona starts from federal adjusted gross income.</p></details>
+<details><summary>What is the Arizona state income tax rate for 2026?</summary><p>Since tax year 2023 Arizona has charged one rate: 2.5% of taxable income, whoever you are and however much you earn. The old graduated brackets, which topped out at 4.5%, are gone. Because the first $16,100 is sheltered for a single filer, a $65,000 salary produces $1,222.50 of Arizona tax a year — about 1.9% of gross pay, well under the headline rate.</p></details>
 <details><summary>What is the Arizona standard deduction for 2026?</summary><p>It is $16,100 for single filers and married taxpayers filing separately, $32,200 for married couples filing jointly, and $24,150 for heads of household. Arizona law (A.R.S. 43-1041) raises the deduction each year in the same way as the federal deduction, so it matches the federal amounts for 2026. On top of the standard deduction you can claim a $125 tax credit for each dependent under 17 ($25 for older dependents) — a credit, not an exemption, so it cuts your tax dollar for dollar.</p></details>
-<details><summary>Does Phoenix, Tucson or any Arizona city take a local income tax out of paychecks?</summary><p>No. No city or county in Arizona levies an income tax on wages — unlike Ohio, where most workers also pay a city tax. Phoenix and Tucson can set a higher local minimum wage (Tucson pays $15.45 an hour in 2026, Flagstaff $18.35), but they cannot tax your wages. The only state-level line on an Arizona pay stub is the 2.5% Arizona income tax.</p></details>
-<details><summary>Why is an Arizona paycheck smaller than a Texas paycheck?</summary><p>One line: the Arizona income tax. On a $65,000 salary, a single Arizona worker takes home about $53,185 a year in 2026, versus about $54,408 in Texas — a difference of $1,222.50, which is exactly the Arizona tax after the standard deduction. Federal tax and FICA are identical in both states.</p></details>
+<details><summary>Does Phoenix, Tucson or any Arizona city take a local income tax out of paychecks?</summary><p>No Arizona city or county can tax wages. That is a real difference from Ohio, where most workers pay a city income tax on top of the state one. Phoenix, Tucson and Flagstaff can raise the local minimum wage — Tucson is $15.45 an hour in 2026 and Flagstaff $18.35 — but your stub still carries just one state line: Arizona income tax at 2.5%.</p></details>
+<details><summary>Why is an Arizona paycheck smaller than a Texas paycheck?</summary><p>The Arizona tax line is the whole gap. At $65,000 a single filer keeps about $53,185 a year in Arizona and about $54,408 in Texas in 2026; the $1,222.50 difference is precisely the Arizona tax left after the $16,100 standard deduction. Federal withholding and FICA are the same in both states.</p></details>
 </div>
 <h2>Other calculators</h2>
 <div class="state-cards">
-  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>No state income tax in Texas — see how much bigger the same salary's paycheck is in Texas.</p></a>
+  <a class="state-card" href="/paycheck-calculator/texas"><h3>Texas Paycheck Calculator</h3><p>Texas takes no state income tax at all — see how much bigger the same salary's paycheck gets next to Arizona's flat 2.5%.</p></a>
   <a class="state-card" href="/paycheck-calculator/florida"><h3>Florida Paycheck Calculator</h3><p>Florida has no state income tax — compare a Florida paycheck with an Arizona one.</p></a>
   <a class="state-card" href="/paycheck-calculator/ohio"><h3>Ohio Paycheck Calculator</h3><p>Compare Arizona's flat 2.5% with Ohio's flat 2.75% state tax, plus optional city and school-district tax.</p></a>
-  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>Compare Arizona's single flat rate with California's nine brackets (1% to 12.3%) plus the 1.3% CA SDI deduction.</p></a>
+  <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>From Arizona's single 2.5% rate to California's nine brackets (1% to 12.3%) plus 1.3% SDI — the widest gap on this site.</p></a>
   <a class="state-card" href="/paycheck-calculator/illinois"><h3>Illinois Paycheck Calculator</h3><p>Compare Arizona's flat 2.5% with Illinois' flat 4.95% — and a much smaller $2,925 exemption instead of Arizona's $16,100 standard deduction.</p></a>
   <a class="state-card" href="/paycheck-calculator/georgia"><h3>Georgia Paycheck Calculator</h3><p>Compare Arizona's flat 2.5% with Georgia's flat 4.99% — the same shape of tax, at about twice the rate.</p></a>
   <a class="state-card" href="/paycheck-calculator/pennsylvania"><h3>Pennsylvania Paycheck Calculator</h3><p>Compare Arizona's flat 2.5% with Pennsylvania's flat 3.07% state tax — plus the 0.07% UC deduction and your local earned income tax rate.</p></a>
   <a class="state-card" href="/paycheck-calculator/new-york"><h3>New York Paycheck Calculator</h3><p>Compare Arizona's flat 2.5% with New York's nine brackets (3.9% to 10.9%), the New York City tax or Yonkers surcharge, and the 0.432% Paid Family Leave deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>No state income tax, but two state payroll premiums most calculators miss — WA Cares at 0.58% and the Paid Leave employee premium. See your Washington take-home pay.</p></a>
+  <a class="state-card" href="/paycheck-calculator/washington"><h3>Washington Paycheck Calculator</h3><p>Washington charges no income tax either, but WA Cares (0.58%) and the Paid Leave premium still come out — unlike Arizona's flat 2.5%.</p></a>
   <a class="state-card" href="/paycheck-calculator/virginia"><h3>Virginia Paycheck Calculator</h3><p>Four brackets from 2% to 5.75% after an $8,750 standard deduction — and no local income tax. See your Virginia take-home pay.</p></a>
   <a class="state-card" href="/paycheck-calculator/north-carolina"><h3>North Carolina Paycheck Calculator</h3><p>One flat rate of 3.99% after a $12,750 standard deduction — and no local income tax. See your North Carolina take-home pay.</p></a>
-  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Two rate tables from 1.4% to 10.75%, a $1,000 personal exemption and three small payroll deductions most calculators miss. See your New Jersey take-home pay.</p></a>
-  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Work extra hours? Work out your overtime pay at 1.5× or 2× — Arizona follows the federal 40-hour rule.</p></a>
+  <a class="state-card" href="/paycheck-calculator/new-jersey"><h3>New Jersey Paycheck Calculator</h3><p>Swap Arizona's flat 2.5% for New Jersey's two rate tables (1.4% to 10.75%), a $1,000 exemption and three small payroll deductions most calculators miss.</p></a>
+  <a class="state-card" href="/overtime-calculator"><h3>Overtime Calculator</h3><p>Arizona has no overtime law of its own, so the federal 40-hour rule decides your 1.5× pay — here is the math.</p></a>
 </div>
 </div>
 
@@ -459,6 +498,7 @@ ul.tight li{margin:.3em 0}
 </ul></div>
 <div><h3>About this site</h3><ul>
 <li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
 <li><a href="/contact">Contact</a></li>
 <li><a href="/how-we-calculate">How We Calculate</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -476,5 +516,6 @@ ul.tight li{margin:.3em 0}
 <script src="/assets/js/tax-data.js"></script>
 <script src="/assets/js/paycheck-engine.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script>(function(){var i=document.querySelector(".state-search-input");if(!i)return;var links=[].slice.call(document.querySelectorAll(".state-list a"));var none=document.querySelector(".state-none");function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?a.textContent.toLowerCase().indexOf(q)>-1:a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});})();</script>
 </body>
 </html>
