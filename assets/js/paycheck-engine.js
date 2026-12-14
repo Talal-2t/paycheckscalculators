@@ -1071,6 +1071,84 @@
         stateCfg.exemptionCreditPerExemption *
           stateCfg.exemptionCount[input.filingStatus]);
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "ME") {
+      // Maine: three brackets (5.8% / 6.75% / 7.15%) applied to
+      // income (after pre-tax deductions) minus Maine's own
+      // standard deduction ($15,700 single / $31,400 married
+      // filing jointly / $23,550 head of household for 2026
+      // under LD 2212 — not the stale $8,350) and the $5,300
+      // personal exemption per taxpayer/spouse. The standard
+      // deduction phases out proportionally at high Maine AGI
+      // (modelled); the 2% surcharge on taxable income over
+      // $1,000,000 single / $1,500,000 married and head is added
+      // on top. PFML (employee share up to 0.5% of gross wages
+      // to the Social Security cap) is computed below as its
+      // own line via the shared PFML machinery. Form W-4ME
+      // withholding over-withholds about $192 a year at $65,000
+      // single — this estimates the annual liability.
+      var meIncome = Math.max(0, annualGross - annualPreTax);
+      var meDeduction = stateCfg.standardDeduction[input.filingStatus];
+      var mePhaseStart = stateCfg.deductionPhaseOut.start[input.filingStatus];
+      if (meIncome > mePhaseStart) {
+        var mePhaseFrac = Math.min(1,
+          (meIncome - mePhaseStart) /
+            stateCfg.deductionPhaseOut.range[input.filingStatus]);
+        meDeduction = meDeduction * (1 - mePhaseFrac);
+      }
+      var meTaxable = Math.max(0, meIncome - meDeduction -
+        stateCfg.exemptionAllowance *
+          stateCfg.exemptionCount[input.filingStatus]);
+      stateTax = bracketTax(meTaxable, stateCfg.brackets[input.filingStatus]);
+      var meSurchargeOver = meTaxable -
+        stateCfg.surchargeThreshold[input.filingStatus];
+      if (meSurchargeOver > 0) {
+        stateTax += meSurchargeOver * stateCfg.surchargeRate;
+      }
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "SC") {
+      // South Carolina (Act 110 of 2026): starts from federal
+      // AGI (income after pre-tax deductions — the federal
+      // standard deduction does NOT carry over), minus the SC
+      // Income Adjusted Deduction. The SCIAD ($15,000 single /
+      // $30,000 married / $22,500 head) phases out linearly
+      // with federal AGI and the reduction is rounded DOWN to
+      // the nearest $10, so at $65,000 single only $8,190 of
+      // it remains. Tax is 1.99% under $30,000 of taxable
+      // income, else 5.21% minus $966 — the same schedule for
+      // every filing status. The $5,040 dependent exemption
+      // is not modelled. 2026 withholding still uses the old
+      // 6% formula and over-withholds — this estimates the
+      // Act 110 annual liability.
+      var scAgi = Math.max(0, annualGross - annualPreTax);
+      var scSciadFull = stateCfg.sciad.full[input.filingStatus];
+      var scPhaseStart = stateCfg.sciad.phaseStart[input.filingStatus];
+      var scSciad = scSciadFull;
+      if (scAgi > scPhaseStart) {
+        var scReduction = scSciadFull * (scAgi - scPhaseStart) /
+          stateCfg.sciad.phaseRange[input.filingStatus];
+        scReduction = Math.floor(scReduction / 10) * 10;
+        scSciad = Math.max(0, scSciadFull - scReduction);
+      }
+      var scTaxable = Math.max(0, scAgi - scSciad);
+      if (scTaxable < stateCfg.bracketThreshold) {
+        stateTax = scTaxable * stateCfg.lowRate;
+      } else {
+        stateTax = Math.max(0,
+          scTaxable * stateCfg.highRate - stateCfg.highBandOffset);
+      }
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "MT") {
+      // Montana: starts from FEDERAL taxable income (federal
+      // wages minus the federal standard deduction) — there is
+      // no Montana deduction or exemption to subtract again —
+      // through two rates: 4.7% up to $47,500 single / $95,000
+      // married filing jointly / $71,250 head of household,
+      // 5.65% above (HB 337 for 2026; not the 2025 $21,100 /
+      // 5.9% structure). Capital-gains rates, the age-65
+      // subtraction and credits are not modelled.
+      stateTax = bracketTax(federalTaxable,
+        stateCfg.brackets[input.filingStatus]);
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT
@@ -1188,7 +1266,7 @@
       coFamli = coFamliWages * stateCfg.famliRate;
     }
 
-    /* ---- Massachusetts PFML, employee share (own line; 0.46% of
+    /* ---- PFML, employee share (Massachusetts 0.46% / Maine 0.5% of
      * gross wages up to the $184,500 Social Security wage base —
      * the 2026 total premium is 0.88%, of which the employee
      * share is family 0.18% + medical 0.28%. Charged on gross

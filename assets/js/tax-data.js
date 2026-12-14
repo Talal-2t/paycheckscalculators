@@ -1620,6 +1620,7 @@
         // deduction (50% of rent, max $4,000) is not modelled.
         pfmlRate: 0.0046,
         pfmlWageCap: 184500,
+        pfmlLabel: "Massachusetts PFML (0.46%)",
         hasPfml: true
       },
       TN: {
@@ -2139,6 +2140,127 @@
         },
         exemptionCreditPerExemption: 176,
         exemptionCount: { single: 1, married: 2, head: 1 }
+      },
+      ME: {
+        code: "ME",
+        name: "Maine",
+        incomeTax: true,
+        // Maine 2026 (Maine Revenue Services Withholding Tables
+        // 2026, revised August 2026; 36 M.R.S. 5124-C as amended
+        // by LD 2212 / P.L. 2025, c. 650): three brackets —
+        // 5.8%, 6.75% and 7.15% — on income (after pre-tax
+        // deductions) minus Maine's OWN standard deduction and
+        // the $5,300 personal exemption per taxpayer/spouse.
+        // LD 2212 raised the 2026 deduction mid-year to
+        // $15,700 single / $31,400 married filing jointly /
+        // $23,550 head of household (not the stale $8,350 or
+        // $15,300 figures); from 2027 Maine conforms to the
+        // federal standard deduction. The deduction phases out
+        // proportionally above Maine AGI of $102,250 single /
+        // $204,550 married / $153,400 head over a $75,000 /
+        // $150,000 / $112,500 range — modelled. LD 2212 also
+        // added a 2% surcharge on Maine taxable income over
+        // $1,000,000 single / $1,500,000 married and head
+        // (9.15% top rate) — modelled. The personal exemption
+        // phase-out above $341,000 single AGI and the refundable
+        // dependent exemption credit ($305/$610 in 2025) are not
+        // modelled. Paid Family and Medical Leave (Maine DOL,
+        // 26 M.R.S. 850-F): the employee share is at most 0.5%
+        // of wages up to the $184,500 Social Security wage base
+        // (contributions since January 2025, benefits from May
+        // 2026); the employer may pay part or all of it. It is
+        // returned as its own PFML line, charged on gross wages.
+        // No Maine city or county taxes wages, and there is no
+        // reciprocity with New Hampshire or any other state.
+        standardDeduction: {
+          single: 15700,
+          married: 31400, // married filing jointly
+          head: 23550 // head of household
+        },
+        deductionPhaseOut: {
+          start: { single: 102250, married: 204550, head: 153400 },
+          range: { single: 75000, married: 150000, head: 112500 }
+        },
+        exemptionAllowance: 5300,
+        exemptionCount: { single: 1, married: 2, head: 1 },
+        brackets: {
+          single: [[27400, 0.058], [64850, 0.0675], [Infinity, 0.0715]],
+          married: [[54850, 0.058], [129750, 0.0675], [Infinity, 0.0715]],
+          head: [[41100, 0.058], [97300, 0.0675], [Infinity, 0.0715]]
+        },
+        surchargeThreshold: { single: 1000000, married: 1500000, head: 1500000 },
+        surchargeRate: 0.02,
+        pfmlRate: 0.005,
+        pfmlWageCap: 184500,
+        pfmlLabel: "Maine PFML (0.5%)",
+        hasPfml: true
+      },
+      SC: {
+        code: "SC",
+        name: "South Carolina",
+        incomeTax: true,
+        // South Carolina 2026 (SCDOR Information Letter #26-20,
+        // August 31, 2026; Act 110 of 2026, H.4216, signed
+        // March 30, 2026 and retroactive to January 1, 2026;
+        // S.C. Code 12-6-510(C) and 12-6-1140): a brand-new
+        // two-band system — 1.99% on taxable income under
+        // $30,000, and 5.21% of taxable income minus $966 at
+        // $30,000 or more (continuous at $30,000) — with the
+        // SAME schedule for every filing status. The old
+        // 0%/3%/6% brackets are dead. South Carolina now starts
+        // from federal AGI: the federal standard deduction does
+        // NOT carry over. Instead the SC Income Adjusted
+        // Deduction (SCIAD) is $15,000 single / $30,000 married
+        // filing jointly / $22,500 head of household, phasing
+        // out linearly with federal AGI (full to $40,000 /
+        // $80,000 / $60,000, gone at $95,000 / $190,000 /
+        // $142,500; the reduction is rounded DOWN to the
+        // nearest $10). At $65,000 single the SCIAD is already
+        // down to $8,190. No personal exemption; the $5,040
+        // dependent exemption (2026) is not modelled because
+        // the calculator does not ask for dependents. 2026
+        // paychecks still withhold on the pre-Act-110 formula
+        // (WH-1603F), which over-withholds about $260 a year at
+        // $65,000 single — this estimates the Act 110 annual
+        // liability. No city or county wage tax and no employee
+        // premium; no reciprocity with North Carolina or Georgia.
+        sciad: {
+          full: { single: 15000, married: 30000, head: 22500 },
+          phaseStart: { single: 40000, married: 80000, head: 60000 },
+          phaseRange: { single: 55000, married: 110000, head: 82500 }
+        },
+        lowRate: 0.0199,
+        highRate: 0.0521,
+        bracketThreshold: 30000,
+        highBandOffset: 966
+      },
+      MT: {
+        code: "MT",
+        name: "Montana",
+        incomeTax: true,
+        // Montana 2026 (Montana Department of Revenue, HB 337
+        // of 2025; MCA 15-30-2103; SB 399 simplification from
+        // tax year 2024): Montana starts from FEDERAL taxable
+        // income — federal AGI minus the federal standard
+        // deduction ($16,100 single / $32,200 married filing
+        // jointly / $24,150 head of household for 2026) — with
+        // NO Montana standard deduction or exemption of its own.
+        // Two rates: 4.7% up to $47,500 single / $95,000 married
+        // / $71,250 head of household, 5.65% above. HB 337 cut
+        // the top rate from 5.9% (2025) and widened the lower
+        // bracket from $21,100 single; for 2027 the law already
+        // steps to 4.7% up to $65,000 single and 5.4% above —
+        // mentioned on the page, not applied to 2026. Capital
+        // gains (3.0%/4.1%), the age-65 subtraction and the 20%
+        // state EITC are not modelled. Social Security is taxed
+        // to the same extent as federal. No city or county wage
+        // tax, no employee premium and no state sales tax.
+        // Reciprocity with North Dakota only.
+        brackets: {
+          single: [[47500, 0.047], [Infinity, 0.0565]],
+          married: [[95000, 0.047], [Infinity, 0.0565]],
+          head: [[71250, 0.047], [Infinity, 0.0565]]
+        }
       }
     },
 

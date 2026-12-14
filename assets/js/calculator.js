@@ -2,7 +2,7 @@
  * Paychecks Calculators — calculator UI wiring.
  * Math lives in paycheck-engine.js; tax numbers live in tax-data.js.
  * Each page includes ONE <section class="calculator" id="paycheck-calculator"
- * data-state="TX|FL|OH|CA|IL|GA|PA|NY|WA|AZ|VA|NC|NJ|MI|OR|MD|IN|CO|UT|WI|AL|OK|MA|TN|MO|NV|MN|IA|LA|AR|ID|KS|KY|HI|NE" data-lock-state="true|false"> block.
+ * data-state="TX|FL|OH|CA|IL|GA|PA|NY|WA|AZ|VA|NC|NJ|MI|OR|MD|IN|CO|UT|WI|AL|OK|MA|TN|MO|NV|MN|IA|LA|AR|ID|KS|KY|HI|NE|ME|SC|MT" data-lock-state="true|false"> block.
  */
 (function () {
   "use strict";
@@ -125,7 +125,7 @@
       rows.push(["Colorado FAMLI (0.44%)", -p.coFamli, -a.coFamli, "var(--state)"]);
     }
     if (a.maPfml > 0 || (TAX.states[input.state] && TAX.states[input.state].hasPfml)) {
-      rows.push(["Massachusetts PFML (0.46%)", -p.maPfml, -a.maPfml, "var(--state)"]);
+      rows.push([(TAX.states[input.state] && TAX.states[input.state].pfmlLabel) || "PFML", -p.maPfml, -a.maPfml, "var(--state)"]);
     }
     if (a.mnPaidLeave > 0 || (TAX.states[input.state] && TAX.states[input.state].hasMnPaidLeave)) {
       rows.push(["Minnesota Paid Leave (0.44%)", -p.mnPaidLeave, -a.mnPaidLeave, "var(--state)"]);
