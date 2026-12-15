@@ -1149,6 +1149,71 @@
       stateTax = bracketTax(federalTaxable,
         stateCfg.brackets[input.filingStatus]);
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "NM") {
+      // New Mexico: starts from federal AGI (income after
+      // pre-tax deductions) and copies the FEDERAL standard
+      // deduction — there is no New Mexico deduction or
+      // general personal exemption of its own. The low- and
+      // middle-income exemption (up to $2,500 per exemption,
+      // phased out by federal AGI: single full to $20,000,
+      // gone at $36,667; married/head full to $30,000, gone
+      // at $55,000) comes off before the six brackets
+      // (1.5% to 5.9%; married and head share one wider
+      // schedule). The dependent deduction, refundable
+      // credits and the low-income rebate are not modelled.
+      // FYI-104 withholding uses only half the federal
+      // standard deduction as its zero band and
+      // over-withholds about $378 a year at $65,000 single
+      // — this estimates the annual liability.
+      var nmAgi = Math.max(0, annualGross - annualPreTax);
+      var nmLowMiddle = Math.max(0,
+        stateCfg.lowMiddleExemption.amount -
+        stateCfg.lowMiddleExemption.phaseRate[input.filingStatus] *
+          Math.max(0, nmAgi -
+            stateCfg.lowMiddleExemption.threshold[input.filingStatus])) *
+        (stateCfg.exemptionCount[input.filingStatus] || 1);
+      var nmTaxable = Math.max(0, nmAgi -
+        TAX.federal.standardDeduction[input.filingStatus] - nmLowMiddle);
+      stateTax = bracketTax(nmTaxable, stateCfg.brackets[input.filingStatus]);
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "MS") {
+      // Mississippi: income proxy (gross minus pre-tax
+      // deductions) minus the standard deduction and the
+      // personal exemption, then 0% on the first $10,000
+      // of taxable income and a flat 4.0% above it for
+      // 2026 wages (HB 1 of 2025; the 4.4% on some DOR
+      // pages is the 2025 tax-year rate). The $1,500
+      // dependent exemption is not modelled. Form 89-350
+      // withholding matches this liability closely.
+      var msIncome = Math.max(0, annualGross - annualPreTax);
+      var msTaxable = Math.max(0, msIncome -
+        stateCfg.standardDeduction[input.filingStatus] -
+        stateCfg.exemption[input.filingStatus]);
+      stateTax = Math.max(0, msTaxable - stateCfg.zeroBracketTop) *
+        stateCfg.rate;
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "DE") {
+      // Delaware: income proxy (gross minus pre-tax
+      // deductions — Delaware starts from federal AGI)
+      // minus the small standard deduction ($3,250 single
+      // and head, $6,500 married), through ONE bracket
+      // schedule for every filing status (0% to $2,000,
+      // then 2.2% to 6.6% over $60,000; joint brackets do
+      // not double), then the $110 personal credit per
+      // exemption comes off the tax itself, floored at
+      // $0. Delaware Paid Leave (employee share at most
+      // 0.40% of gross wages to the Social Security cap)
+      // is computed below as its own line via the shared
+      // PFML machinery; Wilmington's 1.25% city wage tax
+      // reuses the optional local-tax line, default 0.
+      var deIncome = Math.max(0, annualGross - annualPreTax);
+      var deTaxable = Math.max(0, deIncome -
+        stateCfg.standardDeduction[input.filingStatus]);
+      var deTax = bracketTax(deTaxable, stateCfg.brackets[input.filingStatus]);
+      var deCredits = stateCfg.exemptionCreditPerExemption *
+        (stateCfg.exemptionCount[input.filingStatus] || 1);
+      stateTax = Math.max(0, deTax - deCredits);
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT

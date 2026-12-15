@@ -2261,6 +2261,154 @@
           married: [[95000, 0.047], [Infinity, 0.0565]],
           head: [[71250, 0.047], [Infinity, 0.0565]]
         }
+      },
+      NM: {
+        code: "NM",
+        name: "New Mexico",
+        incomeTax: true,
+        // New Mexico 2026 (New Mexico Taxation and Revenue
+        // Department; Income Tax Act, 7-2-7 NMSA 1978 as
+        // rewritten by HB 252 of 2024 for tax years from
+        // 2025; FYI-104 Rev. 11/2025): six brackets from
+        // 1.5% to 5.9%, thresholds fixed in statute and NOT
+        // indexed, so 2026 is identical to 2025 (older
+        // tables with 4.9% from $16,000 single are dead).
+        // Married filing jointly and head of household
+        // share ONE wider schedule. New Mexico starts from
+        // federal AGI and copies the FEDERAL standard
+        // deduction ($16,100 single / $32,200 married /
+        // $24,150 head for 2026) — it has no deduction of
+        // its own and no general personal exemption. The
+        // low- and middle-income exemption (up to $2,500
+        // per exemption, phased out by federal AGI) IS
+        // modelled; the $4,000 dependent deduction for
+        // second and later dependents, the Working
+        // Families Tax Credit, the child credit and the
+        // Low-Income Comprehensive Tax Rebate are not.
+        // There is no New Mexico W-4: employees file a
+        // federal W-4 marked "For New Mexico State
+        // Withholding Only", and the FYI-104 tables use
+        // only half the federal standard deduction as
+        // their zero band, so default withholding
+        // over-withholds about $378 a year at $65,000
+        // single — this estimates the annual liability.
+        // No paid-leave premium (HB 11 died in 2025), no
+        // city or county wage tax anywhere, no
+        // reciprocity. The $2.25-per-quarter Workers'
+        // Compensation Assessment Fee deducted from wages
+        // ($9 a year) is disclosed on the page, not
+        // modelled as a line.
+        brackets: {
+          single: [[5500, 0.015], [16500, 0.032], [33500, 0.043],
+            [66500, 0.047], [210000, 0.049], [Infinity, 0.059]],
+          married: [[8000, 0.015], [25000, 0.032], [50000, 0.043],
+            [100000, 0.047], [315000, 0.049], [Infinity, 0.059]],
+          head: [[8000, 0.015], [25000, 0.032], [50000, 0.043],
+            [100000, 0.047], [315000, 0.049], [Infinity, 0.059]]
+        },
+        lowMiddleExemption: {
+          amount: 2500,
+          threshold: { single: 20000, married: 30000, head: 30000 },
+          phaseRate: { single: 0.15, married: 0.10, head: 0.10 }
+        },
+        exemptionCount: { single: 1, married: 2, head: 1 }
+      },
+      MS: {
+        code: "MS",
+        name: "Mississippi",
+        incomeTax: true,
+        // Mississippi 2026 (Mississippi Department of
+        // Revenue; HB 1 of 2025): the flat rate on 2026
+        // wages is 4.0% — the 4.4% still shown on some
+        // DOR pages is the 2025 tax-year rate filed in
+        // 2026. The first $10,000 of taxable income is
+        // taxed at 0% for every filing status. Taxable
+        // income is the income proxy (gross minus pre-tax
+        // deductions) minus the standard deduction
+        // ($2,300 single / $4,600 married filing jointly /
+        // $3,400 head of family) and the personal
+        // exemption ($6,000 single / $12,000 married /
+        // $8,000 head of family on the return; the extra
+        // $1,500 per dependent is not modelled because
+        // the calculator does not ask for dependents).
+        // Withholding is set on Form 89-350 — Mississippi
+        // does not accept the federal W-4 — and the
+        // withholding formula matches the liability, so
+        // stubs land close. HB 1 already schedules 3.75%
+        // for 2027, 3.5% for 2028, 3.25% for 2029 and
+        // 3.0% for 2030, with later cuts conditional on
+        // revenue triggers. No city or county wage tax
+        // (Jackson's 1% is a sales tax, not a wage tax),
+        // no employee premium, unemployment insurance is
+        // employer-paid only.
+        zeroBracketTop: 10000,
+        rate: 0.04,
+        standardDeduction: {
+          single: 2300,
+          married: 4600, // married filing jointly
+          head: 3400 // head of family
+        },
+        exemption: { single: 6000, married: 12000, head: 8000 }
+      },
+      DE: {
+        code: "DE",
+        name: "Delaware",
+        incomeTax: true,
+        // Delaware 2026 (Delaware Division of Revenue;
+        // 30 Del. C. 1102(a)(14), 1108, 1110): ONE bracket
+        // schedule for every filing status — joint
+        // brackets do NOT double — from 0% on the first
+        // $2,000 of taxable income to 6.6% over $60,000,
+        // unchanged since 2014 and not indexed (the
+        // proposed new top brackets in HB 13 were not
+        // enacted). Taxable income is the income proxy
+        // (gross minus pre-tax deductions — Delaware
+        // starts from federal AGI) minus a small standard
+        // deduction: $3,250 single and head of household,
+        // $6,500 married filing jointly. Instead of an
+        // exemption deduction Delaware gives a $110
+        // personal CREDIT per exemption against the tax
+        // itself (single and head 1, married 2; the
+        // $110 per dependent and the extra $110 at age
+        // 60+ are not modelled). Withholding is set on
+        // Form DE-W4 and its annualized formula is the
+        // liability computation itself, so stubs match.
+        // Delaware Paid Leave (Healthy Delaware Families
+        // Act, 19 Del. C. ch. 37): the employee share is
+        // at most 0.40% of wages up to the $184,500
+        // Social Security cap at employers with 25+
+        // Delaware staff (0.16% maximum at 10-24 staff,
+        // none under 10, and the employer may pay part or
+        // all of it) — modelled at the 0.40% maximum as
+        // its own line via the shared PFML machinery,
+        // charged on gross wages. Wilmington's 1.25%
+        // city wage tax (residents, and nonresidents
+        // working in the city) is Delaware's only local
+        // wage tax and reuses the optional local-tax
+        // input, default 0.
+        standardDeduction: {
+          single: 3250,
+          married: 6500, // married filing jointly
+          head: 3250 // head of household — same as single
+        },
+        brackets: {
+          single: [[2000, 0], [5000, 0.022], [10000, 0.039],
+            [20000, 0.048], [25000, 0.052], [60000, 0.0555],
+            [Infinity, 0.066]],
+          married: [[2000, 0], [5000, 0.022], [10000, 0.039],
+            [20000, 0.048], [25000, 0.052], [60000, 0.0555],
+            [Infinity, 0.066]],
+          head: [[2000, 0], [5000, 0.022], [10000, 0.039],
+            [20000, 0.048], [25000, 0.052], [60000, 0.0555],
+            [Infinity, 0.066]]
+        },
+        exemptionCreditPerExemption: 110,
+        exemptionCount: { single: 1, married: 2, head: 1 },
+        pfmlRate: 0.004,
+        pfmlWageCap: 184500,
+        pfmlLabel: "Delaware Paid Leave (0.4%)",
+        hasPfml: true,
+        hasLocalTaxInput: true
       }
     },
 
