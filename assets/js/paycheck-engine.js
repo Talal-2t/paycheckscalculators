@@ -1214,6 +1214,58 @@
         (stateCfg.exemptionCount[input.filingStatus] || 1);
       stateTax = Math.max(0, deTax - deCredits);
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "RI") {
+      // Rhode Island: income proxy minus standard deduction
+      // and $5,250 exemption(s), both phased out in 20%
+      // steps between $261,000 and $290,800, through one
+      // schedule for all statuses (3.75/4.75/5.99%). RI
+      // W-4 withholding over-withholds (only $1,000/yr per
+      // allowance, no standard deduction in the tables);
+      // this is the annual liability. TDI below own line.
+      var riIncome = Math.max(0, annualGross - annualPreTax);
+      var riKeep = 1;
+      if (riIncome > stateCfg.phaseOut.start) {
+        var riSteps = Math.ceil((riIncome - stateCfg.phaseOut.start) /
+          stateCfg.phaseOut.increment);
+        riKeep = Math.max(0, 1 - 0.2 * riSteps);
+      }
+      var riDeductions = (stateCfg.standardDeduction[input.filingStatus] +
+        stateCfg.exemptionAllowance *
+        (stateCfg.exemptionCount[input.filingStatus] || 1)) * riKeep;
+      var riTaxable = Math.max(0, riIncome - riDeductions);
+      stateTax = bracketTax(riTaxable, stateCfg.brackets[input.filingStatus]);
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "CT") {
+      // Connecticut TPG-211 five tables: A exemption
+      // (phased out $1,000 per $1,000), B brackets,
+      // C 2% phase-out add-back, D recapture, then
+      // E credit decimal multiplies the total down.
+      var ctAgi = Math.max(0, annualGross - annualPreTax);
+      var ctEx = stateCfg.exemption[input.filingStatus];
+      var ctExemption = ctEx.max;
+      if (ctAgi > ctEx.start) {
+        ctExemption = Math.max(0, ctEx.max -
+          1000 * Math.ceil((ctAgi - ctEx.start) / 1000));
+      }
+      var ctTaxable = Math.max(0, ctAgi - ctExemption);
+      var ctTax = bracketTax(ctTaxable, stateCfg.brackets[input.filingStatus]);
+      var ctAdd = stateCfg.phaseOutAddBack[input.filingStatus];
+      if (ctAgi > ctAdd.start) {
+        ctTax += Math.min(ctAdd.max, ctAdd.amount *
+          Math.ceil((ctAgi - ctAdd.start) / ctAdd.step));
+      }
+      var ctRecapture = stateCfg.recapture[input.filingStatus];
+      for (var ctI = 0; ctI < ctRecapture.length; ctI++) {
+        if (ctAgi <= ctRecapture[ctI][0]) { ctTax += ctRecapture[ctI][1]; break; }
+      }
+      var ctCredit = stateCfg.creditDecimal[input.filingStatus];
+      for (var ctJ = 0; ctJ < ctCredit.length; ctJ++) {
+        if (ctAgi <= ctCredit[ctJ][0]) {
+          ctTax = ctTax * (1 - ctCredit[ctJ][1]); break;
+        }
+      }
+      stateTax = Math.max(0, ctTax);
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT
@@ -1356,6 +1408,18 @@
       mnPaidLeave = mnPaidLeaveWages * stateCfg.mnPaidLeaveRate;
     }
 
+    /* ---- Alaska employee UI (own line; 0.50% of first $54,200) ---- */
+    var akUi = 0;
+    if (stateCfg && stateCfg.hasAkUi) {
+      akUi = Math.min(annualGross, stateCfg.uiWageBase) * stateCfg.uiRate;
+    }
+
+    /* ---- Rhode Island TDI/TCI (own line; 1.1% of first $100,000) ---- */
+    var riTdi = 0;
+    if (stateCfg && stateCfg.hasRiTdi) {
+      riTdi = Math.min(annualGross, stateCfg.tdiWageBase) * stateCfg.tdiRate;
+    }
+
     /* ---- Optional local tax (Ohio, Pennsylvania, Michigan, Missouri + Kentucky page inputs, % of gross wages) ---- */
     var localTax = annualGross * Math.max(0, (input.localTaxRatePct || 0)) / 100;
 
@@ -1363,7 +1427,7 @@
     var netAnnual = annualGross - annualPreTax - federalTax - socialSecurity -
       medicareTotal - stateTax - countyTax - sdi - uc - pfl - cityTax - yonkersTax - localTax -
       waCares - waPaidLeave - njUi - njTdi - njFli - orTransit - orPaidLeave - coFamli - maPfml -
-      mnPaidLeave;
+      mnPaidLeave - akUi - riTdi;
 
     function per(annual) { return round2(annual / periods); }
 
@@ -1393,6 +1457,8 @@
         coFamli: round2(coFamli),
         maPfml: round2(maPfml),
         mnPaidLeave: round2(mnPaidLeave),
+        akUi: round2(akUi),
+        riTdi: round2(riTdi),
         net: round2(netAnnual)
       },
       perPeriod: {
@@ -1419,6 +1485,8 @@
         coFamli: per(coFamli),
         maPfml: per(maPfml),
         mnPaidLeave: per(mnPaidLeave),
+        akUi: per(akUi),
+        riTdi: per(riTdi),
         net: per(netAnnual)
       }
     };

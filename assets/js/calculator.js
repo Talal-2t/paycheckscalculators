@@ -2,7 +2,7 @@
  * Paychecks Calculators — calculator UI wiring.
  * Math lives in paycheck-engine.js; tax numbers live in tax-data.js.
  * Each page includes ONE <section class="calculator" id="paycheck-calculator"
- * data-state="TX|FL|OH|CA|IL|GA|PA|NY|WA|AZ|VA|NC|NJ|MI|OR|MD|IN|CO|UT|WI|AL|OK|MA|TN|MO|NV|MN|IA|LA|AR|ID|KS|KY|HI|NE|ME|SC|MT" data-lock-state="true|false"> block.
+ * data-state="TX|FL|OH|CA|IL|GA|PA|NY|WA|AZ|VA|NC|NJ|MI|OR|MD|IN|CO|UT|WI|AL|OK|MA|TN|MO|NV|MN|IA|LA|AR|ID|KS|KY|HI|NE|ME|SC|MT|NM|MS|DE|AK|RI|CT" data-lock-state="true|false"> block.
  */
 (function () {
   "use strict";
@@ -124,6 +124,12 @@
     if (a.coFamli > 0 || (TAX.states[input.state] && TAX.states[input.state].hasFamli)) {
       rows.push(["Colorado FAMLI (0.44%)", -p.coFamli, -a.coFamli, "var(--state)"]);
     }
+    if (a.akUi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasAkUi)) {
+      rows.push(["Alaska Unemployment Insurance (0.5%)", -p.akUi, -a.akUi, "var(--state)"]);
+    }
+    if (a.riTdi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasRiTdi)) {
+      rows.push(["Rhode Island TDI (1.1%)", -p.riTdi, -a.riTdi, "var(--state)"]);
+    }
     if (a.maPfml > 0 || (TAX.states[input.state] && TAX.states[input.state].hasPfml)) {
       rows.push([(TAX.states[input.state] && TAX.states[input.state].pfmlLabel) || "PFML", -p.maPfml, -a.maPfml, "var(--state)"]);
     }
@@ -187,7 +193,7 @@
       ["bar-fed", a.federal, "Federal tax"],
       ["bar-ss", a.socialSecurity, "Social Security"],
       ["bar-med", a.medicare, "Medicare"],
-      ["bar-state", a.state + a.local + (a.county || 0) + (a.sdi || 0) + (a.uc || 0) + (a.pfl || 0) + (a.city || 0) + (a.yonkers || 0) + (a.waCares || 0) + (a.waPaidLeave || 0) + (a.njUi || 0) + (a.njTdi || 0) + (a.njFli || 0) + (a.orTransit || 0) + (a.orPaidLeave || 0) + (a.coFamli || 0) + (a.maPfml || 0) + (a.mnPaidLeave || 0), "State/local tax"],
+      ["bar-state", a.state + a.local + (a.county || 0) + (a.sdi || 0) + (a.uc || 0) + (a.pfl || 0) + (a.city || 0) + (a.yonkers || 0) + (a.waCares || 0) + (a.waPaidLeave || 0) + (a.njUi || 0) + (a.njTdi || 0) + (a.njFli || 0) + (a.orTransit || 0) + (a.orPaidLeave || 0) + (a.coFamli || 0) + (a.maPfml || 0) + (a.mnPaidLeave || 0) + (a.akUi || 0) + (a.riTdi || 0), "State/local tax"],
       ["bar-pretax", a.preTax, "Pre-tax deductions"]
     ];
     var legend = $("bar-legend");

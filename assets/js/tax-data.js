@@ -2409,6 +2409,139 @@
         pfmlLabel: "Delaware Paid Leave (0.4%)",
         hasPfml: true,
         hasLocalTaxInput: true
+      },
+      AK: {
+        code: "AK",
+        name: "Alaska",
+        incomeTax: false,
+        flatNote: "No state income tax",
+        // Alaska 2026 (Alaska Department of Revenue, Tax
+        // Division; Alaska Department of Labor and Workforce
+        // Development): NO individual income tax — repealed
+        // in 1980 — so there is no state withholding form,
+        // no state return and no city or borough wage tax.
+        // Alaska is one of the few states where EMPLOYEES
+        // pay an unemployment insurance contribution:
+        // 0.50% of the first $54,200 of wages in 2026
+        // (maximum $271 a year per employer), modelled as
+        // its own capped line on gross wages. The
+        // Permanent Fund Dividend ($1,200 in 2026) is not
+        // wages and is not modelled; it is federally
+        // taxable with no regular withholding.
+        uiRate: 0.005,
+        uiWageBase: 54200,
+        hasAkUi: true
+      },
+      RI: {
+        code: "RI",
+        name: "Rhode Island",
+        incomeTax: true,
+        // Rhode Island 2026 (RI Division of Taxation,
+        // Advisory ADV 2025-22; RI Dept. of Labor and
+        // Training): ONE bracket schedule for every filing
+        // status — 3.75% to $82,050, 4.75% to $186,450,
+        // 5.99% above — on federal AGI minus the standard
+        // deduction ($11,200 single / $22,400 married /
+        // $16,800 head) and a $5,250 exemption per person
+        // (single and head 1, married 2; dependents not
+        // modelled). Both phase out together between
+        // $261,000 and $290,800 of modified federal AGI in
+        // 20% steps per $7,450. Withholding is set on
+        // Form RI W-4 and OVER-withholds: the tables allow
+        // only $1,000 a year per allowance with no standard
+        // deduction built in, so a $65,000 single stub
+        // withholds about $92.31 a check against a $70.02
+        // liability — this estimates the annual liability
+        // and the difference returns as a refund. Bonus /
+        // supplemental withholding is a flat 5.99%.
+        // Temporary Disability Insurance (TDI/TCI) is
+        // employee-paid: 1.1% of the first $100,000 of
+        // wages in 2026 (maximum $1,100), own line. No
+        // city or town income tax. The 16% state EITC and
+        // property-tax relief credit are not modelled.
+        // A 1% surtax over $1,000,000 starts TY2027.
+        standardDeduction: {
+          single: 11200,
+          married: 22400,
+          head: 16800
+        },
+        brackets: {
+          single: [[82050, 0.0375], [186450, 0.0475], [Infinity, 0.0599]],
+          married: [[82050, 0.0375], [186450, 0.0475], [Infinity, 0.0599]],
+          head: [[82050, 0.0375], [186450, 0.0475], [Infinity, 0.0599]]
+        },
+        exemptionAllowance: 5250,
+        exemptionCount: { single: 1, married: 2, head: 1 },
+        phaseOut: { start: 261000, end: 290800, increment: 7450 },
+        tdiRate: 0.011,
+        tdiWageBase: 100000,
+        hasRiTdi: true
+      },
+      CT: {
+        code: "CT",
+        name: "Connecticut",
+        incomeTax: true,
+        // Connecticut 2026 (CT Dept. of Revenue Services,
+        // TPG-211 Withholding Calculation Rules Rev. 12/25,
+        // unchanged from 2025; CT Paid Leave Authority):
+        // NO standard deduction. Tax is built in five
+        // tables keyed to Connecticut AGI (here: gross
+        // minus pre-tax deductions): Table A personal
+        // exemption ($15,000 single / $24,000 married /
+        // $19,000 head, phased out $1,000 per $1,000 over
+        // $30,000 / $48,000 / $38,000), Table B brackets
+        // 2% to 6.99% (married and head wider), Table C
+        // 2%-bracket phase-out add-back, Table D tax
+        // recapture, then Table E personal tax credit
+        // decimal (0.75 at low incomes to 0 above $64,500
+        // single / $100,500 married / $78,500 head)
+        // multiplies the total down. Withholding is set
+        // by letter code on Form CT-W4 (married here =
+        // Code C, one earner; no form on file means flat
+        // 6.99% with no exemption) and the rules replicate
+        // the return liability, so stubs match. There is
+        // NO flat supplemental rate — bonuses use the
+        // aggregate method. CT Paid Leave is employee-paid
+        // at 0.5% of wages to the $184,500 Social Security
+        // cap (maximum $922.50), own line via the shared
+        // PFML machinery. No local income tax. The 40%
+        // state EITC and property tax credit are not
+        // modelled.
+        brackets: {
+          single: [[10000, 0.02], [50000, 0.045], [100000, 0.055],
+            [200000, 0.06], [250000, 0.065], [500000, 0.069],
+            [Infinity, 0.0699]],
+          married: [[20000, 0.02], [100000, 0.045], [200000, 0.055],
+            [400000, 0.06], [500000, 0.065], [1000000, 0.069],
+            [Infinity, 0.0699]],
+          head: [[16000, 0.02], [80000, 0.045], [160000, 0.055],
+            [320000, 0.06], [400000, 0.065], [800000, 0.069],
+            [Infinity, 0.0699]]
+        },
+        exemption: {
+          single: { max: 15000, start: 30000 },
+          married: { max: 24000, start: 48000 },
+          head: { max: 19000, start: 38000 }
+        },
+        phaseOutAddBack: {
+          single: { start: 56500, step: 5000, amount: 25, max: 250 },
+          married: { start: 100500, step: 5000, amount: 50, max: 500 },
+          head: { start: 78500, step: 4000, amount: 40, max: 400 }
+        },
+        recapture: {
+          single: [[105000, 0], [110000, 25], [115000, 50], [120000, 75], [125000, 100], [130000, 125], [135000, 150], [140000, 175], [145000, 200], [150000, 225], [200000, 250], [205000, 340], [210000, 430], [215000, 520], [220000, 610], [225000, 700], [230000, 790], [235000, 880], [240000, 970], [245000, 1060], [250000, 1150], [255000, 1240], [260000, 1330], [265000, 1420], [270000, 1510], [275000, 1600], [280000, 1690], [285000, 1780], [290000, 1870], [295000, 1960], [300000, 2050], [305000, 2140], [310000, 2230], [315000, 2320], [320000, 2410], [325000, 2500], [330000, 2590], [335000, 2680], [340000, 2770], [345000, 2860], [500000, 2950], [505000, 3000], [510000, 3050], [515000, 3100], [520000, 3150], [525000, 3200], [530000, 3250], [535000, 3300], [540000, 3350], [Infinity, 3400]],
+          married: [[210000, 0], [220000, 50], [230000, 100], [240000, 150], [250000, 200], [260000, 250], [270000, 300], [280000, 350], [290000, 400], [300000, 450], [400000, 500], [410000, 680], [420000, 860], [430000, 1040], [440000, 1220], [450000, 1400], [460000, 1580], [470000, 1760], [480000, 1940], [490000, 2120], [500000, 2300], [510000, 2480], [520000, 2660], [530000, 2840], [540000, 3020], [550000, 3200], [560000, 3380], [570000, 3560], [580000, 3740], [590000, 3920], [600000, 4100], [610000, 4280], [620000, 4460], [630000, 4640], [640000, 4820], [650000, 5000], [660000, 5180], [670000, 5360], [680000, 5540], [690000, 5720], [1000000, 5900], [1010000, 6000], [1020000, 6100], [1030000, 6200], [1040000, 6300], [1050000, 6400], [1060000, 6500], [1070000, 6600], [1080000, 6700], [Infinity, 6800]],
+          head: [[168000, 0], [176000, 40], [184000, 80], [192000, 120], [200000, 160], [208000, 200], [216000, 240], [224000, 280], [232000, 320], [240000, 360], [320000, 400], [328000, 540], [336000, 680], [344000, 820], [352000, 960], [360000, 1100], [368000, 1240], [376000, 1380], [384000, 1520], [392000, 1660], [400000, 1800], [408000, 1940], [416000, 2080], [424000, 2220], [432000, 2360], [440000, 2500], [448000, 2640], [456000, 2780], [464000, 2920], [472000, 3060], [480000, 3200], [488000, 3340], [496000, 3480], [504000, 3620], [512000, 3760], [520000, 3900], [528000, 4040], [536000, 4180], [544000, 4320], [552000, 4460], [800000, 4600], [808000, 4680], [816000, 4760], [824000, 4840], [832000, 4920], [840000, 5000], [848000, 5080], [856000, 5160], [864000, 5240], [Infinity, 5320]]
+        },
+        creditDecimal: {
+          single: [[18800, 0.75], [19300, 0.7], [19800, 0.65], [20300, 0.6], [20800, 0.55], [21300, 0.5], [21800, 0.45], [22300, 0.4], [25000, 0.35], [25500, 0.3], [26000, 0.25], [26500, 0.2], [31300, 0.15], [31800, 0.14], [32300, 0.13], [32800, 0.12], [33300, 0.11], [60000, 0.1], [60500, 0.09], [61000, 0.08], [61500, 0.07], [62000, 0.06], [62500, 0.05], [63000, 0.04], [63500, 0.03], [64000, 0.02], [64500, 0.01], [Infinity, 0]],
+          married: [[30000, 0.75], [30500, 0.7], [31000, 0.65], [31500, 0.6], [32000, 0.55], [32500, 0.5], [33000, 0.45], [33500, 0.4], [40000, 0.35], [40500, 0.3], [41000, 0.25], [41500, 0.2], [50000, 0.15], [50500, 0.14], [51000, 0.13], [51500, 0.12], [52000, 0.11], [96000, 0.1], [96500, 0.09], [97000, 0.08], [97500, 0.07], [98000, 0.06], [98500, 0.05], [99000, 0.04], [99500, 0.03], [100000, 0.02], [100500, 0.01], [Infinity, 0]],
+          head: [[24000, 0.75], [24500, 0.7], [25000, 0.65], [25500, 0.6], [26000, 0.55], [26500, 0.5], [27000, 0.45], [27500, 0.4], [34000, 0.35], [34500, 0.3], [35000, 0.25], [35500, 0.2], [44000, 0.15], [44500, 0.14], [45000, 0.13], [45500, 0.12], [46000, 0.11], [74000, 0.1], [74500, 0.09], [75000, 0.08], [75500, 0.07], [76000, 0.06], [76500, 0.05], [77000, 0.04], [77500, 0.03], [78000, 0.02], [78500, 0.01], [Infinity, 0]]
+        },
+        pfmlRate: 0.005,
+        pfmlWageCap: 184500,
+        pfmlLabel: "CT Paid Leave (0.5%)",
+        hasPfml: true
       }
     },
 
