@@ -2542,6 +2542,102 @@
         pfmlWageCap: 184500,
         pfmlLabel: "CT Paid Leave (0.5%)",
         hasPfml: true
+      },
+      SD: {
+        code: "SD",
+        name: "South Dakota",
+        incomeTax: false,
+        flatNote: "No state income tax",
+        // South Dakota 2026 (SD Dept. of Revenue; SD Dept. of
+        // Labor and Regulation): NO state income tax — the
+        // Department of Revenue states South Dakota is one of
+        // seven states that does not impose one — so there is
+        // no state withholding form, no state return and no
+        // city or county wage tax (cities tax sales, not
+        // wages). Reemployment Assistance (unemployment
+        // insurance) is financed entirely by an employer-paid
+        // tax on the first $15,000 of each employee's wages;
+        // DLR states nothing is ever withheld from a paycheck
+        // for it. No employee disability or paid-leave premium.
+        // The state funds itself mainly from sales tax (4.2%
+        // state rate through June 30, 2027), which never runs
+        // through payroll.
+      },
+      VT: {
+        code: "VT",
+        name: "Vermont",
+        incomeTax: true,
+        // Vermont 2026 (VT Dept. of Taxes, GB-1210-2026
+        // withholding guide and 2026 Form IN-114 preliminary
+        // rate schedules; 32 V.S.A. 5811(21), 5822): four
+        // brackets 3.35% / 6.60% / 7.60% / 8.75%, a separate
+        // schedule per filing status, on federal AGI (here:
+        // gross minus pre-tax deductions) minus Vermont's own
+        // standard deduction ($7,850 single / $15,700 married
+        // / $11,800 head) and a $5,400 personal exemption per
+        // person (single and head 1, married 2; dependents and
+        // the extra 65+/blind amount not modelled). Minimum
+        // tax: if federal AGI exceeds $150,000 the tax is at
+        // least 3% of federal AGI (the U.S.-obligation
+        // adjustment is not modelled). Withholding is set on
+        // Form W-4VT ($5,400 per allowance in 2026) and the
+        // GB-1210 tables build in only about half the single
+        // standard deduction, so a $65,000 single stub
+        // withholds about $77.88 a check against a $67.93
+        // liability — this estimates the annual liability and
+        // the difference returns as a refund. Child Care
+        // Contribution (Act 76 of 2023, 32 V.S.A. ch. 246):
+        // employers pay 0.44% of wages subject to Vermont
+        // withholding, no wage cap, and MAY deduct up to one
+        // quarter of it — at most 0.11% of wages — from the
+        // employee; modelled at that 0.11% maximum as its own
+        // line via the shared PFML machinery, charged on
+        // gross wages. Many employers deduct less or nothing.
+        // No city or town wage tax. The 5% charitable credit,
+        // EITC, child tax credit and property-tax credit are
+        // not modelled. Act 164 of 2026 updated federal
+        // conformity to Dec. 31, 2025 but added no Vermont
+        // deduction for tips or overtime, so both stay fully
+        // taxable in Vermont.
+        standardDeduction: {
+          single: 7850,
+          married: 15700, // married filing jointly
+          head: 11800 // head of household
+        },
+        brackets: {
+          single: [[50750, 0.0335], [122850, 0.066],
+            [256300, 0.076], [Infinity, 0.0875]],
+          married: [[84700, 0.0335], [204750, 0.066],
+            [312050, 0.076], [Infinity, 0.0875]],
+          head: [[68000, 0.0335], [175500, 0.066],
+            [284150, 0.076], [Infinity, 0.0875]]
+        },
+        exemptionAllowance: 5400,
+        exemptionCount: { single: 1, married: 2, head: 1 },
+        minimumTax: { agiThreshold: 150000, rate: 0.03 },
+        pfmlRate: 0.0011,
+        pfmlWageCap: Infinity,
+        pfmlLabel: "VT Child Care Contribution (up to 0.11%)",
+        hasPfml: true
+      },
+      WY: {
+        code: "WY",
+        name: "Wyoming",
+        incomeTax: false,
+        flatNote: "No state income tax",
+        // Wyoming 2026 (State of Wyoming; WY Dept. of
+        // Workforce Services): NO individual income tax — the
+        // state does not possess an individual or corporate
+        // income tax — so there is no state withholding form,
+        // no state return and no city or county wage tax.
+        // Unemployment insurance is employer-paid on the first
+        // $33,800 of each employee's 2026 wages, and W.S.
+        // 27-3-503(a) bars deducting contributions from
+        // employee wages. Workers' compensation premiums to
+        // the DWS state fund are likewise an employer cost.
+        // No employee disability or paid-leave premium. The
+        // state funds itself mainly from severance, sales and
+        // property taxes, none of which runs through payroll.
       }
     },
 

@@ -1266,6 +1266,30 @@
       }
       stateTax = Math.max(0, ctTax);
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "VT") {
+      // Vermont: income proxy (gross minus pre-tax deductions —
+      // Vermont starts from federal AGI) minus Vermont's own
+      // standard deduction ($7,850 single / $15,700 married /
+      // $11,800 head) and the $5,400 personal exemption(s),
+      // through four brackets (3.35% / 6.60% / 7.60% / 8.75%,
+      // separate schedule per filing status). Minimum tax:
+      // above $150,000 of federal AGI the tax is at least 3%
+      // of that AGI. Form W-4VT withholding over-withholds
+      // (the GB-1210-2026 tables build in only about half the
+      // single standard deduction); this is the annual
+      // liability. The Child Care Contribution employee share
+      // (at most 0.11% of gross wages, no cap) is computed
+      // below as its own line via the shared PFML machinery.
+      var vtIncome = Math.max(0, annualGross - annualPreTax);
+      var vtExemptions = stateCfg.exemptionAllowance *
+        (stateCfg.exemptionCount[input.filingStatus] || 1);
+      var vtTaxable = Math.max(0, vtIncome -
+        stateCfg.standardDeduction[input.filingStatus] - vtExemptions);
+      stateTax = bracketTax(vtTaxable, stateCfg.brackets[input.filingStatus]);
+      if (vtIncome > stateCfg.minimumTax.agiThreshold) {
+        stateTax = Math.max(stateTax, vtIncome * stateCfg.minimumTax.rate);
+      }
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT
