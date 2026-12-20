@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Dakota Paycheck Calculator — Take-Home Pay (2026)</title>
+<meta name="description" content="North Dakota paycheck calculator 2026: 0% tax up to $49,575 of federal taxable income, then 1.95%. See take-home pay on $65,000 and more.">
+<link rel="canonical" href="https://paycheckscalculators.com/paycheck-calculator/north-dakota">
+<meta property="og:type" content="website">
+<meta property="og:title" content="North Dakota Paycheck Calculator — Take-Home Pay (2026)">
+<meta property="og:description" content="North Dakota paycheck calculator 2026: 0% tax up to $49,575 of federal taxable income, then 1.95%. See take-home pay on $65,000 and more.">
+<meta property="og:url" content="https://paycheckscalculators.com/paycheck-calculator/north-dakota">
+<meta property="og:site_name" content="Paychecks Calculators">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="North Dakota Paycheck Calculator — Take-Home Pay (2026)">
+<meta name="twitter:description" content="North Dakota paycheck calculator 2026: 0% tax up to $49,575 of federal taxable income, then 1.95%. See take-home pay on $65,000 and more.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search,.rate-search{display:block;padding:2px 2px 6px}
+.state-search-input,.rate-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus,.rate-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list,.rate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}.rate-list{max-height:32vh}.nav-drop-label{display:block;padding:9px 10px 2px;margin-top:4px;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6b62}
+.state-list a:not([data-default]),.rate-list a:not([data-default]){display:none}
+.state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
+
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
+  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
+  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
+  .state-list{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "North Dakota Paycheck Calculator",
+  "url": "https://paycheckscalculators.com/paycheck-calculator/north-dakota",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Paychecks Calculators",
+    "url": "https://paycheckscalculators.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://paycheckscalculators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Paycheck Calculator by State",
+      "item": "https://paycheckscalculators.com/paycheck-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "North Dakota Paycheck Calculator",
+      "item": "https://paycheckscalculators.com/paycheck-calculator/north-dakota"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does North Dakota tax a $65,000 salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single filer, no. Federal taxable income on $65,000 is $48,900 after the $16,100 federal standard deduction, which sits inside North Dakota's 0% band up to $49,575. State tax is $0 and take-home pay is $2,092.60 per bi-weekly paycheck."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are North Dakota's income tax rates for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three rates on federal taxable income: 0% up to $49,575 single ($82,800 married filing jointly, $66,400 head of household), 1.95% above that, and 2.50% over $250,400 single. There is no separate North Dakota standard deduction or personal exemption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a North Dakota withholding form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Employers withhold North Dakota tax using your federal Form W-4 and the Tax Commissioner's tables. Supplemental wages such as bonuses paid separately may be withheld at a flat 1.50%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I live in Minnesota and work in Fargo. Which state taxes me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minnesota only. North Dakota has reciprocity agreements with Minnesota and Montana, so wages are taxed by your home state. There is no reciprocity with South Dakota."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a city income tax in Fargo or Bismarck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. No North Dakota city or county levies a wage or income tax, and there is no employee paid-leave or disability premium. Unemployment insurance is paid by employers only."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/alaska">Alaska</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/connecticut">Connecticut</a>
+<a href="/paycheck-calculator/delaware">Delaware</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maine">Maine</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/mississippi">Mississippi</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/montana">Montana</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-hampshire">New Hampshire</a>
+<a href="/paycheck-calculator/new-mexico">New Mexico</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/north-dakota" class="active">North Dakota</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/rhode-island">Rhode Island</a>
+<a href="/paycheck-calculator/south-carolina">South Carolina</a>
+<a href="/paycheck-calculator/south-dakota">South Dakota</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/vermont">Vermont</a>
+<a href="/paycheck-calculator/west-virginia">West Virginia</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+<a href="/paycheck-calculator/wyoming">Wyoming</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+<span class="nav-drop-label">Hourly to Salary</span>
+<span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
+<span class="rate-list">
+<a href="/hourly-to-salary/15-an-hour" aria-label="$15 an hour is how much a year">$15 an hour</a>
+<a href="/hourly-to-salary/20-an-hour" data-default aria-label="$20 an hour is how much a year">$20 an hour</a>
+<a href="/hourly-to-salary/21-an-hour" aria-label="$21 an hour is how much a year">$21 an hour</a>
+<a href="/hourly-to-salary/22-an-hour" aria-label="$22 an hour is how much a year">$22 an hour</a>
+<a href="/hourly-to-salary/23-an-hour" aria-label="$23 an hour is how much a year">$23 an hour</a>
+<a href="/hourly-to-salary/24-an-hour" aria-label="$24 an hour is how much a year">$24 an hour</a>
+<a href="/hourly-to-salary/25-an-hour" data-default aria-label="$25 an hour is how much a year">$25 an hour</a>
+<a href="/hourly-to-salary/26-an-hour" aria-label="$26 an hour is how much a year">$26 an hour</a>
+<a href="/hourly-to-salary/27-an-hour" aria-label="$27 an hour is how much a year">$27 an hour</a>
+<a href="/hourly-to-salary/28-an-hour" aria-label="$28 an hour is how much a year">$28 an hour</a>
+<a href="/hourly-to-salary/30-an-hour" data-default aria-label="$30 an hour is how much a year">$30 an hour</a>
+<a href="/hourly-to-salary/32-an-hour" aria-label="$32 an hour is how much a year">$32 an hour</a>
+<a href="/hourly-to-salary/35-an-hour" data-default aria-label="$35 an hour is how much a year">$35 an hour</a>
+<a href="/hourly-to-salary/40-an-hour" data-default aria-label="$40 an hour is how much a year">$40 an hour</a>
+<a href="/hourly-to-salary/50-an-hour" aria-label="$50 an hour is how much a year">$50 an hour</a>
+</span>
+<span class="rate-none" hidden>No rate found</span>
+<a class="rate-all" href="/hourly-to-salary">All rates →</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/paycheck-calculator">Paycheck Calculator by State</a> › North Dakota Paycheck Calculator</p>
+<h1>North Dakota Paycheck Calculator</h1>
+<p class="lede">North Dakota has an income tax, but most paychecks never meet it: the first $49,575 of federal taxable income is taxed at 0% for a single filer. On a $65,000 salary in Fargo, Bismarck or Grand Forks, single and paid every two weeks, state tax is $0 and take-home pay is <strong>$2,092.60 per paycheck</strong> ($54,407.50 a year) — the same as Texas.</p>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · Tax figures last verified December 2026 against official IRS and North Dakota sources.</p>
+<section class="calculator" id="paycheck-calculator" data-state="ND" data-lock-state="true" aria-label="North Dakota paycheck calculator">
+  <div class="calc-grid">
+    <form id="calc-form" novalidate>
+      <div class="locked-note">State is set to <strong>North Dakota</strong> on this page. Need a different state? Try the <a href="/paycheck-calculator/texas">Texas</a>, <a href="/paycheck-calculator/florida">Florida</a>, <a href="/paycheck-calculator/ohio">Ohio</a>, <a href="/paycheck-calculator/california">California</a>, <a href="/paycheck-calculator/illinois">Illinois</a>, <a href="/paycheck-calculator/georgia">Georgia</a>, <a href="/paycheck-calculator/pennsylvania">Pennsylvania</a>, <a href="/paycheck-calculator/new-york">New York</a>, <a href="/paycheck-calculator/washington">Washington</a>, <a href="/paycheck-calculator/arizona">Arizona</a>, <a href="/paycheck-calculator/virginia">Virginia</a>, <a href="/paycheck-calculator/north-carolina">North Carolina</a>, <a href="/paycheck-calculator/new-jersey">New Jersey</a>, <a href="/paycheck-calculator/michigan">Michigan</a>, <a href="/paycheck-calculator/oregon">Oregon</a>, <a href="/paycheck-calculator/maryland">Maryland</a>, <a href="/paycheck-calculator/indiana">Indiana</a>, <a href="/paycheck-calculator/colorado">Colorado</a>, <a href="/paycheck-calculator/utah">Utah</a>, <a href="/paycheck-calculator/wisconsin">Wisconsin</a>, <a href="/paycheck-calculator/alabama">Alabama</a>, <a href="/paycheck-calculator/oklahoma">Oklahoma</a>, <a href="/paycheck-calculator/massachusetts">Massachusetts</a>, <a href="/paycheck-calculator/tennessee">Tennessee</a>, <a href="/paycheck-calculator/missouri">Missouri</a>, <a href="/paycheck-calculator/nevada">Nevada</a>, <a href="/paycheck-calculator/minnesota">Minnesota</a>, <a href="/paycheck-calculator/iowa">Iowa</a>, <a href="/paycheck-calculator/louisiana">Louisiana</a>, <a href="/paycheck-calculator/arkansas">Arkansas</a>, <a href="/paycheck-calculator/idaho">Idaho</a>, <a href="/paycheck-calculator/kansas">Kansas</a>, <a href="/paycheck-calculator/kentucky">Kentucky</a>, <a href="/paycheck-calculator/hawaii">Hawaii</a>, <a href="/paycheck-calculator/nebraska">Nebraska</a>, <a href="/paycheck-calculator/maine">Maine</a>, <a href="/paycheck-calculator/south-carolina">South Carolina</a>, <a href="/paycheck-calculator/montana">Montana</a>, <a href="/paycheck-calculator/new-mexico">New Mexico</a>, <a href="/paycheck-calculator/mississippi">Mississippi</a>, <a href="/paycheck-calculator/delaware">Delaware</a>, <a href="/paycheck-calculator/alaska">Alaska</a>, <a href="/paycheck-calculator/rhode-island">Rhode Island</a>, <a href="/paycheck-calculator/connecticut">Connecticut</a>, <a href="/paycheck-calculator/vermont">Vermont</a>, or <a href="/paycheck-calculator/wyoming">Wyoming</a> calculator.</div>
+      <div class="field">
+        <label for="calc-state">State</label>
+        <select id="calc-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="OH">Ohio</option><option value="CA">California</option><option value="IL">Illinois</option><option value="GA">Georgia</option><option value="PA">Pennsylvania</option><option value="NY">New York</option><option value="WA">Washington</option><option value="AZ">Arizona</option><option value="VA">Virginia</option><option value="NC">North Carolina</option><option value="NJ">New Jersey</option><option value="MI">Michigan</option><option value="OR">Oregon</option><option value="MD">Maryland</option><option value="IN">Indiana</option><option value="CO">Colorado</option><option value="UT">Utah</option><option value="WI">Wisconsin</option><option value="AL">Alabama</option><option value="OK">Oklahoma</option><option value="MA">Massachusetts</option><option value="TN">Tennessee</option><option value="MO">Missouri</option><option value="NV">Nevada</option><option value="MN">Minnesota</option><option value="IA">Iowa</option><option value="LA">Louisiana</option><option value="AR">Arkansas</option><option value="ID">Idaho</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="HI">Hawaii</option><option value="NE">Nebraska</option><option value="ME">Maine</option><option value="SC">South Carolina</option><option value="MT">Montana</option><option value="NM">New Mexico</option><option value="MS">Mississippi</option><option value="DE">Delaware</option><option value="AK">Alaska</option><option value="RI">Rhode Island</option><option value="CT">Connecticut</option><option value="SD">South Dakota</option><option value="VT">Vermont</option><option value="WY">Wyoming</option>
+<option value="NH">New Hampshire</option>
+<option value="ND" selected>North Dakota</option>
+<option value="WV">West Virginia</option></select>
+      </div>
+      <div class="field">
+        <label for="calc-pay-type">How are you paid?</label>
+        <select id="calc-pay-type">
+          <option value="salary" selected>Salary</option>
+          <option value="hourly">Hourly wage</option>
+        </select>
+      </div>
+      <div id="salary-fields">
+        <div class="input-row">
+          <div class="field"><label for="calc-salary">Salary amount ($)</label><input type="number" id="calc-salary" value="65000" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-salary-basis">Salary is</label><select id="calc-salary-basis"><option value="annual" selected>Per year</option><option value="perPeriod">Per paycheck</option></select></div>
+        </div>
+      </div>
+      <div id="hourly-fields" style="display:none">
+        <div class="input-row">
+          <div class="field"><label for="calc-hourly-rate">Hourly rate ($)</label><input type="number" id="calc-hourly-rate" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="calc-hours">Hours per week</label><input type="number" id="calc-hours" value="40" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calc-frequency">Pay frequency</label>
+        <select id="calc-frequency">
+          <option value="weekly">Weekly (52 paychecks)</option>
+          <option value="biweekly" selected>Bi-weekly — every 2 weeks (26)</option>
+          <option value="semimonthly">Semi-monthly — twice a month (24)</option>
+          <option value="monthly">Monthly (12)</option>
+          <option value="annual">Annual (1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-filing">Filing status</label>
+        <select id="calc-filing">
+          <option value="single" selected>Single</option>
+          <option value="married">Married filing jointly</option>
+          <option value="head">Head of household</option>
+        </select>
+      </div>
+      <div class="field" id="location-row" style="display:none">
+        <label for="calc-location">Where do you live? (New York only)</label>
+        <select id="calc-location">
+          <option value="outside" selected>Outside New York City</option>
+          <option value="nyc">New York City resident</option>
+          <option value="yonkers">Yonkers resident</option>
+        </select>
+        <div class="hint">Only applies when your state is New York: New York City residents pay the city income tax on top of state tax, and Yonkers residents pay a surcharge of 16.75% of their state tax.</div>
+      </div>
+      <div class="field" id="local-row" style="display:none">
+        <label for="calc-local-rate">Local income tax rate % (optional)</label>
+        <input type="number" id="calc-local-rate" value="0" min="0" step="any" inputmode="decimal">
+        <div class="hint">Only applies in states with a local income tax. North Dakota has none, so leave at 0.</div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced options (W-4 and deductions)</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="calc-dependents">Dependents amount — Form W-4 Step 3 ($ per year)</label>
+          <input type="number" id="calc-dependents" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">The annual amount from Step 3 of your W-4 (for example $2,000 per qualifying child under 17). It reduces your federal tax in this estimate.</div>
+        </div>
+        <div class="field">
+          <label for="calc-pretax">Pre-tax deductions ($ per paycheck)</label>
+          <input type="number" id="calc-pretax" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Traditional 401(k), HSA and similar. Modelled like a 401(k): they lower income tax but not Social Security/Medicare tax.</div>
+        </div>
+        <div class="field">
+          <label for="calc-extra-withholding">Extra withholding ($ per paycheck)</label>
+          <input type="number" id="calc-extra-withholding" value="0" min="0" step="any" inputmode="decimal">
+          <div class="hint">Any extra amount from Step 4(c) of your W-4. Added to your federal tax.</div>
+        </div>
+      </details>
+      <button class="calc-btn" id="calc-btn" type="button">Calculate my take-home pay</button>
+      <p class="small">Uses 2026 tax tables. Results update automatically as you type.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Your estimated take-home pay in North Dakota</h2>
+      <div class="net-big" id="res-net-period">$2,092.60</div>
+      <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$54,407.50 per year</span></div>
+      <div class="bar" role="img" aria-label="Breakdown of gross pay">
+        <div id="bar-net" title="Take-home: $54,407.50 (83.7%)" style="background:var(--net);width:83.70384615384616%"></div>
+        <div id="bar-fed" title="Federal tax: $5,620.00 (8.6%)" style="background:var(--fed);width:8.646153846153846%"></div>
+        <div id="bar-ss" title="Social Security: $4,030.00 (6.2%)" style="background:var(--ss);width:6.2%"></div>
+        <div id="bar-med" title="Medicare: $942.50 (1.5%)" style="background:var(--med);width:1.4500000000000002%"></div>
+        <div id="bar-state" title="State/local tax: $0.00 (0.0%)" style="background:var(--state);width:0%"></div>
+        <div id="bar-pretax" title="Pre-tax deductions: $0.00 (0.0%)" style="background:var(--pretax);width:0%"></div>
+      </div>
+      <div class="bar-legend" id="bar-legend"><span>Take-home 83.7%</span><span>Federal tax 8.6%</span><span>Social Security 6.2%</span><span>Medicare 1.5%</span></div>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,500.00</td><td>$65,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$-0.00</td><td>$-0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$216.15</td><td>−$5,620.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$155.00</td><td>−$4,030.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$36.25</td><td>−$942.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>$-0.00</td><td>$-0.00</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$2,092.60</td><td>$54,407.50</td></tr></tbody></table>
+      <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2026 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
+    </div>
+  </div>
+</section>
+<div class="card">
+<h2 style="margin-top:.2em">North Dakota paycheck quick facts (2026)</h2>
+<table class="data">
+<tbody>
+<tr><td><strong>State income tax</strong></td><td>0% up to $49,575 of federal taxable income (single), then 1.95%, then 2.50% over $250,400</td></tr>
+<tr><td><strong>Starting point</strong></td><td>Federal taxable income — the federal standard deduction is already subtracted; no separate North Dakota deduction</td></tr>
+<tr><td><strong>Married / head of household</strong></td><td>0% up to $82,800 married filing jointly and $66,400 head of household</td></tr>
+<tr><td><strong>Withholding form</strong></td><td>No state form — employers use your federal Form W-4</td></tr>
+<tr><td><strong>Local wage tax</strong></td><td>None — no North Dakota city or county taxes wages</td></tr>
+<tr><td><strong>Employee payroll lines</strong></td><td>None — unemployment insurance and workers' comp are employer-paid</td></tr>
+<tr><td><strong>Minimum wage</strong></td><td>$7.25 an hour, the federal rate; tipped cash wage at least $4.86</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">A tax with a very long zero</h2>
+<p>North Dakota rebuilt its income tax in 2023 into one of the simplest systems in America: three rates, and the first one is <strong>zero</strong>. The tax starts from your <strong>federal taxable income</strong> — the number left after the federal standard deduction ($16,100 single in 2026) — and then charges 0% on the first $49,575 of it for a single filer, 1.95% on the next stretch, and 2.50% only above $250,400. Married couples filing jointly get a zero band up to $82,800; heads of household up to $66,400. The Tax Commissioner notes the 2.50% top rate is the lowest of any state with a broad-based income tax.</p>
+<p>Do the arithmetic on an ordinary salary and the result surprises people. A single worker earning $65,000 has federal taxable income of $65,000 minus $16,100, which is $48,900 — <strong>below the $49,575 line</strong>, so North Dakota tax is exactly $0. The state line on the stub is empty, and take-home pay matches no-tax Texas dollar for dollar: $2,092.60 per bi-weekly check. A single salary has to pass about $65,675 before the first dollar of North Dakota tax appears, and even at $100,000 the whole year's state tax is only $669.34 — about $25.74 a check.</p>
+<p>This is why North Dakota belongs in any honest conversation about low-tax states, even though it is never on the 'no income tax' lists. Our guide to <a href="/blog/states-with-no-income-tax">states with no income tax</a> covers the nine that charge nothing at all; North Dakota is the closest thing to a tenth for most wage earners. The catch, if it is one, is that the zero band is fixed in law while wages rise — a raise eventually carries you over the line, at 1.95 cents on each extra dollar.</p>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">Withholding off your federal W-4</h2>
+<p>North Dakota is one of the few taxing states with <strong>no withholding form of its own</strong>. Your employer takes the federal Form W-4 you filled in on day one and runs it through the Tax Commissioner's percentage or wage-bracket tables. Because the zero band is so wide, the tables withhold nothing at all until annualised pay passes roughly $57,625 for a single filer — so if a state line suddenly appears on a Fargo stub after a raise or a bonus, that is the system working, not an error. Bonuses and other supplemental wages paid separately may be withheld at a flat 1.50%.</p>
+<p>Two border rules matter here. North Dakota has <strong>reciprocity with Minnesota and Montana</strong>: live in Moorhead, Minnesota and work in Fargo, and you are taxed only by Minnesota; live in Fargo and work across the river, and only North Dakota taxes you — which, at most salaries, means no state tax at all. The same arrangement covers the Montana line around Sidney and the Bakken. There is no reciprocity with South Dakota, so a worker who lives in South Dakota and works in North Dakota still faces North Dakota withholding once pay is high enough, with a credit mechanism on the return.</p>
+<p>If your pay crosses into tax territory mid-year, do not panic about the earlier checks. Withholding is an estimate settled on Form ND-1 in April; our explainer on <a href="/blog/why-is-my-paycheck-different-every-month">why a paycheck changes from month to month</a> covers the other usual reasons a stub moves.</p>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">Oil money, farm money and the quiet stub</h2>
+<p>Why can North Dakota afford a zero band this wide? Partly because the state collects heavily elsewhere — oil and gas production and extraction taxes from the Bakken, plus sales tax — and partly because it chose to return revenue by shrinking the income tax rather than sending cheques. For a wage earner the practical effect is a stub with almost nothing on it: no city wage tax in Fargo, Bismarck or Minot, no employee disability or paid-leave premium, and unemployment insurance financed entirely by employers on the first $46,600 of wages in 2026. Workers' compensation through Workforce Safety &amp; Insurance is likewise an employer cost that may not be deducted from your pay.</p>
+<p>Seasonal and energy work still needs care. A few huge overtime months in the oilfield can push annualised withholding up even if the year's final tax stays small, because each check is withheld as if that pace continued all year. Price the extra hours first with our <a href="/overtime-calculator">overtime calculator</a>, then run the full salary here to see the annual picture. Farm and ranch wages follow the same state rules as any other wages; the special estimated-tax timing for farmers does not change what an employer withholds.</p>
+<p>One more quiet advantage: because North Dakota starts from federal taxable income, anything that lowers your federal taxable income — a 401(k) contribution above all — also lowers the base North Dakota sees, and can keep a salary under the zero line for longer. The method is set out on our <a href="/how-we-calculate">How We Calculate</a> page.</p>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">North Dakota take-home pay examples (2026)</h2>
+<p>Single filer, paid bi-weekly, no pre-tax deductions. Watch the state column stay at zero until salary passes the mid-$60,000s:</p>
+<table class="data">
+<thead><tr><th>Salary</th><th>Gross per paycheck</th><th>State tax per paycheck</th><th>Take-home per paycheck</th><th>Take-home per year</th></tr></thead>
+<tbody>
+<tr><td>$30,000</td><td>$1,153.85</td><td>$0.00</td><td>$1,010.96</td><td>$26,285.00</td></tr>
+<tr><td>$40,000</td><td>$1,538.46</td><td>$0.00</td><td>$1,320.00</td><td>$34,320.00</td></tr>
+<tr><td>$50,000</td><td>$1,923.08</td><td>$0.00</td><td>$1,629.04</td><td>$42,355.00</td></tr>
+<tr><td>$65,000</td><td>$2,500.00</td><td>$0.00</td><td>$2,092.60</td><td>$54,407.50</td></tr>
+<tr><td>$80,000</td><td>$3,076.92</td><td>$10.74</td><td>$2,493.49</td><td>$64,830.66</td></tr>
+<tr><td>$100,000</td><td>$3,846.15</td><td>$25.74</td><td>$3,019.64</td><td>$78,510.66</td></tr>
+<tr><td>$120,000</td><td>$4,615.38</td><td>$40.74</td><td>$3,545.79</td><td>$92,190.66</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">How pay works in North Dakota</h2>
+<p><strong>Minimum wage, tips and overtime.</strong> North Dakota follows the federal minimum wage of <strong>$7.25 an hour</strong>, with a tipped cash wage of at least $4.86 as long as tips bring the total to $7.25. Overtime is time and a half after 40 hours in a week under the federal rule. In energy, agriculture and healthcare, long weeks are common; a <a href="/hourly-to-salary/25-an-hour">$25 an hour</a> job with regular overtime can cross the state-tax line even though the base salary would not.</p>
+<p><strong>Two incomes, one zero band.</strong> Married couples should note the joint zero band is $82,800 of federal taxable income — generous, but not double the single band. Two $65,000 salaries filing jointly do owe some North Dakota tax, while the same two people filing as two single earners in different households would owe none. The calculator's filing-status switch shows the difference honestly.</p>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">When does North Dakota tax actually start?</h2>
+<p>The cleanest way to see the zero band is in salary terms. A single filer with no pre-tax deductions owes no North Dakota tax until salary passes about <strong>$65,675</strong> — the $49,575 zero band plus the $16,100 federal standard deduction. A head of household reaches roughly $90,550 before tax starts ($66,400 plus $24,150), and a married couple filing jointly about $115,000 on one income ($82,800 plus $32,200). Pre-tax 401(k) contributions push every one of those lines higher, dollar for dollar, because they shrink federal taxable income before North Dakota ever sees it.</p>
+<p>Above the line, the slope is gentle. Each extra $1,000 of salary costs $19.50 of state tax at the 1.95% rate — about 75 cents a bi-weekly check — until federal taxable income passes $250,400 single, where 2.50% applies. Even a $200,000 single salary owes only $2,619.34 of North Dakota tax for the year. Compare that with Minnesota across the river, where the same $65,000 salary already owes over $3,000 of state tax plus a paid-leave premium, and the Fargo–Moorhead border becomes one of the most valuable address decisions in the Midwest.</p>
+<p>Withholding follows the same shape with a small cushion: the Tax Commissioner's tables start withholding only once annualised pay passes roughly $57,625 for a single filer, and amounts under a dollar need not be withheld at all. If a state line appears after a bonus, remember supplemental wages paid separately may be withheld at a flat 1.50% even when your salary alone would owe nothing; the difference settles on Form ND-1. Our explainer on <a href="/blog/how-much-tax-is-taken-out-of-my-paycheck">how much tax is taken out of a paycheck</a> puts the federal, FICA and state layers in order.</p>
+<p>Retirement keeps the pattern. North Dakota subtracts Social Security benefits that were taxed federally, and military retirement pay has its own deduction, so many retired households owe no state tax at all. Combined with the wage zero band, the state quietly offers one of the lightest lifetime income-tax burdens in the country — the trade-off being sales tax and a long winter, neither of which appears on a paycheck.</p>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">Frequently asked questions about North Dakota paychecks</h2>
+<details><summary>Does North Dakota tax a $65,000 salary?</summary><p>For a single filer, no. Federal taxable income on $65,000 is $48,900 after the $16,100 federal standard deduction, which sits inside North Dakota's 0% band up to $49,575. State tax is $0 and take-home pay is $2,092.60 per bi-weekly paycheck.</p></details>
+<details><summary>What are North Dakota's income tax rates for 2026?</summary><p>Three rates on federal taxable income: 0% up to $49,575 single ($82,800 married filing jointly, $66,400 head of household), 1.95% above that, and 2.50% over $250,400 single. There is no separate North Dakota standard deduction or personal exemption.</p></details>
+<details><summary>Is there a North Dakota withholding form?</summary><p>No. Employers withhold North Dakota tax using your federal Form W-4 and the Tax Commissioner's tables. Supplemental wages such as bonuses paid separately may be withheld at a flat 1.50%.</p></details>
+<details><summary>I live in Minnesota and work in Fargo. Which state taxes me?</summary><p>Minnesota only. North Dakota has reciprocity agreements with Minnesota and Montana, so wages are taxed by your home state. There is no reciprocity with South Dakota.</p></details>
+<details><summary>Is there a city income tax in Fargo or Bismarck?</summary><p>No. No North Dakota city or county levies a wage or income tax, and there is no employee paid-leave or disability premium. Unemployment insurance is paid by employers only.</p></details>
+</div>
+<h2>Compare nearby states</h2>
+<div class="state-cards">
+<a class="state-card" href="/paycheck-calculator/minnesota"><span class="state-badge" aria-hidden="true">MN</span><h3>Minnesota Paycheck Calculator</h3><p>Across the river, Minnesota charges 5.35%–9.85% plus a paid-leave premium; the same salary takes home $1,970.19 a check — about $122 less.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/paycheck-calculator/montana"><span class="state-badge" aria-hidden="true">MT</span><h3>Montana Paycheck Calculator</h3><p>West of North Dakota, Montana starts at 4.7% from the first taxable dollar; the same salary takes home $2,003.69 a check.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/paycheck-calculator/south-dakota"><span class="state-badge" aria-hidden="true">SD</span><h3>South Dakota Paycheck Calculator</h3><p>South of the line there is no income tax at all — and at $65,000 the take-home is identical to North Dakota's: $2,092.60 a check.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="state-card" href="/overtime-calculator"><span class="state-badge" aria-hidden="true">OT</span><h3>Overtime Calculator</h3><p>Oilfield and harvest weeks run long. Price 1.5× hours per week and per paycheck before they push you over the zero band.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+</div>
+<div class="card">
+<h2 style="margin-top:.2em">Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/payments/tax-withholding">IRS — Tax Withholding Estimator and federal withholding</a></li>
+<li><a href="https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf">North Dakota Tax Commissioner — Form ND-1ES 2026 and Tax Rate Schedules</a></li>
+<li><a href="https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2026-iit/2026-income-tax-withholding-rates-booklet.pdf">North Dakota Tax Commissioner — 2026 Income Tax Withholding Rates and Instructions</a></li>
+<li><a href="https://www.tax.nd.gov/tax-types">North Dakota Tax Commissioner — Tax Types</a></li>
+</ul>
+</div>
+</div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/hourly-to-salary">Hourly to Salary Calculator</a></li>
+<li><a href="/salary-to-hourly">Salary to Hourly Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script src="/assets/js/tax-data.js"></script>
+<script src="/assets/js/paycheck-engine.js"></script>
+<script src="/assets/js/calculator.js"></script>
+<script>(function(){function setup(inputSel,listSel,noneSel,match){var i=document.querySelector(inputSel);if(!i)return;var links=[].slice.call(document.querySelectorAll(listSel+" a"));var none=document.querySelector(noneSel);function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?match(a,q):a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});}setup(".state-search-input",".state-list",".state-none",function(a,q){return a.textContent.toLowerCase().indexOf(q)>-1;});setup(".rate-search-input",".rate-list",".rate-none",function(a,q){var d=q.replace(/[^0-9]/g,"");if(d){var r=a.textContent.replace(/[^0-9]/g,"");return r.indexOf(d)===0;}return a.textContent.toLowerCase().indexOf(q)>-1;});})();</script>
+</body>
+</html>
