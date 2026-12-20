@@ -1290,6 +1290,35 @@
         stateTax = Math.max(stateTax, vtIncome * stateCfg.minimumTax.rate);
       }
     }
+    if (stateCfg && stateCfg.incomeTax && input.state === "ND") {
+      // North Dakota: starts from FEDERAL taxable income
+      // (federalTaxable already subtracts the federal
+      // standard deduction), then 0% to $49,575 single /
+      // $82,800 married / $66,400 head, 1.95% above, 2.50%
+      // over $250,400 / $304,850 / $277,600 (2026 ND-1ES
+      // schedules). At $65,000 single federal taxable is
+      // $48,900, so ND tax is $0. Credits not modelled.
+      stateTax = bracketTax(federalTaxable,
+        stateCfg.brackets[input.filingStatus]);
+    }
+    if (stateCfg && stateCfg.incomeTax && input.state === "WV") {
+      // West Virginia: federal AGI proxy (gross minus
+      // pre-tax) minus $2,000 exemption(s), no standard
+      // deduction, five brackets 2.11%-4.58% (SB 392 5%
+      // cut retroactive to Jan. 1, 2026), same schedule
+      // for single/married/head. Earned income exclusion:
+      // federal AGI <= $10,000 excludes earned income.
+      var wvIncome = Math.max(0, annualGross - annualPreTax);
+      if (wvIncome <= 10000) {
+        stateTax = 0;
+      } else {
+        var wvTaxable = Math.max(0, wvIncome -
+          stateCfg.exemptionAllowance *
+            (stateCfg.exemptionCount[input.filingStatus] || 1));
+        stateTax = bracketTax(wvTaxable,
+          stateCfg.brackets[input.filingStatus]);
+      }
+    }
     if (stateCfg && stateCfg.incomeTax && input.state === "PA") {
       // Pennsylvania: flat 3.07% of GROSS wages. Unlike every other
       // state on this site, pre-tax deductions (401(k) etc.) do NOT

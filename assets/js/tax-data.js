@@ -2638,6 +2638,66 @@
         // No employee disability or paid-leave premium. The
         // state funds itself mainly from severance, sales and
         // property taxes, none of which runs through payroll.
+      },
+      NH: {
+        code: "NH",
+        name: "New Hampshire",
+        incomeTax: false,
+        flatNote: "No state income tax",
+        // New Hampshire 2026 (NH Dept. of Revenue
+        // Administration): NO income tax on W-2 wages.
+        // The old Interest & Dividends Tax (RSA 77) never
+        // touched wages and was repealed for taxable
+        // periods beginning after Dec. 31, 2024 (5% before
+        // 2024, 4% in 2024 periods, 3% final). No state
+        // withholding form, no city wage tax, no employee
+        // disability/paid-leave premium. Property tax is
+        // the big local tax but never runs through payroll.
+      },
+      ND: {
+        code: "ND",
+        name: "North Dakota",
+        incomeTax: true,
+        // North Dakota 2026 (Office of State Tax
+        // Commissioner, Form ND-1ES 2026 rate schedules;
+        // 2026 withholding booklet): tax starts from
+        // FEDERAL taxable income (federal standard
+        // deduction already inside), then 0% up to the
+        // threshold, 1.95%, then 2.50% at the top — the
+        // lowest top rate of any broad-based state income
+        // tax. No ND deduction/exemption of its own, no
+        // city wage tax, no employee premium. Reciprocity
+        // with Minnesota and Montana.
+        brackets: {
+          single: [[49575, 0], [250400, 0.0195], [Infinity, 0.025]],
+          married: [[82800, 0], [304850, 0.0195], [Infinity, 0.025]],
+          head: [[66400, 0], [277600, 0.0195], [Infinity, 0.025]]
+        }
+      },
+      WV: {
+        code: "WV",
+        name: "West Virginia",
+        incomeTax: true,
+        // West Virginia 2026 (WV Tax Division, SB 392
+        // signed Mar. 31, 2026: every rate cut 5%
+        // retroactive to Jan. 1, 2026, W. Va. Code
+        // 11-21-4j): starts from federal AGI, NO standard
+        // deduction, $2,000 personal exemption per
+        // exemption (taxpayer/spouse modelled; dependents
+        // disclosed-not-modelled), five brackets
+        // 2.11%-4.58%, same schedule single/married/head
+        // (joint brackets do not double). Low-income
+        // earned income exclusion (federal AGI <= $10,000)
+        // modelled. City service fees (e.g. Charleston
+        // $3/week withheld) disclosed-not-modelled.
+        standardDeduction: { single: 0, married: 0, head: 0 },
+        exemptionAllowance: 2000,
+        exemptionCount: { single: 1, married: 2, head: 1 },
+        brackets: {
+          single: [[10000, 0.0211], [25000, 0.0281], [40000, 0.0316], [60000, 0.0422], [Infinity, 0.0458]],
+          married: [[10000, 0.0211], [25000, 0.0281], [40000, 0.0316], [60000, 0.0422], [Infinity, 0.0458]],
+          head: [[10000, 0.0211], [25000, 0.0281], [40000, 0.0316], [60000, 0.0422], [Infinity, 0.0458]]
+        }
       }
     },
 
