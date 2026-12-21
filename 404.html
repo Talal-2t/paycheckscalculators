@@ -170,12 +170,17 @@ ul.tight li{margin:.3em 0}
 .state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
 .main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
-  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
-  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
   .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
@@ -256,6 +261,7 @@ ul.tight li{margin:.3em 0}
 <a href="/overtime-calculator">Overtime Calculator</a>
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
@@ -287,7 +293,7 @@ ul.tight li{margin:.3em 0}
 <h1>Page not found</h1>
 <p class="lede">The page you are looking for does not exist — it may have been moved, or the address may have a typo in it. Everything on this site is free, so pick a calculator below and keep going.</p>
 <div class="tool-cards">
-<a class="tool-card" href="/"><span class="tool-badge tb-pay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><h2>Paycheck Calculator</h2><p>Estimate your take-home pay after federal tax, FICA and state tax — with calculators for 35 states plus New York City.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<a class="tool-card" href="/"><span class="tool-badge tb-pay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><h2>Paycheck Calculator</h2><p>Estimate your take-home pay after federal tax, FICA and state tax — with calculators for 50 states plus New York City.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="tool-card" href="/overtime-calculator"><span class="tool-badge tb-ot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h2>Overtime Calculator</h2><p>See what extra hours pay at time and a half (1.5×) or double time (2×) — per week, per paycheck and per year.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="tool-card" href="/loan-payment-calculator"><span class="tool-badge tb-loan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.3 9.3h.01M17.7 14.7h.01"/></svg></span><h2>Loan Payment Calculator</h2><p>Work out the monthly payment, total interest and total cost of any fixed-rate loan — and what extra payments save.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="tool-card" href="/cd-calculator"><span class="tool-badge tb-cd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5 11 11.5l3 2.5 4.5-5"/><path d="M15 9h3.5v3.5"/></svg></span><h2>CD Calculator</h2><p>See what a certificate of deposit will be worth at maturity — the end balance, the interest earned and the APY.</p><span class="card-cta">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>

@@ -171,12 +171,17 @@ ul.tight li{margin:.3em 0}
 .state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
 .main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
-  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
-  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
   .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
@@ -277,6 +282,7 @@ ul.tight li{margin:.3em 0}
 <a href="/overtime-calculator">Overtime Calculator</a>
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
@@ -419,6 +425,9 @@ ul.tight li{margin:.3em 0}
 
 <h2>The CD calculator</h2>
 <p>Our <a href="/cd-calculator">CD calculator</a> uses the standard compound interest formula A = P(1 + r/n)<sup>nt</sup>, where P is the deposit, r the annual rate, n the number of compounding periods a year and t the term in years. The rate semantics follow the usual convention: if you choose annual compounding, the rate you enter is treated as the APY; for semiannual, quarterly, monthly or daily compounding it is treated as the APR, and we convert it to the equivalent APY, (1 + r/n)<sup>n</sup> − 1, which is shown in the results. Continuous compounding uses A = Pe<sup>rt</sup> and an APY of e<sup>r</sup> − 1. Balances are computed in full precision and rounded to the cent only for display, and the year-by-year and month-by-month accumulation schedules are valued from the same formula at each anniversary and month-end. If you enter a marginal tax rate, we subtract that percentage of the interest earned to show an after-tax interest figure and after-tax end balance; CD interest is taxed as ordinary income in the year it is earned, but your real liability depends on your full tax situation, so treat the after-tax figures as estimates like everything else here. Early withdrawal penalties are not modelled — the calculator assumes the CD is held to maturity.</p>
+
+<h2>The bonus tax calculator</h2>
+<p>The <a href="/bonus-tax-calculator">bonus tax calculator</a> models a bonus paid separately from regular wages. Federal withholding uses the IRS Publication 15 supplemental-wage rate: a flat 22%, with 37% on supplemental wages above $1,000,000 in the year (the calculator treats the entered bonus as the year's supplemental wages). Social Security is 6.2% only on the part of the bonus still under the $184,500 wage base, Medicare is 1.45% on the whole bonus, and the 0.9% Additional Medicare Tax withholding applies to the part that takes year-to-date wages over $200,000 — which is why the calculator asks for year-to-date wages, and states its assumption plainly when that box is left blank. California uses its official 10.23% bonus rate plus 1.3% SDI; New York uses 11.70% plus Paid Family Leave at 0.432% capped at $411.91 a year, and New York City adds 4.25% (New York DBL, at most $0.60 a week, is not modelled). Every other state is an estimate: the marginal state tax, plus employee payroll premiums our engine models, on the bonus on top of year-to-date wages or a $65,000 salary, single filer, county and city taxes excluded. The aggregate withholding method some employers use instead of the flat 22% is explained on the calculator page but not modelled.</p>
 
 <h2>Update cycle</h2>
 <p>Tax tables change every year. We rebuild this site's single tax-data file every <strong>January</strong> with the new year's IRS, SSA and state figures, and we correct it sooner whenever an official source changes mid-year (as happened in Ohio in 2026, when new withholding guidance took effect during the year). Every calculator page states the tax year it uses. If you spot a figure that disagrees with an official source, please <a href="/contact">tell us</a> — corrections are our highest priority.</p>

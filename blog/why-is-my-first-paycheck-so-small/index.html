@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Is My First Paycheck So Small? (2026 Guide)</title>
+<meta name="description" content="Why is my first paycheck so small? Partial pay periods, pay lag, FICA and benefits explained with a $65,000 example — and what to check on your stub.">
+<link rel="canonical" href="https://paycheckscalculators.com/blog/why-is-my-first-paycheck-so-small">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Is My First Paycheck So Small? (2026 Guide)">
+<meta property="og:description" content="Why is my first paycheck so small? Partial pay periods, pay lag, FICA and benefits explained with a $65,000 example — and what to check on your stub.">
+<meta property="og:url" content="https://paycheckscalculators.com/blog/why-is-my-first-paycheck-so-small">
+<meta property="og:site_name" content="Paychecks Calculators">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why Is My First Paycheck So Small? (2026 Guide)">
+<meta name="twitter:description" content="Why is my first paycheck so small? Partial pay periods, pay lag, FICA and benefits explained with a $65,000 example — and what to check on your stub.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search,.rate-search{display:block;padding:2px 2px 6px}
+.state-search-input,.rate-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus,.rate-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list,.rate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}.rate-list{max-height:32vh}.nav-drop-label{display:block;padding:9px 10px 2px;margin-top:4px;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6b62}
+.state-list a:not([data-default]),.rate-list a:not([data-default]){display:none}
+.state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
+
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .state-list{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Is My First Paycheck So Small?",
+  "description": "Why is my first paycheck so small? Partial pay periods, pay lag, FICA and benefits explained with a $65,000 example — and what to check on your stub.",
+  "mainEntityOfPage": "https://paycheckscalculators.com/blog/why-is-my-first-paycheck-so-small",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Person",
+    "name": "Talal Babar",
+    "url": "https://paycheckscalculators.com/author/talal-babar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PaychecksCalculators.com",
+    "url": "https://paycheckscalculators.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://paycheckscalculators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://paycheckscalculators.com/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Why Is My First Paycheck So Small?",
+      "item": "https://paycheckscalculators.com/blog/why-is-my-first-paycheck-so-small"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is my first paycheck smaller than my salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually because it does not cover a full pay period. If you started partway through a two-week period, you are paid only for the days you worked in it — five days out of ten means about half the gross pay. Taxes and benefit deductions then come out of that smaller amount, so the deposit looks much smaller than the salary you agreed. The next full-period check is the one to compare with your offer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my second paycheck be normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the second check covers a full pay period and nothing else changes. On a $65,000 Texas salary paid every two weeks, a full check is $2,500 gross and about $2,092.60 after federal tax and FICA, before any benefit deductions. If the second full check is still far below that kind of figure, compare the hours, pay rate and deduction lines on the stub and ask payroll about anything you cannot explain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my first paycheck arrive so late?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most employers pay in arrears: the pay period ends, payroll checks hours and deductions, and payday follows a few days to a week or more later. That gap is called pay lag. If you also started mid-period, the wait feels even longer because the first check covers only part of a period. Your offer letter or employee handbook should state the pay schedule and the first payday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is tax higher on a first paycheck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no special first-paycheck tax. Federal income tax, Social Security at 6.2% and Medicare at 1.45% apply from the first dollar, just as they do later. It only feels higher because many people compare the deposit with their full salary, forgetting that the first check may cover fewer days and that FICA and benefits come out before the money reaches the bank."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if my first paycheck looks wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the pay period dates, days or hours, pay rate, gross pay and every deduction line against your offer letter and the benefits you chose. Small differences are often timing or a deduction starting. Ask HR or payroll, politely and with the stub in hand, if the rate is wrong, hours are missing, a deduction you never chose appears, or tax is taken for a state or city you do not live or work in."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alaska">Alaska</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/connecticut">Connecticut</a>
+<a href="/paycheck-calculator/delaware">Delaware</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maine">Maine</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/mississippi">Mississippi</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/montana">Montana</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-hampshire">New Hampshire</a>
+<a href="/paycheck-calculator/new-mexico">New Mexico</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/north-dakota">North Dakota</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/rhode-island">Rhode Island</a>
+<a href="/paycheck-calculator/south-carolina">South Carolina</a>
+<a href="/paycheck-calculator/south-dakota">South Dakota</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/vermont">Vermont</a>
+<a href="/paycheck-calculator/west-virginia">West Virginia</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+<a href="/paycheck-calculator/wyoming">Wyoming</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
+<span class="nav-drop-label">Hourly to Salary</span>
+<span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
+<span class="rate-list">
+<a href="/hourly-to-salary/15-an-hour" aria-label="$15 an hour is how much a year">$15 an hour</a>
+<a href="/hourly-to-salary/20-an-hour" data-default aria-label="$20 an hour is how much a year">$20 an hour</a>
+<a href="/hourly-to-salary/21-an-hour" aria-label="$21 an hour is how much a year">$21 an hour</a>
+<a href="/hourly-to-salary/22-an-hour" aria-label="$22 an hour is how much a year">$22 an hour</a>
+<a href="/hourly-to-salary/23-an-hour" aria-label="$23 an hour is how much a year">$23 an hour</a>
+<a href="/hourly-to-salary/24-an-hour" aria-label="$24 an hour is how much a year">$24 an hour</a>
+<a href="/hourly-to-salary/25-an-hour" data-default aria-label="$25 an hour is how much a year">$25 an hour</a>
+<a href="/hourly-to-salary/26-an-hour" aria-label="$26 an hour is how much a year">$26 an hour</a>
+<a href="/hourly-to-salary/27-an-hour" aria-label="$27 an hour is how much a year">$27 an hour</a>
+<a href="/hourly-to-salary/28-an-hour" aria-label="$28 an hour is how much a year">$28 an hour</a>
+<a href="/hourly-to-salary/30-an-hour" data-default aria-label="$30 an hour is how much a year">$30 an hour</a>
+<a href="/hourly-to-salary/32-an-hour" aria-label="$32 an hour is how much a year">$32 an hour</a>
+<a href="/hourly-to-salary/35-an-hour" data-default aria-label="$35 an hour is how much a year">$35 an hour</a>
+<a href="/hourly-to-salary/40-an-hour" data-default aria-label="$40 an hour is how much a year">$40 an hour</a>
+<a href="/hourly-to-salary/50-an-hour" aria-label="$50 an hour is how much a year">$50 an hour</a>
+</span>
+<span class="rate-none" hidden>No rate found</span>
+<a class="rate-all" href="/hourly-to-salary">All rates →</a>
+</span></span>
+<a href="/blog" class="active">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › <a href="/blog">Blog</a> › Why Is My First Paycheck So Small?</p>
+<h1>Why Is My First Paycheck So Small?</h1>
+<p class="small">By <a href="/author/talal-babar">Talal Babar</a> · December 21, 2026</p>
+<p class="lede">You agreed a salary, you started the job, and then the first deposit lands — and it is far smaller than you expected. In most cases nothing has gone wrong. A first paycheck is usually small for a simple reason: <strong>it rarely covers a full pay period</strong>. On top of that, pay arrives days after the period ends, and taxes, Social Security, Medicare and benefit deductions come out before you see a cent. This guide works through each reason with real numbers, so you can tell a normal first check from a real mistake.</p>
+
+<h2>The short answer</h2>
+<p>Four things shrink a first paycheck, and they often stack together. First, you probably started <strong>partway through a pay period</strong>, so you are paid for only some of its days. Second, there is <strong>pay lag</strong>: payday falls after the period ends, so the wait is longer than the work. Third, <strong>tax and FICA</strong> come out of every check from the very first dollar — there is no tax-free first month. Fourth, <strong>benefits and retirement deductions</strong> may start right away, taking another slice. Add those together and a first check can easily be half of what you pictured, even when payroll has done everything correctly.</p>
+
+<h2>Reason 1: you started in the middle of a pay period</h2>
+<p>Employers do not restart the payroll calendar for each new hire. If the company pays every two weeks and you start on the second Monday of a period, that first period contains only five of your working days out of ten. You are paid for those five days — no more, no less. The salary in your offer letter is a yearly figure, and each check is simply your share of it for the days inside that period.</p>
+<p>Here is the arithmetic on a <strong>$65,000 salary in Texas</strong>, paid every two weeks, single filer, no benefit deductions yet. A full period is $65,000 ÷ 26 = <strong>$2,500 gross</strong>. Federal income tax of $216.15, Social Security of $155.00 and Medicare of $36.25 come out, leaving <strong>$2,092.60</strong> — the normal full check. Start halfway through the period, working 5 of the 10 days, and the gross pay is half: <strong>$1,250</strong>. Social Security is still 6.2% of what you earned ($77.50) and Medicare is still 1.45% ($18.13), while federal withholding falls to about $66.15 because the smaller check is withheld as lower income. The deposit is about <strong>$1,088.22</strong> — a little more than half of the full check, because the federal tax slice shrank faster than the pay did.</p>
+<table class="data">
+<thead><tr><th>Biweekly check, $65,000 Texas salary</th><th>Full period (10 days)</th><th>First period (5 of 10 days)</th></tr></thead>
+<tbody>
+<tr><td>Gross pay</td><td>$2,500.00</td><td>$1,250.00</td></tr>
+<tr><td>Federal income tax</td><td>−$216.15</td><td>−$66.15</td></tr>
+<tr><td>Social Security (6.2%)</td><td>−$155.00</td><td>−$77.50</td></tr>
+<tr><td>Medicare (1.45%)</td><td>−$36.25</td><td>−$18.13</td></tr>
+<tr><td><strong>Take-home pay</strong></td><td><strong>$2,092.60</strong></td><td><strong>$1,088.22</strong></td></tr>
+</tbody>
+</table>
+<p class="small">Estimate using the same 2026 tables as our <a href="/paycheck-calculator/texas">Texas paycheck calculator</a>, single filer, no benefit deductions. Your stub may differ slightly because employers withhold using the IRS tables for each check.</p>
+<p>The same logic applies to hourly work. At $25 an hour for 40 hours a week, a full biweekly period is 80 hours and $2,000 gross. Start a week late and the first check covers 40 hours and $1,000 gross. Nothing was taken from you — the missing money is for days before you worked there. If you want to see what a full check should look like in your state, run your salary through our <a href="/paycheck-calculator">paycheck calculator by state</a> and compare it with your second or third stub, not the first.</p>
+
+<h2>Reason 2: pay lag — payday is not the last day of the period</h2>
+<p>Most employers pay <strong>in arrears</strong>. The pay period ends, timesheets are approved, deductions are calculated, and only then is money sent. That gap between the end of the period and payday is called pay lag, and it commonly runs from a few days to a week or more. Combine lag with a mid-period start and the wait can feel endless: you might work five days, watch the period close that Friday, and still wait until the following Friday for the deposit.</p>
+<p>Pay lag does not reduce the amount — it only delays it — but it causes two common misunderstandings. The first is thinking a week of pay has been lost. It has not; it sits in the next check, and the same lag at the end of the job is why a final paycheck often arrives after your last day. The second is budgeting as if the first deposit were a full check. It is not, and the second deposit may also feel close behind the first. Your offer letter or handbook should give the pay schedule — weekly, every two weeks, twice a month or monthly — and if it does not, asking HR for the pay calendar in your first week is a normal, sensible question. Our guide to <a href="/blog/biweekly-vs-monthly-pay">biweekly vs monthly pay</a> explains how the schedule changes the size and timing of each check across the year.</p>
+
+<h2>Reason 3: taxes and FICA start from the first dollar</h2>
+<p>Many new workers quietly expect the first check to be close to gross pay, as if tax starts later. It does not. <strong>Federal income tax</strong> is withheld from the first check, based on the Form W-4 you filled in when you started. <strong>FICA</strong> — 6.2% for Social Security on wages up to $184,500 in 2026, plus 1.45% for Medicare on every dollar — also applies from the first dollar, with no standard deduction and no starter discount. Together FICA takes 7.65% before state tax is even considered.</p>
+<p>Look at the full-period example above: of the $2,500 gross, $407.40 goes to federal tax and FICA even in Texas, which has no state income tax. In a state with an income tax, another line appears. That is why a $65,000 salary never means $2,500 in the bank every two weeks. It also explains why the first check shocks people twice — once because it covers fewer days, and again because the deductions are bigger than they pictured. If the W-4 was filled in quickly on day one, it is worth re-reading: the filing status and any extra withholding you entered apply to every check until you change the form. A later check that changes size for no obvious reason is a different puzzle, covered in our guide on <a href="/blog/why-is-my-paycheck-different-every-month">why your paycheck is different every month</a>.</p>
+
+<h2>Reason 4: benefits and 401(k) deductions may start immediately</h2>
+<p>The last slice is the one you chose yourself, even if you chose it quickly during onboarding. A <strong>401(k) contribution</strong>, health insurance premium, dental or vision plan, or a health savings account can all begin with the first full period — sometimes the first check of all. Each one lowers the deposit, and the lines can be hard to recognize under payroll abbreviations.</p>
+<p>On the $65,000 example, a 401(k) contribution of 5% is $125 from a full biweekly check. Because a traditional 401(k) is pre-tax, federal withholding falls by about $15, so the deposit drops by $110, from $2,092.60 to $1,982.60 — and the $125 is still your money, sitting in your retirement account. Add an illustrative $75 health premium and the deposit falls to about $1,916.60. None of that is tax, and none of it is lost, but it makes the first normal check smaller than the simple salary-divided-by-26 figure in your head. Some employers also delay benefits until the first of the month after you start, which means a deduction can appear on the second or third check and make that check smaller than the one before. When a bonus later arrives and looks heavily withheld, that is yet another mechanism — our <a href="/bonus-tax-calculator">bonus tax calculator</a> shows the 22% withholding rule in numbers.</p>
+
+<h2>What to check on your first pay stub</h2>
+<p>Do not guess — read the stub in this order, with your offer letter beside it:</p>
+<ul class="tight">
+<li><strong>Pay period dates.</strong> How many of your working days fall inside them? A short first period explains a short first check.</li>
+<li><strong>Pay rate and hours.</strong> Salary workers: is the gross pay the right share of your annual salary for those days? Hourly workers: do the hours match the days you actually worked, including any overtime?</li>
+<li><strong>Gross pay first, deductions second.</strong> If gross pay is right for the days covered, the check is probably right; then each deduction line should be one you expect.</li>
+<li><strong>Tax lines.</strong> Federal, Social Security, Medicare, and state or city tax for where you live and work — not somewhere else.</li>
+<li><strong>Benefit lines.</strong> 401(k), health premiums and anything else you elected, at the amount you elected. Look for a deduction taken twice, or one you never chose.</li>
+<li><strong>Year-to-date figures.</strong> On a first stub these should match this check alone. If they show money from before you started, ask.</li>
+</ul>
+<p>Keep the stub. Comparing the first three stubs side by side — partial period, first full period, first period with benefits — usually explains every difference, and it gives you exact lines to point to if something really is wrong.</p>
+
+<h2>When to ask HR or payroll</h2>
+<p>Ask, politely and with the stub in hand, if the <strong>pay rate</strong> does not match your offer, if <strong>hours or days are missing</strong>, if a <strong>deduction you never chose</strong> appears, if tax is withheld for a <strong>state or city you do not live or work in</strong>, or if the second full-period check is still far below what the salary implies. Payroll mistakes are usually simple — a start date keyed in late, a W-4 entered wrong, a benefit election applied twice — and they are far easier to fix in the first month than the sixth. What does not need a call is a first check that is small only because it covers part of a period: that one fixes itself on the next payday.</p>
+
+<h2>Sources</h2>
+<p>Withholding and FICA figures follow official sources: the <a href="https://www.irs.gov/individuals/employees/tax-withholding">IRS guidance on tax withholding</a> and Form W-4, <a href="https://www.irs.gov/publications/p15">IRS Publication 15 (Employer's Tax Guide)</a> for how employers withhold, and <a href="https://www.irs.gov/taxtopics/tc751">IRS Topic No. 751</a> for Social Security and Medicare rates and the $184,500 wage base for 2026. Pay timing and wage payment rules are covered by the <a href="https://www.dol.gov/">U.S. Department of Labor</a>; many states also set their own pay-frequency rules. Examples are general estimates for 2026, not tax advice for your situation.</p>
+
+<h2>Frequently asked questions about first paychecks</h2>
+<div class="faq">
+<details><summary>Why is my first paycheck smaller than my salary?</summary><p>Usually because it does not cover a full pay period. If you started partway through a two-week period, you are paid only for the days you worked in it — five days out of ten means about half the gross pay. Taxes and benefit deductions then come out of that smaller amount, so the deposit looks much smaller than the salary you agreed. The next full-period check is the one to compare with your offer.</p></details>
+<details><summary>Will my second paycheck be normal?</summary><p>Yes, if the second check covers a full pay period and nothing else changes. On a $65,000 Texas salary paid every two weeks, a full check is $2,500 gross and about $2,092.60 after federal tax and FICA, before any benefit deductions. If the second full check is still far below that kind of figure, compare the hours, pay rate and deduction lines on the stub and ask payroll about anything you cannot explain.</p></details>
+<details><summary>Why did my first paycheck arrive so late?</summary><p>Most employers pay in arrears: the pay period ends, payroll checks hours and deductions, and payday follows a few days to a week or more later. That gap is called pay lag. If you also started mid-period, the wait feels even longer because the first check covers only part of a period. Your offer letter or employee handbook should state the pay schedule and the first payday.</p></details>
+<details><summary>Is tax higher on a first paycheck?</summary><p>No. There is no special first-paycheck tax. Federal income tax, Social Security at 6.2% and Medicare at 1.45% apply from the first dollar, just as they do later. It only feels higher because many people compare the deposit with their full salary, forgetting that the first check may cover fewer days and that FICA and benefits come out before the money reaches the bank.</p></details>
+<details><summary>What should I do if my first paycheck looks wrong?</summary><p>Check the pay period dates, days or hours, pay rate, gross pay and every deduction line against your offer letter and the benefits you chose. Small differences are often timing or a deduction starting. Ask HR or payroll, politely and with the stub in hand, if the rate is wrong, hours are missing, a deduction you never chose appears, or tax is taken for a state or city you do not live or work in.</p></details>
+</div>
+
+<h2>Keep reading</h2>
+<div class="state-cards">
+  <a class="state-card" href="/blog/why-is-my-paycheck-different-every-month"><h3>Why Is My Paycheck Different Every Month?</h3><p>Three-paycheck months, overtime withholding and new deductions — the seven real reasons a check changes size.</p></a>
+  <a class="state-card" href="/blog/biweekly-vs-monthly-pay"><h3>Biweekly vs Monthly Pay: Which Is Better?</h3><p>Same salary, same yearly tax, very different paychecks — compared check by check.</p></a>
+  <a class="state-card" href="/paycheck-calculator"><h3>Paycheck Calculator by State</h3><p>Estimate your full-period take-home pay in all 50 states, plus New York City.</p></a>
+</div>
+</div></main>
+
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/hourly-to-salary">Hourly to Salary Calculator</a></li>
+<li><a href="/salary-to-hourly">Salary to Hourly Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script>(function(){function setup(inputSel,listSel,noneSel,match){var i=document.querySelector(inputSel);if(!i)return;var links=[].slice.call(document.querySelectorAll(listSel+" a"));var none=document.querySelector(noneSel);function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?match(a,q):a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});}setup(".state-search-input",".state-list",".state-none",function(a,q){return a.textContent.toLowerCase().indexOf(q)>-1;});setup(".rate-search-input",".rate-list",".rate-none",function(a,q){var d=q.replace(/[^0-9]/g,"");if(d){var r=a.textContent.replace(/[^0-9]/g,"");return r.indexOf(d)===0;}return a.textContent.toLowerCase().indexOf(q)>-1;});})();</script>
+</body>
+</html>

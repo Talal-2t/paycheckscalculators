@@ -171,12 +171,17 @@ ul.tight li{margin:.3em 0}
 .state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
 .main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
-  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
-  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
   .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
@@ -352,6 +357,7 @@ ul.tight li{margin:.3em 0}
 <a href="/overtime-calculator">Overtime Calculator</a>
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
@@ -387,7 +393,7 @@ ul.tight li{margin:.3em 0}
 
 <h2>The short answer: withholding is not the tax</h2>
 <p>Two different things happen to a bonus, and mixing them up causes the whole shock. The first is <strong>tax</strong>: at the end of the year, your bonus is added to your salary and taxed as ordinary income under the same federal brackets as everything else you earn. There is no bonus bracket and no bonus rate. The second is <strong>withholding</strong>: the money your employer sends to the IRS from each payment during the year, as a prepayment toward that final tax bill.</p>
-<p>For regular paychecks, withholding is worked out from your Form W-4 and the IRS tables, so it roughly matches your bracket. For a bonus paid separately from your salary, the IRS gives your employer a shortcut — and that shortcut is where the big bite comes from. If the shortcut takes too much, you are not stuck with it: when you file your tax return, your real tax is calculated on your real income, every withheld dollar counts as a payment, and the excess comes back as a refund. The same settle-up logic explains <a href="/blog/is-overtime-taxed-more">why a big overtime check looks heavily taxed</a>, though the mechanism there is different.</p>
+<p>For regular paychecks, withholding is worked out from your Form W-4 and the IRS tables, so it roughly matches your bracket. For a bonus paid separately from your salary, the IRS gives your employer a shortcut — and that shortcut is where the big bite comes from. If the shortcut takes too much, you are not stuck with it: when you file your tax return, your real tax is calculated on your real income, every withheld dollar counts as a payment, and the excess comes back as a refund. The same settle-up logic explains <a href="/blog/is-overtime-taxed-more">why a big overtime check looks heavily taxed</a>, though the mechanism there is different. To see the numbers for your own bonus and state, run it through our <a href="/bonus-tax-calculator">bonus tax calculator</a>.</p>
 
 <h2>Supplemental wages and the flat 22%</h2>
 <p>The IRS calls a bonus <strong>supplemental wages</strong> — pay that is not regular wages. Commissions, severance pay, awards and back pay are in the same family. IRS Publication 15, the employer's tax guide, gives employers two ways to withhold federal income tax from supplemental wages that are paid separately from regular pay (or listed separately on the same check):</p>
@@ -445,7 +451,7 @@ ul.tight li{margin:.3em 0}
 <div class="state-cards">
   <a class="state-card" href="/blog/how-much-tax-is-taken-out-of-my-paycheck"><h3>How Much Tax Is Taken Out of My Paycheck?</h3><p>Every layer of a US paycheck explained, with a $65,000 example taken apart line by line.</p></a>
   <a class="state-card" href="/blog/is-overtime-taxed-more"><h3>Is Overtime Taxed More?</h3><p>No special overtime rate either — why big checks look heavily taxed, and the 2025–2028 deduction.</p></a>
-  <a class="state-card" href="/paycheck-calculator"><h3>Paycheck Calculator by State</h3><p>Estimate your take-home pay in all 35 states we cover, plus New York City.</p></a>
+  <a class="state-card" href="/paycheck-calculator"><h3>Paycheck Calculator by State</h3><p>Estimate your take-home pay in all 50 states we cover, plus New York City.</p></a>
 </div>
 </div></main>
 
