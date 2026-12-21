@@ -171,12 +171,17 @@ ul.tight li{margin:.3em 0}
 .state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
 .main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
 
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
 @media(max-width:560px){
   h1{font-size:1.72rem}
   .net-big{font-size:1.9rem}
-  .main-nav .nav-drop-menu{min-width:208px;max-width:calc(100vw - 20px)}
-  .main-nav .nav-dropdown:last-of-type .nav-drop-menu{left:auto;right:0}
-  .main-nav .nav-drop-menu.menu-wide{width:min(300px,calc(100vw - 20px))}
   .state-list{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){
@@ -341,6 +346,7 @@ ul.tight li{margin:.3em 0}
 <a href="/overtime-calculator">Overtime Calculator</a>
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
