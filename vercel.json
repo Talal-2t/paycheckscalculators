@@ -1046,6 +1046,26 @@
       "destination": "/hourly-to-salary/:rate-an-hour",
       "permanent": true,
       "source": "/hourly-to-salary/:rate-an-hour-is-how-much-a-year"
+    },
+    {
+      "source": "/cd-early-withdrawal-penalty-calculator.html",
+      "destination": "/cd-early-withdrawal-penalty-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/cd-early-withdrawal-penalty-calculator/index.html",
+      "destination": "/cd-early-withdrawal-penalty-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/how-much-does-a-10000-cd-earn.html",
+      "destination": "/how-much-does-a-10000-cd-earn",
+      "permanent": true
+    },
+    {
+      "source": "/how-much-does-a-10000-cd-earn/index.html",
+      "destination": "/how-much-does-a-10000-cd-earn",
+      "permanent": true
     }
   ],
   "trailingSlash": false
