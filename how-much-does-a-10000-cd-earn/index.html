@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Much Does a $10,000 CD Earn? (2026 Tables)</title>
+<meta name="description" content="What $10,000 earns in a CD by term: FDIC national averages (Dec 2026) vs a competitive 4.50% APY example, after-tax figures and scaling to $100,000.">
+<link rel="canonical" href="https://paycheckscalculators.com/how-much-does-a-10000-cd-earn">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Much Does a $10,000 CD Earn? (2026 Tables)">
+<meta property="og:description" content="What $10,000 earns in a CD by term: FDIC national averages (Dec 2026) vs a competitive 4.50% APY example, after-tax figures and scaling to $100,000.">
+<meta property="og:url" content="https://paycheckscalculators.com/how-much-does-a-10000-cd-earn">
+<meta property="og:site_name" content="Paychecks Calculators">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Much Does a $10,000 CD Earn? (2026 Tables)">
+<meta name="twitter:description" content="What $10,000 earns in a CD by term: FDIC national averages (Dec 2026) vs a competitive 4.50% APY example, after-tax figures and scaling to $100,000.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search,.rate-search{display:block;padding:2px 2px 6px}
+.state-search-input,.rate-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus,.rate-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list,.rate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}.rate-list{max-height:32vh}.nav-drop-label{display:block;padding:9px 10px 2px;margin-top:4px;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6b62}
+.state-list a:not([data-default]),.rate-list a:not([data-default]){display:none}
+.state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
+
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .state-list{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"How Much Does a $10,000 CD Earn?","url":"https://paycheckscalculators.com/how-much-does-a-10000-cd-earn","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Earnings tables for a $10,000 CD by term: FDIC national average rates vs an example competitive APY, after-tax and scaling tables, with a mini calculator."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paycheckscalculators.com/"},{"@type":"ListItem","position":2,"name":"How Much Does a $10,000 CD Earn?","item":"https://paycheckscalculators.com/how-much-does-a-10000-cd-earn"}]}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does a $10,000 CD earn in a year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At a competitive example APY of 4.50%, $450.00, for a maturity value of $10,450.00. At the FDIC national average 12-month rate of 1.84% (December 2026), the same deposit earns $184.00. The $266.00 difference is the value of comparing offers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does a $10,000 CD earn in 5 years?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At 4.50% APY with interest left to compound, $2,461.82, growing the deposit to $12,461.82. At the FDIC national average 60-month rate of 1.49%, it earns $767.53."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is CD interest taxed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. CD interest is taxed as ordinary income in the year it is earned, even before maturity. On $450.00 of interest, a 22% marginal tax rate leaves $351.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a longer CD term always earn more per year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. In December 2026 the FDIC national average for a 12-month CD was 1.84%, higher than the 60-month average of 1.49%. Always compare interest per year of lock-up, not just total interest."
+   }
+  }
+ ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alaska">Alaska</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/connecticut">Connecticut</a>
+<a href="/paycheck-calculator/delaware">Delaware</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maine">Maine</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/mississippi">Mississippi</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/montana">Montana</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-hampshire">New Hampshire</a>
+<a href="/paycheck-calculator/new-mexico">New Mexico</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/north-dakota">North Dakota</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/rhode-island">Rhode Island</a>
+<a href="/paycheck-calculator/south-carolina">South Carolina</a>
+<a href="/paycheck-calculator/south-dakota">South Dakota</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/vermont">Vermont</a>
+<a href="/paycheck-calculator/west-virginia">West Virginia</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+<a href="/paycheck-calculator/wyoming">Wyoming</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
+<a href="/cd-ladder-calculator">CD Ladder Calculator</a>
+<a href="/cd-rates">CD Rates</a>
+<a href="/cd-early-withdrawal-penalty-calculator">CD Penalty Calculator</a>
+<a href="/how-much-does-a-10000-cd-earn" class="active">How Much Does a $10,000 CD Earn?</a>
+<span class="nav-drop-label">Hourly to Salary</span>
+<span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
+<span class="rate-list">
+<a href="/hourly-to-salary/15-an-hour" aria-label="$15 an hour is how much a year">$15 an hour</a>
+<a href="/hourly-to-salary/20-an-hour" data-default aria-label="$20 an hour is how much a year">$20 an hour</a>
+<a href="/hourly-to-salary/21-an-hour" aria-label="$21 an hour is how much a year">$21 an hour</a>
+<a href="/hourly-to-salary/22-an-hour" aria-label="$22 an hour is how much a year">$22 an hour</a>
+<a href="/hourly-to-salary/23-an-hour" aria-label="$23 an hour is how much a year">$23 an hour</a>
+<a href="/hourly-to-salary/24-an-hour" aria-label="$24 an hour is how much a year">$24 an hour</a>
+<a href="/hourly-to-salary/25-an-hour" data-default aria-label="$25 an hour is how much a year">$25 an hour</a>
+<a href="/hourly-to-salary/26-an-hour" aria-label="$26 an hour is how much a year">$26 an hour</a>
+<a href="/hourly-to-salary/27-an-hour" aria-label="$27 an hour is how much a year">$27 an hour</a>
+<a href="/hourly-to-salary/28-an-hour" aria-label="$28 an hour is how much a year">$28 an hour</a>
+<a href="/hourly-to-salary/30-an-hour" data-default aria-label="$30 an hour is how much a year">$30 an hour</a>
+<a href="/hourly-to-salary/32-an-hour" aria-label="$32 an hour is how much a year">$32 an hour</a>
+<a href="/hourly-to-salary/35-an-hour" data-default aria-label="$35 an hour is how much a year">$35 an hour</a>
+<a href="/hourly-to-salary/40-an-hour" data-default aria-label="$40 an hour is how much a year">$40 an hour</a>
+<a href="/hourly-to-salary/50-an-hour" aria-label="$50 an hour is how much a year">$50 an hour</a>
+</span>
+<span class="rate-none" hidden>No rate found</span>
+<a class="rate-all" href="/hourly-to-salary">All rates →</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › How Much Does a $10,000 CD Earn?</p>
+<h1>How Much Does a $10,000 CD Earn?</h1>
+<p class="lede">Short answer: at a competitive <strong>4.50% APY</strong>, a <strong>$10,000 CD earns $450.00 in one year</strong> and $2,461.82 over five years. At the FDIC national average rates for December 2026 it earns far less — $184.00 in a year — which is why the tables below show both, term by term, with the official averages dated and sourced. Run your own deposit and APY in the calculator, then read the tables for context.</p>
+
+<section class="calculator" id="cd-10000-earnings" aria-label="How much a CD earns calculator">
+  <div class="calc-grid">
+    <form id="earn-form" novalidate>
+      <div class="field"><label for="earn-deposit">Deposit ($)</label>
+        <input type="number" id="earn-deposit" value="10000" min="0" step="any" inputmode="decimal"></div>
+      <div class="input-row">
+        <div class="field"><label for="earn-apy">APY (%)</label>
+          <input type="number" id="earn-apy" value="4.5" min="0" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="earn-months">Term</label>
+          <select id="earn-months">
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12" selected>1 year</option>
+            <option value="24">2 years</option>
+            <option value="36">3 years</option>
+            <option value="60">5 years</option>
+          </select></div>
+      </div>
+      <button class="calc-btn" id="earn-btn" type="button">Calculate earnings</button>
+      <p class="small">Interest left in the CD to compound, held to maturity, before tax. For compounding choices, payout mode and a monthly schedule, use the full <a href="/cd-calculator">CD calculator</a>.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Interest earned</h2>
+      <div class="net-big" id="earn-interest">$450.00</div>
+      <div class="net-sub" id="earn-sub">interest earned · value at maturity $10,450.00 · about $450.00 per year of term · monthly-payout equivalent $36.75 a month</div>
+      <div class="estimate-note"><strong>Examples, not live offers.</strong> The 4.50% APY used in the tables is an illustration of a competitive rate, not a bank quote. Check the APY, minimum deposit and penalty in a bank's own disclosure before opening a CD.</div>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">What $10,000 earns by term: national average vs a competitive APY</h2>
+<p>Every figure below comes from one formula — maturity value = deposit × (1 + APY)<sup>months ÷ 12</sup> — so the tables agree with our calculators to the cent. The national-average column uses the FDIC's official averages for each term, release as of <strong>December 21, 2026</strong> (verified December 22, 2026). The competitive column uses an example 4.50% APY at every term to isolate the effect of time; real offers vary by term, which is what the <a href="/cd-rates">CD rate comparison calculator</a> is for.</p>
+<table class="data"><thead><tr><th>Term</th><th>FDIC national average</th><th>Interest at average</th><th>Interest at 4.50% APY (example)</th><th>Value at maturity</th><th>Shopping around gains</th></tr></thead><tbody>
+<tr><td>3 months</td><td>1.13%</td><td>$28.13</td><td>$110.65</td><td>$10,110.65</td><td>$82.52</td></tr>
+<tr><td>6 months</td><td>1.40%</td><td>$69.76</td><td>$222.52</td><td>$10,222.52</td><td>$152.77</td></tr>
+<tr><td>1 year</td><td>1.84%</td><td>$184.00</td><td>$450.00</td><td>$10,450.00</td><td>$266.00</td></tr>
+<tr><td>2 years</td><td>1.64%</td><td>$330.69</td><td>$920.25</td><td>$10,920.25</td><td>$589.56</td></tr>
+<tr><td>3 years</td><td>1.47%</td><td>$447.51</td><td>$1,411.66</td><td>$11,411.66</td><td>$964.15</td></tr>
+<tr><td>5 years</td><td>1.49%</td><td>$767.53</td><td>$2,461.82</td><td>$12,461.82</td><td>$1,694.29</td></tr>
+</tbody></table>
+<p>Read the last column first: on $10,000, choosing a competitive APY over an average one is worth $266.00 in a single year and $1,694.29 over five years — far more than any term-timing trick. Note also that the average one-year rate (1.84%) currently beats the average five-year rate (1.49%): locking money away longer does not automatically pay more, so compare interest per year, not just the headline APY.</p>
+
+<h2>Scaling up: $5,000 to $100,000</h2>
+<p>CD interest scales in direct proportion to the deposit, so the $10,000 answers multiply cleanly. At the same example 4.50% APY:</p>
+<table class="data"><thead><tr><th>Deposit</th><th>Interest in 1 year</th><th>Interest in 5 years</th></tr></thead><tbody>
+<tr><td>$5,000</td><td>$225.00</td><td>$1,230.91</td></tr>
+<tr><td>$10,000</td><td>$450.00</td><td>$2,461.82</td></tr>
+<tr><td>$25,000</td><td>$1,125.00</td><td>$6,154.55</td></tr>
+<tr><td>$50,000</td><td>$2,250.00</td><td>$12,309.10</td></tr>
+<tr><td>$100,000</td><td>$4,500.00</td><td>$24,618.19</td></tr>
+</tbody></table>
+<p>Two cautions at larger deposits. First, some banks pay higher APYs on bigger balances (jumbo CDs, traditionally $100,000+), so the rate itself may improve — always enter the APY quoted for your deposit size. Second, FDIC insurance covers $250,000 per depositor, per bank, per ownership category; a $100,000 CD plus its interest sits comfortably inside that, but splitting larger sums across banks or ownership categories keeps everything insured.</p>
+
+<h2>After tax, and paid out monthly</h2>
+<p>CD interest is taxed as ordinary income in the year it is earned, even if the CD has not matured. On $450.00 of interest, a 12% marginal rate leaves $396.00, a 22% rate leaves $351.00 and a 32% rate leaves $306.00 — state tax may take a further slice. If the bank pays interest out monthly instead of compounding it inside the CD, $10,000 at 4.50% APY pays about $36.75 a month, $440.98 over a year: roughly $9 less than leaving it in, because paid-out interest stops earning interest. The <a href="/cd-calculator">CD calculator</a> models both the tax and payout cases with your own figures.</p>
+
+<h2>One CD or a ladder?</h2>
+<p>A single five-year CD earns the most in these tables because every dollar gets the full term — but none of it is reachable without an early-withdrawal penalty, which our <a href="/cd-early-withdrawal-penalty-calculator">CD penalty calculator</a> prices exactly. Splitting $10,000 into a ladder of shorter CDs earns a little less while freeing part of the money at each maturity; the <a href="/cd-ladder-calculator">CD ladder calculator</a> shows the trade-off with your own APYs, including reinvestment. For most savers the honest sequence is: emergency fund in savings first, then ladder or single CD for money with a known date.</p>
+
+
+<h2>What $10,000 earns month by month</h2>
+<p>Compounding is quiet but relentless. At 4.50% APY, $10,000 earns about $36.75 in the first month; by the twelfth month the monthly interest has grown to about $38.26, because each month's interest joins the balance and earns its own. Over five years the monthly figure reaches roughly $45.63. None of these steps is dramatic alone — the drama is in the total: $450.00 in year one becomes $2,461.82 over five years, more than five times the first year, because the balance itself keeps growing. This is also why the APY you lock in matters more than small differences in term: an extra half-point of APY on $10,000 is worth about $50 in the first year and about $301 over five years.</p>
+<p>Inflation is the silent counterweight. If prices rise 3% in a year while your CD pays 4.50%, your purchasing power grows by roughly 1.5%, not 4.50%. A CD's job is not to beat the stock market; it is to give money with a known date a known outcome, insured up to $250,000 per depositor per bank. Judged on that job — certainty, not maximum return — a competitive APY held to maturity does exactly what it promises.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.fdic.gov/national-rates-and-rate-caps" rel="noopener">FDIC — National Rates and Rate Caps (December 2026 release, as of December 21, 2026)</a></li>
+<li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-certificate-of-deposit-cd-en-917/" rel="noopener">Consumer Financial Protection Bureau — What is a certificate of deposit?</a></li>
+<li><a href="https://www.fdic.gov/resources/deposit-insurance/" rel="noopener">FDIC — Deposit insurance coverage</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-int" rel="noopener">IRS — About Form 1099-INT (interest income)</a></li>
+</ul>
+</div>
+
+<h2>Frequently asked questions</h2>
+<h3>How much does a $10,000 CD earn in a year?</h3>
+<p>At a competitive example APY of 4.50%, $450.00, for a maturity value of $10,450.00. At the FDIC national average 12-month rate of 1.84% (December 2026), the same deposit earns $184.00. The $266.00 difference is the value of comparing offers.</p>
+<h3>How much does a $10,000 CD earn in 5 years?</h3>
+<p>At 4.50% APY with interest left to compound, $2,461.82, growing the deposit to $12,461.82. At the FDIC national average 60-month rate of 1.49%, it earns $767.53.</p>
+<h3>Is CD interest taxed?</h3>
+<p>Yes. CD interest is taxed as ordinary income in the year it is earned, even before maturity. On $450.00 of interest, a 22% marginal tax rate leaves $351.00.</p>
+<h3>Does a longer CD term always earn more per year?</h3>
+<p>No. In December 2026 the FDIC national average for a 12-month CD was 1.84%, higher than the 60-month average of 1.49%. Always compare interest per year of lock-up, not just total interest.</p>
+<h2>More calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/cd-calculator"><h3>CD Calculator</h3><p>Model one CD in full: end balance, interest earned, APY, payout mode and a monthly schedule.</p></a>
+  <a class="state-card" href="/cd-rates"><h3>CD Rate Comparison Calculator</h3><p>Compare up to five bank offers by APY, term, minimum and penalty — ranked by interest per year.</p></a>
+  <a class="state-card" href="/cd-ladder-calculator"><h3>CD Ladder Calculator</h3><p>Split a deposit into rungs maturing at intervals, with reinvestment and ladder-vs-single comparison.</p></a>
+</div>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/hourly-to-salary">Hourly to Salary Calculator</a></li>
+<li><a href="/salary-to-hourly">Salary to Hourly Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script>(function(){function setup(inputSel,listSel,noneSel,match){var i=document.querySelector(inputSel);if(!i)return;var links=[].slice.call(document.querySelectorAll(listSel+" a"));var none=document.querySelector(noneSel);function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?match(a,q):a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});}setup(".state-search-input",".state-list",".state-none",function(a,q){return a.textContent.toLowerCase().indexOf(q)>-1;});setup(".rate-search-input",".rate-list",".rate-none",function(a,q){var d=q.replace(/[^0-9]/g,"");if(d){var r=a.textContent.replace(/[^0-9]/g,"");return r.indexOf(d)===0;}return a.textContent.toLowerCase().indexOf(q)>-1;});})();</script>
+<script src="/assets/js/cd-10000-earnings.js"></script>
+</body>
+</html>

@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CD Ladder Calculator — Rungs, APY & Maturity (2026)</title>
-<meta name="description" content="Free CD ladder calculator: split a deposit into rungs, enter each APY, and see maturity dates, interest per rung and total interest. Example rates, 2026.">
+<meta name="description" content="Free CD ladder calculator: rungs, maturity dates, blended APY, reinvestment projection, and ladder vs one CD vs savings comparison. Example rates.">
 <link rel="canonical" href="https://paycheckscalculators.com/cd-ladder-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CD Ladder Calculator — Rungs, APY & Maturity (2026)">
-<meta property="og:description" content="Free CD ladder calculator: split a deposit into rungs, enter each APY, and see maturity dates, interest per rung and total interest. Example rates, 2026.">
+<meta property="og:description" content="Free CD ladder calculator: rungs, maturity dates, blended APY, reinvestment projection, and ladder vs one CD vs savings comparison. Example rates.">
 <meta property="og:url" content="https://paycheckscalculators.com/cd-ladder-calculator">
 <meta property="og:site_name" content="Paychecks Calculators">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="CD Ladder Calculator — Rungs, APY & Maturity (2026)">
-<meta name="twitter:description" content="Free CD ladder calculator: split a deposit into rungs, enter each APY, and see maturity dates, interest per rung and total interest. Example rates, 2026.">
+<meta name="twitter:description" content="Free CD ladder calculator: rungs, maturity dates, blended APY, reinvestment projection, and ladder vs one CD vs savings comparison. Example rates.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 /* Paychecks Calculators — shared styles */
@@ -357,6 +357,8 @@ ul.tight li{margin:.3em 0}
 <a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
 <a href="/cd-ladder-calculator" class="active">CD Ladder Calculator</a>
 <a href="/cd-rates">CD Rates</a>
+<a href="/cd-early-withdrawal-penalty-calculator">CD Penalty Calculator</a>
+<a href="/how-much-does-a-10000-cd-earn">How Much Does a $10,000 CD Earn?</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
@@ -412,6 +414,9 @@ ul.tight li{margin:.3em 0}
             <option value="12" selected>Every year</option>
           </select></div>
       </div>
+      <div class="field"><span class="small"><strong>Preset strategies:</strong></span><br>
+        <button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-ladder-preset="3,12">3-year ladder</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-ladder-preset="5,12">5-year ladder</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-ladder-preset="4,3">Quarterly mini-ladder</button>
+        <div class="hint">Presets set the rungs and interval only — your total and APYs stay as entered. A quarterly mini-ladder frees cash every three months; a 5-year ladder locks in longer-term rates.</div></div>
       <div class="field">
         <label for="ladder-start">Start date</label>
         <input type="date" id="ladder-start">
@@ -427,6 +432,9 @@ ul.tight li{margin:.3em 0}
 <div class="field" id="ladder-apy-wrap-8"><label for="ladder-apy-8">Rung 8 APY (%)</label><input type="number" id="ladder-apy-8" value="4.7" min="0" step="any" inputmode="decimal"></div>
 <div class="field" id="ladder-apy-wrap-9"><label for="ladder-apy-9">Rung 9 APY (%)</label><input type="number" id="ladder-apy-9" value="4.8" min="0" step="any" inputmode="decimal"></div>
 <div class="field" id="ladder-apy-wrap-10"><label for="ladder-apy-10">Rung 10 APY (%)</label><input type="number" id="ladder-apy-10" value="4.9" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="ladder-savings-apy">Savings account APY (%) — for comparison</label>
+        <input type="number" id="ladder-savings-apy" value="4.0" min="0" step="any" inputmode="decimal">
+        <div class="hint">Example only. Used to value matured rungs swept into savings and for the savings-account comparison below.</div></div>
       <button class="calc-btn" id="ladder-btn" type="button">Build my ladder</button>
       <p class="small">Each rung is the same size: total ÷ rungs. APY already includes compounding, so no compounding choice is needed.</p>
     </form>
@@ -439,6 +447,14 @@ ul.tight li{margin:.3em 0}
   </div>
   <h2 class="res-h">Your ladder, rung by rung</h2>
   <table class="data"><thead><tr><th>Rung</th><th>Deposit</th><th>Term</th><th>Matures</th><th>APY</th><th>Interest</th><th>Value at maturity</th></tr></thead><tbody id="ladder-body"><tr><td>Rung 1</td><td>$5,000.00</td><td>1 year</td><td>—</td><td>4.00%</td><td>$200.00</td><td>$5,200.00</td></tr><tr><td>Rung 2</td><td>$5,000.00</td><td>2 years</td><td>—</td><td>4.10%</td><td>$418.40</td><td>$5,418.41</td></tr><tr><td>Rung 3</td><td>$5,000.00</td><td>3 years</td><td>—</td><td>4.20%</td><td>$656.83</td><td>$5,656.83</td></tr><tr><td>Rung 4</td><td>$5,000.00</td><td>4 years</td><td>—</td><td>4.30%</td><td>$917.08</td><td>$5,917.08</td></tr><tr><td>Rung 5</td><td>$5,000.00</td><td>5 years</td><td>—</td><td>4.40%</td><td>$1,201.15</td><td>$6,201.15</td></tr><tr class="total"><td>Whole ladder</td><td>$25,000.00</td><td></td><td></td><td></td><td>$3,393.47</td><td>$28,393.47</td></tr></tbody></table>
+
+  <h2 class="res-h">Ladder vs one CD vs savings account</h2>
+  <p class="small">All three options valued at the longest rung's maturity. Matured ladder rungs are assumed swept into the savings account at the APY above, so early cash keeps earning something; the single CD uses the longest rung's APY on the whole amount.</p>
+  <table class="data"><thead><tr><th>Strategy</th><th>Interest earned</th><th>Value at horizon</th></tr></thead><tbody id="ladder-compare-body"><tr><td>CD ladder (matured rungs swept to savings at 4.00% APY)</td><td>$5,651.58</td><td>$30,651.58</td></tr><tr><td>One 5 years CD at 4.40% APY</td><td>$6,005.77</td><td>$31,005.77</td></tr><tr><td>Savings account at 4.00% APY</td><td>$5,416.32</td><td>$30,416.32</td></tr></tbody></table>
+  <p class="small">In this example the single five-year CD earns the most, because every dollar gets the highest APY for the full term — but none of it is reachable for five years without a penalty. The ladder gives up a little interest in exchange for cash coming free every year, and still beats leaving everything in savings. That trade — a small, known cost for regular access — is the whole point of a ladder. To compare the bank offers you would build rungs from, use the <a href="/cd-rates">CD rate comparison calculator</a>.</p>
+  <h2 class="res-h">Reinvestment projection: rolling the ladder forward</h2>
+  <p id="ladder-reinvest">If every matured rung is reinvested into a new 5 years CD at 4.40% APY, the ladder would be worth about $38,307.17 after 10 years — $13,307.17 of interest on the original deposit. This assumes that APY is still available at each reinvestment, which is not guaranteed.</p>
+  <p class="small">This is how a ladder reaches its steady state: after the first cycle, every maturity rolls into a new longest-term CD, so you always hold the longest term at whatever rates then apply, while still freeing cash at each interval. The projection is an illustration at today's example APY, not a promise — if rates fall, reinvested rungs will earn less, and if rates rise, more.</p>
 </section>
 
 <div class="card">
@@ -496,6 +512,8 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/cd-calculator"><h3>CD Calculator</h3><p>One CD, modelled in full: end balance, interest, APY and a year-by-year accumulation schedule.</p></a>
   <a class="state-card" href="/cd-rates"><h3>CD Rates Guide</h3><p>How to compare CD rates by APY and term — with an example comparison table you can edit.</p></a>
   <a class="state-card" href="/blog/how-does-a-cd-work"><h3>How Does a CD Work?</h3><p>Terms, APY, penalties and renewal traps explained before you lock money away.</p></a>
+  <a class="state-card" href="/cd-early-withdrawal-penalty-calculator"><h3>CD Penalty Calculator</h3><p>What breaking a CD early costs — penalty, cash back, and whether switching rates pays.</p></a>
+  <a class="state-card" href="/how-much-does-a-10000-cd-earn"><h3>How Much Does a $10,000 CD Earn?</h3><p>Earnings tables by term: FDIC national averages vs a competitive APY example.</p></a>
 </div>
 </div>
 

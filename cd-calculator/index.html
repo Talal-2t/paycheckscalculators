@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CD Calculator — Certificate of Deposit Interest (2026)</title>
-<meta name="description" content="Free CD calculator: enter your deposit, interest rate and term to see your end balance, total interest and APY, with an accumulation schedule by year.">
+<meta name="description" content="Free CD calculator: deposit, APY or nominal rate, payout or compound — end balance, interest, monthly schedule with CSV download and $10,000 examples.">
 <link rel="canonical" href="https://paycheckscalculators.com/cd-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CD Calculator — Certificate of Deposit Interest (2026)">
-<meta property="og:description" content="Free CD calculator: enter your deposit, interest rate and term to see your end balance, total interest and APY, with an accumulation schedule by year.">
+<meta property="og:description" content="Free CD calculator: deposit, APY or nominal rate, payout or compound — end balance, interest, monthly schedule with CSV download and $10,000 examples.">
 <meta property="og:url" content="https://paycheckscalculators.com/cd-calculator">
 <meta property="og:site_name" content="Paychecks Calculators">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="CD Calculator — Certificate of Deposit Interest (2026)">
-<meta name="twitter:description" content="Free CD calculator: enter your deposit, interest rate and term to see your end balance, total interest and APY, with an accumulation schedule by year.">
+<meta name="twitter:description" content="Free CD calculator: deposit, APY or nominal rate, payout or compound — end balance, interest, monthly schedule with CSV download and $10,000 examples.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 /* Paychecks Calculators — shared styles */
@@ -325,6 +325,8 @@ ul.tight li{margin:.3em 0}
 <a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
 <a href="/cd-ladder-calculator">CD Ladder Calculator</a>
 <a href="/cd-rates">CD Rates</a>
+<a href="/cd-early-withdrawal-penalty-calculator">CD Penalty Calculator</a>
+<a href="/how-much-does-a-10000-cd-earn">How Much Does a $10,000 CD Earn?</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
@@ -367,7 +369,15 @@ ul.tight li{margin:.3em 0}
       <div class="field">
         <label for="cd-rate">Interest rate (%)</label>
         <input type="number" id="cd-rate" value="4.5" min="0" step="any" inputmode="decimal">
-        <div class="hint">The rate the bank quotes. If interest compounds annually, enter the APY; for any other compounding, enter the APR and the calculator works out the APY — see APY vs APR below.</div>
+        <div class="hint">The percentage the bank quotes, interpreted by the choice above. In nominal mode the calculator works out the equivalent APY from the compounding frequency.</div>
+      </div>
+      <div class="field">
+        <label for="cd-rate-type">Rate entered as</label>
+        <select id="cd-rate-type">
+          <option value="nominal" selected>Nominal interest rate (APR)</option>
+          <option value="apy">APY (annual percentage yield)</option>
+        </select>
+        <div class="hint">Banks advertise APY. Choose APY if that is the figure you were quoted; choose nominal rate if you were quoted a rate plus a compounding frequency.</div>
       </div>
       <div class="field">
         <label for="cd-compounding">Compounding frequency</label>
@@ -386,10 +396,20 @@ ul.tight li{margin:.3em 0}
         <div class="field"><label for="cd-months">Term — months</label><input type="number" id="cd-months" value="0" min="0" step="any" inputmode="decimal"></div>
       </div>
       <div class="field">
+        <label for="cd-payout">Interest handling</label>
+        <select id="cd-payout">
+          <option value="reinvest" selected>Left in the CD to compound</option>
+          <option value="monthly">Paid out to me monthly</option>
+        </select>
+        <div class="hint">Some CDs pay interest out monthly instead of adding it to the balance. Payouts do not compound, so total interest is lower — the summary shows the monthly amount.</div>
+      </div>
+      <div class="field">
         <label for="cd-tax">Marginal tax rate % (optional)</label>
         <input type="number" id="cd-tax" value="0" min="0" step="any" inputmode="decimal">
         <div class="hint">Optional. Your tax bracket on interest income, used to show an after-tax result. Leave at 0 to ignore tax.</div>
       </div>
+      <div class="field"><span class="small"><strong>Quick terms:</strong></span><br>
+        <button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-cd-term-months="6">6 months</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-cd-term-months="12">1 year</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-cd-term-months="24">2 years</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-cd-term-months="36">3 years</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" data-cd-term-months="60">5 years</button></div>
       <button class="calc-btn" id="cd-btn" type="button">Calculate CD interest</button>
       <p class="small">Interest is compounded at the frequency you choose and left in the CD to grow — no withdrawals and no extra deposits.</p>
     </form>
@@ -397,7 +417,7 @@ ul.tight li{margin:.3em 0}
       <h2 class="res-h">Your CD value at maturity</h2>
       <div class="net-big" id="cd-end-balance">$12,517.96</div>
       <div class="net-sub"><span id="cd-term-summary">after 5 years · APY 4.59%</span></div>
-      <table class="breakdown"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="cd-summary-body"><tr><td>Initial deposit</td><td>$10,000.00</td></tr><tr><td>Interest earned</td><td>$2,517.96</td></tr><tr><td>APY</td><td>4.59%</td></tr><tr class="total"><td>End balance</td><td>$12,517.96</td></tr></tbody></table>
+      <table class="breakdown"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="cd-summary-body"><tr><td>Initial deposit</td><td>$10,000.00</td></tr><tr><td>Interest earned</td><td>$2,517.96</td></tr><tr><td>Rate entered as</td><td>Nominal rate (APR)</td></tr><tr><td>Interest handling</td><td>Left in CD to compound</td></tr><tr><td>APY</td><td>4.59%</td></tr><tr class="total"><td>End balance</td><td>$12,517.96</td></tr></tbody></table>
       <div id="cd-tax-info" style="display:none"></div>
       <div class="estimate-note"><strong>Estimate only — not financial advice.</strong> This calculator assumes the rate stays fixed for the whole term, all interest is left in the CD to compound, and the CD is held to maturity. It does not model early withdrawal penalties — see the notes below.</div>
     </div>
@@ -408,7 +428,18 @@ ul.tight li{margin:.3em 0}
     <summary>See the full month-by-month accumulation schedule</summary>
     <p class="small">The interest earned in every month of the term, and the balance at the end of it. The schedule is built when you open this section, and it follows the figures you enter above.</p>
     <table class="data"><thead><tr><th>Month</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody id="cd-schedule-body"></tbody></table>
+    <p><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" id="cd-csv-btn">Download schedule (CSV)</button><button class="calc-btn" style="width:auto;padding:9px 16px;font-size:.95rem;margin:0 8px 8px 0" type="button" id="cd-print-btn">Print this page</button></p>
   </details>
+
+  <h2 class="res-h">How much does a $10,000 CD earn?</h2>
+  <p class="small">Interest earned on $10,000 left to compound, by APY and term. Find your quoted APY in the left column — or enter your own figures above for an exact answer.</p>
+  <table class="data"><thead><tr><th>APY</th><th>6 months</th><th>1 year</th><th>2 years</th><th>5 years</th></tr></thead><tbody>
+  <tr><td>3.00%</td><td>$148.89</td><td>$300.00</td><td>$609.00</td><td>$1,592.74</td></tr>
+  <tr><td>4.00%</td><td>$198.04</td><td>$400.00</td><td>$816.00</td><td>$2,166.53</td></tr>
+  <tr><td>4.50%</td><td>$222.52</td><td>$450.00</td><td>$920.25</td><td>$2,461.82</td></tr>
+  <tr><td>5.00%</td><td>$246.95</td><td>$500.00</td><td>$1,025.00</td><td>$2,762.82</td></tr>
+  </tbody></table>
+  <p class="small">For scale, the FDIC national average 12-month CD rate was 1.84% in December 2026 — $184.00 on $10,000 in a year. A 4.50% APY offer earns $450.00, roughly two and a half times the average, which is why comparing offers matters more than squeezing the last month of term. Compare quotes side by side in the <a href="/cd-rates">CD rate comparison calculator</a>.</p>
 </section>
 
 <div class="card">
@@ -492,7 +523,9 @@ ul.tight li{margin:.3em 0}
   <a class="state-card" href="/paycheck-calculator/california"><h3>California Paycheck Calculator</h3><p>California's nine state brackets from 1% to 12.3%, plus the 1.3% CA SDI deduction most calculators forget.</p></a>
  <a class="state-card" href="/cd-ladder-calculator"><h3>CD Ladder Calculator</h3><p>Split a deposit into rungs maturing every year — flexibility with longer-term rates.</p></a>
   <a class="state-card" href="/cd-rates"><h3>CD Rates Guide</h3><p>Compare APYs by term and interest per year before you choose a CD.</p></a>
-  <a class="state-card" href="/blog/how-does-a-cd-work"><h3>How Does a CD Work?</h3><p>Terms, APY, early withdrawal penalties and ladders — the plain-English guide before you lock money away.</p></a></div>
+  <a class="state-card" href="/blog/how-does-a-cd-work"><h3>How Does a CD Work?</h3><p>Terms, APY, early withdrawal penalties and ladders — the plain-English guide before you lock money away.</p></a>
+  <a class="state-card" href="/cd-early-withdrawal-penalty-calculator"><h3>CD Penalty Calculator</h3><p>What breaking a CD early costs — penalty, cash back, and whether switching rates pays.</p></a>
+  <a class="state-card" href="/how-much-does-a-10000-cd-earn"><h3>How Much Does a $10,000 CD Earn?</h3><p>Earnings tables by term: FDIC national averages vs a competitive APY example.</p></a></div>
 </div></main>
 
 <footer class="site-footer"><div class="wrap">

@@ -60,6 +60,36 @@
     return P * Math.pow(1 + r / n, n * t);
   }
 
+  // Effective APY for the chosen rate type. "apy": the entered figure
+  // IS the APY (compounding choice does not change growth). "nominal":
+  // entered figure is the nominal rate, APY depends on compounding.
+  function effectiveApy(inp) {
+    if (inp.rateType === "apy") return Math.max(0, inp.ratePct || 0);
+    return apyFor(inp.ratePct, inp.compounding);
+  }
+
+  // Monthly payout when interest is paid out instead of compounding:
+  // nominal mode pays deposit x nominal rate / 12; APY mode converts
+  // the APY to its monthly equivalent.
+  function monthlyPayout(inp) {
+    var P = Math.max(0, inp.deposit || 0);
+    if (inp.rateType === "apy") {
+      return P * (Math.pow(1 + Math.max(0, inp.ratePct || 0) / 100, 1 / 12) - 1);
+    }
+    return P * Math.max(0, inp.ratePct || 0) / 100 / 12;
+  }
+
+  function balanceFor(inp, tYears) {
+    var P = Math.max(0, inp.deposit || 0);
+    if (inp.payout === "monthly") {
+      return P + monthlyPayout(inp) * Math.round(tYears * 12);
+    }
+    if (inp.rateType === "apy") {
+      return P * Math.pow(1 + Math.max(0, inp.ratePct || 0) / 100, Math.max(0, tYears));
+    }
+    return balanceAt(P, inp.ratePct, inp.compounding, tYears);
+  }
+
   // Full result for one set of inputs. months is the total term.
   // years: one accumulation entry per year of term (the last entry is
   // partial when the term is not a whole number of years).
@@ -67,7 +97,7 @@
     var P = Math.max(0, inp.deposit || 0);
     var months = Math.max(0, Math.round(inp.months || 0));
     var t = months / 12;
-    var endBalance = round2(balanceAt(P, inp.ratePct, inp.compounding, t));
+    var endBalance = round2(balanceFor(inp, t));
     var interest = round2(endBalance - P);
     var taxRate = Math.max(0, inp.taxRatePct || 0);
     var tax = round2(interest * taxRate / 100);
@@ -77,7 +107,7 @@
     var wholeYears = Math.ceil(t);
     for (var y = 1; y <= wholeYears; y++) {
       var tt = Math.min(y, t);
-      var bal = round2(balanceAt(P, inp.ratePct, inp.compounding, tt));
+      var bal = round2(balanceFor(inp, tt));
       years.push({
         year: y,
         months: Math.round(tt * 12) - (y - 1) * 12,
@@ -93,7 +123,10 @@
       months: months,
       endBalance: endBalance,
       interest: interest,
-      apy: apyFor(inp.ratePct, inp.compounding),
+      apy: effectiveApy(inp),
+      rateType: inp.rateType === "apy" ? "apy" : "nominal",
+      payout: inp.payout === "monthly" ? "monthly" : "reinvest",
+      monthlyPayout: round2(monthlyPayout(inp)),
       taxRate: taxRate,
       tax: tax,
       afterTaxInterest: afterTaxInterest,
@@ -110,7 +143,7 @@
     var rows = [];
     var prev = P;
     for (var m = 1; m <= months; m++) {
-      var bal = round2(balanceAt(P, inp.ratePct, inp.compounding, m / 12));
+      var bal = round2(balanceFor(inp, m / 12));
       rows.push({ month: m, interest: round2(bal - prev), balance: bal });
       prev = bal;
     }
@@ -124,6 +157,8 @@
     balanceAt: balanceAt,
     computeCd: computeCd,
     monthlySchedule: monthlySchedule,
+    effectiveApy: effectiveApy,
+    monthlyPayout: monthlyPayout,
     round2: round2
   };
   if (typeof module !== "undefined" && module.exports) {
@@ -168,6 +203,8 @@
       deposit: num("cd-deposit"),
       ratePct: num("cd-rate"),
       compounding: $("cd-compounding").value,
+      rateType: $("cd-rate-type") ? $("cd-rate-type").value : "nominal",
+      payout: $("cd-payout") ? $("cd-payout").value : "reinvest",
       months: months,
       taxRatePct: num("cd-tax")
     };
@@ -193,14 +230,18 @@
     var subText = "after " + durationText(res.months) + " · APY " + pct(res.apy);
     var summaryRows = [
       ["Initial deposit", money(res.deposit)],
-      ["Interest earned", money(res.interest)]
+      ["Interest earned", money(res.interest)],
+      ["Rate entered as", res.rateType === "apy" ? "APY" : "Nominal rate (APR)"],
+      ["Interest handling", res.payout === "monthly"
+        ? "Paid out monthly (" + money(res.monthlyPayout) + " a month)"
+        : "Left in CD to compound"]
     ];
     if (res.taxRate > 0) {
       summaryRows.push(["Tax on interest (" + res.taxRate + "% marginal rate)", negMoney(res.tax)]);
       summaryRows.push(["Interest after tax", money(res.afterTaxInterest)]);
     }
     summaryRows.push(["APY", pct(res.apy)]);
-    summaryRows.push(["End balance", endText]);
+    summaryRows.push([res.payout === "monthly" ? "Total received (deposit + payouts)" : "End balance", endText]);
     var yearlyRows = res.years.map(function (y) {
       var label = y.partial ? "Year " + y.year + " (" + y.months + (y.months === 1 ? " month" : " months") + ")"
         : "Year " + y.year;
@@ -281,6 +322,29 @@
       }
     });
   }
+
+  var csvBtn = $("cd-csv-btn");
+  if (csvBtn) csvBtn.addEventListener("click", function () {
+    var rows = monthlySchedule(readInputs());
+    var csv = "Month,Interest earned,Balance\n" + rows.map(function (r) {
+      return r.month + "," + r.interest.toFixed(2) + "," + r.balance.toFixed(2);
+    }).join("\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "cd-schedule.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  var printBtn = $("cd-print-btn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+  root.querySelectorAll("[data-cd-term-months]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var total = parseInt(btn.getAttribute("data-cd-term-months"), 10) || 0;
+      $("cd-years").value = Math.floor(total / 12);
+      $("cd-months").value = total % 12;
+      calculate();
+    });
+  });
 
   root.addEventListener("input", calculate);
   root.addEventListener("change", calculate);
