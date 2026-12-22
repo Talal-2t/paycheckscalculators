@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CD Ladder Calculator — Rungs, APY & Maturity (2026)</title>
+<meta name="description" content="Free CD ladder calculator: split a deposit into rungs, enter each APY, and see maturity dates, interest per rung and total interest. Example rates, 2026.">
+<link rel="canonical" href="https://paycheckscalculators.com/cd-ladder-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CD Ladder Calculator — Rungs, APY & Maturity (2026)">
+<meta property="og:description" content="Free CD ladder calculator: split a deposit into rungs, enter each APY, and see maturity dates, interest per rung and total interest. Example rates, 2026.">
+<meta property="og:url" content="https://paycheckscalculators.com/cd-ladder-calculator">
+<meta property="og:site_name" content="Paychecks Calculators">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CD Ladder Calculator — Rungs, APY & Maturity (2026)">
+<meta name="twitter:description" content="Free CD ladder calculator: split a deposit into rungs, enter each APY, and see maturity dates, interest per rung and total interest. Example rates, 2026.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Paychecks Calculators — shared styles */
+:root{
+  --ink:#1c2733; --muted:#5a6b7a; --brand:#0b6b3a; --brand-dark:#084f2b;
+  --accent:#f2b705; --bg:#faf8f3; --card:#ffffff; --line:#dde5e0;
+  --net:#0b6b3a; --fed:#2456a6; --ss:#7a4fa3; --med:#c2571b; --state:#0e7c86; --local:#8a6d1d; --pretax:#666;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+::selection{background:#ffe9a3}
+a{color:var(--brand-dark)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[id]{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.site-header{background:linear-gradient(180deg,#0a5f31 0%,var(--brand-dark) 80%);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(6,38,20,.30)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:1.26rem;text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.main-nav a{color:#e8f2ec;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.98rem}
+.main-nav a,.main-nav .nav-drop-btn{transition:background-color .18s ease,box-shadow .18s ease}
+.main-nav a:hover,.main-nav .nav-drop-btn:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 -3px 0 var(--accent)}
+.main-nav a:hover{text-decoration:none}
+.main-nav a.active{background:rgba(255,255,255,.22);box-shadow:inset 0 -3px 0 rgba(242,183,5,.85);color:#fff;font-weight:700}
+.main-nav a:focus-visible,.main-nav .nav-drop-btn:focus-visible{outline-color:#fff}
+
+/* Layout */
+main{padding:22px 0 8px;background:linear-gradient(180deg,#e9f3ec 0%,rgba(233,243,236,0) 300px)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#ffcf3f);margin-top:14px}
+h2{font-size:1.42rem;font-weight:700;letter-spacing:-.01em;margin:1.5em 0 .5em;line-height:1.3}
+h3{font-size:1.12rem;font-weight:700;margin:1.1em 0 .4em;line-height:1.35}
+p{margin:.55em 0}
+.lede{font-size:1.1rem;line-height:1.65;color:#31424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(17,42,29,.05),0 10px 30px rgba(17,42,29,.06)}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+
+/* Articles */
+.wrap:has(>.small a[href="/blog"]){max-width:800px}
+.wrap:has(>.small a[href="/blog"]) p{line-height:1.78}
+
+/* Calculator */
+.calculator{position:relative;background:linear-gradient(180deg,#fff,#fdfefd);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0 20px;box-shadow:0 2px 6px rgba(17,42,29,.06),0 14px 34px rgba(17,42,29,.08)}
+.calculator::before,.calculator::before{top:-1px;left:-1px;right:-1px;height:5px;background:linear-gradient(90deg,var(--brand),#128a4c 55%,var(--accent));pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #bfcec5;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#a7bcb0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,58,.20)}
+.field .hint{font-size:.83rem;color:var(--muted);margin-top:3px}
+.input-row{display:flex;gap:10px}
+.input-row>div{flex:1}
+details.advanced{border:1px dashed #c2d2c8;border-radius:10px;padding:11px 14px;margin:6px 0 13px;background:#fcfdfc}
+details.advanced summary{font-weight:600;cursor:pointer;font-size:.95rem}
+details.advanced summary:hover,.faq summary:hover{color:var(--brand-dark)}
+.calc-btn{width:100%;background:linear-gradient(180deg,#ffc91f,var(--accent));color:var(--brand-dark);border:0;border-radius:11px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,183,5,.35);transition:transform .15s ease,box-shadow .15s ease}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(242,183,5,.42),inset 0 0 0 999px rgba(0,0,0,.05)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(242,183,5,.35)}
+.locked-note{background:#fff7dd;border:1px solid #ecd27a;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:13px}
+
+/* Results */
+.results h3{margin-top:0}
+.res-h{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:1.1em 0 .4em}
+.results .res-h{margin-top:0}
+.net-big{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15}
+.net-sub{color:var(--muted);font-size:.95rem}
+table.breakdown{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+table.breakdown th,table.breakdown td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.breakdown th{background:#f1f6f2;border-bottom:2px solid var(--line)}
+table.breakdown th:first-child,table.breakdown td:first-child{text-align:left}
+table.breakdown tbody tr:nth-child(even):not(.total) td{background:#f8fbf9}
+table.breakdown tr.total td{font-weight:800;background:#e8f4ec;border-top:2px solid var(--brand);border-bottom:none}
+table.breakdown td.lbl{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1px solid #d5dfd8;box-shadow:inset 0 1px 3px rgba(15,35,25,.18)}
+.bar>div{min-width:0;transition:width .25s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.estimate-note{background:#fdf6e0;border:1px solid #ecd27a;border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:14px}
+
+/* Content tables */
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem;background:#fff}
+table.data th,table.data td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+table.data th{background:linear-gradient(180deg,#f2f7f3,#eaf2ec)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody tr:nth-child(even) td{background:#f8fbf9}
+table.data caption{text-align:left;font-weight:700;padding:6px 0}
+
+/* State cards / links */
+.state-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.state-cards{grid-template-columns:repeat(3,1fr)}}
+.state-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.state-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.state-card h3{margin:.1em 0 .3em;color:var(--brand-dark)}
+.state-card p{font-size:.93rem;color:var(--muted);margin:0}
+.state-badge{display:inline-flex;align-items:center;align-self:flex-start;background:#e8f4ec;color:var(--brand-dark);border:1px solid #bcdcc9;border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:800;letter-spacing:.05em;margin-bottom:9px}
+.card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:11px;font-size:.92rem;font-weight:700;color:var(--brand-dark)}
+.card-cta .arr{display:inline-block;transition:transform .18s ease}
+.state-card:hover .card-cta .arr,.tool-card:hover .card-cta .arr{transform:translateX(3px)}
+.tool-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+@media(min-width:700px){.tool-cards{grid-template-columns:repeat(3,1fr)}}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,42,29,.05),0 8px 22px rgba(17,42,29,.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{border-color:#bcdcc9;text-decoration:none;transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,42,29,.06),0 16px 34px rgba(17,42,29,.13)}
+.tool-card h2{font-size:1.12rem;font-weight:700;line-height:1.35;letter-spacing:0;margin:.55em 0 .3em;color:var(--brand-dark)}
+.tool-card p{font-size:.93rem;color:var(--muted);margin:0}
+.tool-badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-badge svg{width:25px;height:25px;display:block}
+.tb-pay{background:#e8f4ec;color:var(--brand-dark)}
+.tb-ot{background:#fdf0e2;color:#c2571b}
+.tb-loan{background:#e8effc;color:#2456a6}
+.tb-cd{background:#e0f1f3;color:#0e7c86}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(17,42,29,.05);transition:border-color .15s ease,background-color .15s ease}
+.faq details[open]{border-color:#bcdcc9;background:#fdfffe}
+.faq summary{font-weight:700;cursor:pointer;padding:2px 0}
+.faq p{margin:.5em 0 .3em}
+ul.tight li{margin:.3em 0}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#163822,#0f2718);border-top:3px solid rgba(242,183,5,.5);color:#cfe0d6;margin-top:34px;padding:30px 0 32px;font-size:.93rem}
+.site-footer a{color:#e8f2ec;transition:color .15s ease}
+.site-footer a:hover{color:#fff;text-underline-offset:3px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.site-footer h3{color:#fff;margin:.2em 0 .5em;font-size:.88rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.65}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.42em 0}
+.footer-fine{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:14px;color:#9fb8aa;font-size:.85rem}
+
+.main-nav .nav-dropdown{position:relative;display:inline-block}
+.main-nav .nav-drop-btn{background:none;border:0;font:inherit;color:#e8f2ec;padding:10px 12px;border-radius:9px;font-size:.98rem;cursor:pointer}
+.main-nav .nav-drop-btn span[aria-hidden="true"]{display:inline-block;margin-left:2px;transition:transform .18s ease}
+.main-nav .nav-dropdown:hover .nav-drop-btn span[aria-hidden="true"],.main-nav .nav-dropdown:focus-within .nav-drop-btn span[aria-hidden="true"]{transform:rotate(180deg)}
+.main-nav .nav-drop-menu{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,35,22,.20),0 3px 10px rgba(10,35,22,.10);padding:6px;min-width:224px;z-index:30;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.main-nav .nav-drop-menu::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+.main-nav .nav-dropdown:hover .nav-drop-menu,.main-nav .nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.main-nav .nav-drop-menu a{color:#1c2b26;padding:7px 10px;border-radius:8px;white-space:nowrap;font-size:.95rem;line-height:1.45;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.main-nav .nav-drop-menu a:hover{background:#e9f4ec;color:var(--brand-dark);text-decoration:none;transform:translateX(2px)}
+.main-nav .nav-drop-menu a.active{background:#e3efe7;color:#0d2c1f;font-weight:700}
+.main-nav .nav-drop-menu a:focus-visible{background:#e9f4ec;color:var(--brand-dark);outline:2px solid var(--brand);outline-offset:-2px}
+.main-nav .nav-drop-menu.menu-wide{width:300px;max-width:calc(100vw - 20px)}
+.state-search,.rate-search{display:block;padding:2px 2px 6px}
+.state-search-input,.rate-search-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;color:#1c2b26;background:#fff}
+.state-search-input:focus,.rate-search-input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.state-list,.rate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;max-height:46vh;overflow-y:auto}.rate-list{max-height:32vh}.nav-drop-label{display:block;padding:9px 10px 2px;margin-top:4px;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6b62}
+.state-list a:not([data-default]),.rate-list a:not([data-default]){display:none}
+.state-none,.rate-none{padding:7px 10px;color:#5a6b62;font-size:.95rem}
+.main-nav .nav-drop-menu a.state-all,.main-nav .nav-drop-menu a.rate-all{font-weight:700;color:var(--brand-dark);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:9px}
+
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  .site-header .wrap{position:relative}
+  .main-nav .nav-dropdown{position:static}
+  .main-nav .nav-drop-menu,.main-nav .nav-drop-menu.menu-wide{left:16px;right:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px)}
+  .state-list,.rate-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .main-nav .nav-drop-menu a{overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:560px){
+  h1{font-size:1.72rem}
+  .net-big{font-size:1.9rem}
+  .state-list{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CD Ladder Calculator",
+  "url": "https://paycheckscalculators.com/cd-ladder-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free CD ladder calculator. Split a deposit into equal rungs maturing at regular intervals, enter the APY for each rung, and see maturity dates, interest per rung and total interest."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://paycheckscalculators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CD Ladder Calculator",
+      "item": "https://paycheckscalculators.com/cd-ladder-calculator"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CD ladder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CD ladder splits one lump sum across several certificates of deposit that mature at different times \u2014 for example five CDs maturing in one, two, three, four and five years. Part of your money comes free every year, while the rest keeps earning the usually higher rates paid on longer terms. When a rung matures you can spend it or roll it into a new longest-term CD, which keeps the ladder going."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much should I put in each rung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Equal rungs are the simple default: divide the total by the number of rungs, so $25,000 across five rungs is $5,000 each. Equal rungs make the yearly cash flow predictable. Some savers weight the short rungs heavier when they expect to need cash soon, but that gives up some of the longer-term rate, so only do it for money you genuinely expect to spend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many rungs should a CD ladder have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three to five rungs suit most savers. A five-rung ladder with yearly maturities is the classic shape: after the first year, one CD matures every year and each reinvestment goes into a new five-year term, so you always hold the long rate on most of the money. Shorter ladders \u2014 three rungs, or rungs every six months \u2014 free cash more often but usually earn a little less."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a rung matures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get a grace period, commonly about 7 to 10 days, to withdraw the money, move it or change the term. If you do nothing, many banks renew the CD automatically for the same term at that day's rate. Ladder builders usually roll the matured rung into a new CD at the longest term in the ladder, which restores the pattern: one maturity every interval, always at the long end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a CD ladder better than one long CD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends what you value. One five-year CD locks everything at the long rate but charges an early-withdrawal penalty if you need any of it early. A ladder earns slightly less in the first years because the short rungs pay short rates, but a fifth of the money comes free every year with no penalty. For money you may need in pieces, the flexibility is usually worth the small rate difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are CD ladders safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CDs at FDIC-insured banks are insured up to $250,000 per depositor, per bank, per ownership category, and credit union share certificates carry the same limit through the NCUA. A ladder spread across several CDs at one bank still counts toward that single limit, so very large ladders may need more than one bank. Insurance covers bank failure, not early-withdrawal penalties or inflation."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301716563844108" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Paychecks<span>Calculators</span></a>
+<nav class="main-nav">
+<a href="/">Home</a>
+<a href="/paycheck-calculator/texas">Texas</a>
+<a href="/paycheck-calculator/california">California</a>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">States <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<span class="state-search"><input type="search" class="state-search-input" placeholder="Search states…" aria-label="Search states" autocomplete="off"></span>
+<span class="state-list">
+<a href="/paycheck-calculator/texas" data-default>Texas</a>
+<a href="/paycheck-calculator/florida" data-default>Florida</a>
+<a href="/paycheck-calculator/ohio" data-default>Ohio</a>
+<a href="/paycheck-calculator/california" data-default>California</a>
+<a href="/paycheck-calculator/illinois" data-default>Illinois</a>
+<a href="/paycheck-calculator/georgia" data-default>Georgia</a>
+<a href="/paycheck-calculator/pennsylvania" data-default>Pennsylvania</a>
+<a href="/paycheck-calculator/new-york" data-default>New York</a>
+<a href="/paycheck-calculator/washington" data-default>Washington</a>
+<a href="/paycheck-calculator/arizona" data-default>Arizona</a>
+<a href="/paycheck-calculator/virginia" data-default>Virginia</a>
+<a href="/paycheck-calculator/north-carolina" data-default>North Carolina</a>
+<a href="/paycheck-calculator/new-jersey" data-default>New Jersey</a>
+<a href="/paycheck-calculator/alaska">Alaska</a>
+<a href="/paycheck-calculator/alabama">Alabama</a>
+<a href="/paycheck-calculator/arkansas">Arkansas</a>
+<a href="/paycheck-calculator/colorado">Colorado</a>
+<a href="/paycheck-calculator/connecticut">Connecticut</a>
+<a href="/paycheck-calculator/delaware">Delaware</a>
+<a href="/paycheck-calculator/hawaii">Hawaii</a>
+<a href="/paycheck-calculator/idaho">Idaho</a>
+<a href="/paycheck-calculator/indiana">Indiana</a>
+<a href="/paycheck-calculator/iowa">Iowa</a>
+<a href="/paycheck-calculator/kansas">Kansas</a>
+<a href="/paycheck-calculator/kentucky">Kentucky</a>
+<a href="/paycheck-calculator/louisiana">Louisiana</a>
+<a href="/paycheck-calculator/maine">Maine</a>
+<a href="/paycheck-calculator/maryland">Maryland</a>
+<a href="/paycheck-calculator/massachusetts">Massachusetts</a>
+<a href="/paycheck-calculator/michigan">Michigan</a>
+<a href="/paycheck-calculator/minnesota">Minnesota</a>
+<a href="/paycheck-calculator/mississippi">Mississippi</a>
+<a href="/paycheck-calculator/missouri">Missouri</a>
+<a href="/paycheck-calculator/montana">Montana</a>
+<a href="/paycheck-calculator/nebraska">Nebraska</a>
+<a href="/paycheck-calculator/nevada">Nevada</a>
+<a href="/paycheck-calculator/new-hampshire">New Hampshire</a>
+<a href="/paycheck-calculator/new-mexico">New Mexico</a>
+<a href="/paycheck-calculator/new-york-city">New York City</a>
+<a href="/paycheck-calculator/north-dakota">North Dakota</a>
+<a href="/paycheck-calculator/oklahoma">Oklahoma</a>
+<a href="/paycheck-calculator/oregon">Oregon</a>
+<a href="/paycheck-calculator/rhode-island">Rhode Island</a>
+<a href="/paycheck-calculator/south-carolina">South Carolina</a>
+<a href="/paycheck-calculator/south-dakota">South Dakota</a>
+<a href="/paycheck-calculator/tennessee">Tennessee</a>
+<a href="/paycheck-calculator/utah">Utah</a>
+<a href="/paycheck-calculator/vermont">Vermont</a>
+<a href="/paycheck-calculator/west-virginia">West Virginia</a>
+<a href="/paycheck-calculator/wisconsin">Wisconsin</a>
+<a href="/paycheck-calculator/wyoming">Wyoming</a>
+</span>
+<span class="state-none" hidden>No state found</span>
+<a class="state-all" href="/paycheck-calculator">All states →</a>
+</span></span>
+<span class="nav-dropdown"><button type="button" class="nav-drop-btn" aria-haspopup="true">Calculators <span aria-hidden="true">▾</span></button><span class="nav-drop-menu menu-wide">
+<a href="/">Paycheck Calculator</a>
+<a href="/overtime-calculator">Overtime Calculator</a>
+<a href="/loan-payment-calculator">Loan Payment Calculator</a>
+<a href="/cd-calculator">CD Calculator</a>
+<a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
+<a href="/cd-ladder-calculator" class="active">CD Ladder Calculator</a>
+<a href="/cd-rates">CD Rates</a>
+<span class="nav-drop-label">Hourly to Salary</span>
+<span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
+<span class="rate-list">
+<a href="/hourly-to-salary/15-an-hour" aria-label="$15 an hour is how much a year">$15 an hour</a>
+<a href="/hourly-to-salary/20-an-hour" data-default aria-label="$20 an hour is how much a year">$20 an hour</a>
+<a href="/hourly-to-salary/21-an-hour" aria-label="$21 an hour is how much a year">$21 an hour</a>
+<a href="/hourly-to-salary/22-an-hour" aria-label="$22 an hour is how much a year">$22 an hour</a>
+<a href="/hourly-to-salary/23-an-hour" aria-label="$23 an hour is how much a year">$23 an hour</a>
+<a href="/hourly-to-salary/24-an-hour" aria-label="$24 an hour is how much a year">$24 an hour</a>
+<a href="/hourly-to-salary/25-an-hour" data-default aria-label="$25 an hour is how much a year">$25 an hour</a>
+<a href="/hourly-to-salary/26-an-hour" aria-label="$26 an hour is how much a year">$26 an hour</a>
+<a href="/hourly-to-salary/27-an-hour" aria-label="$27 an hour is how much a year">$27 an hour</a>
+<a href="/hourly-to-salary/28-an-hour" aria-label="$28 an hour is how much a year">$28 an hour</a>
+<a href="/hourly-to-salary/30-an-hour" data-default aria-label="$30 an hour is how much a year">$30 an hour</a>
+<a href="/hourly-to-salary/32-an-hour" aria-label="$32 an hour is how much a year">$32 an hour</a>
+<a href="/hourly-to-salary/35-an-hour" data-default aria-label="$35 an hour is how much a year">$35 an hour</a>
+<a href="/hourly-to-salary/40-an-hour" data-default aria-label="$40 an hour is how much a year">$40 an hour</a>
+<a href="/hourly-to-salary/50-an-hour" aria-label="$50 an hour is how much a year">$50 an hour</a>
+</span>
+<span class="rate-none" hidden>No rate found</span>
+<a class="rate-all" href="/hourly-to-salary">All rates →</a>
+</span></span>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="small"><a href="/">Home</a> › CD Ladder Calculator</p>
+
+<h1>CD Ladder Calculator</h1>
+<p class="lede">A <strong>CD ladder</strong> splits one lump sum across several certificates of deposit that mature at different times, so part of your money comes free at regular intervals while the rest keeps earning longer-term rates. This <strong>CD ladder calculator</strong> divides your total into equal rungs, applies the APY you enter for each rung, and shows every maturity date, the interest each rung earns and the total if you hold every CD to maturity. The APYs below are examples — replace them with the rates your bank actually quotes.</p>
+
+<section class="calculator" id="cd-ladder-calculator" aria-label="CD ladder calculator">
+  <div class="calc-grid">
+    <form id="ladder-form" novalidate>
+      <div class="field">
+        <label for="ladder-total">Total amount to ladder ($)</label>
+        <input type="number" id="ladder-total" value="25000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="input-row">
+        <div class="field"><label for="ladder-rungs">Number of rungs</label>
+          <select id="ladder-rungs">
+            <option value="3">3 rungs</option>
+            <option value="4">4 rungs</option>
+            <option value="5" selected>5 rungs</option>
+            <option value="6">6 rungs</option>
+            <option value="10">10 rungs</option>
+          </select></div>
+        <div class="field"><label for="ladder-interval">Time between maturities</label>
+          <select id="ladder-interval">
+            <option value="3">Every 3 months</option>
+            <option value="6">Every 6 months</option>
+            <option value="12" selected>Every year</option>
+          </select></div>
+      </div>
+      <div class="field">
+        <label for="ladder-start">Start date</label>
+        <input type="date" id="ladder-start">
+        <div class="hint">Maturity dates count from this day. Leave it as today if you are opening the ladder now.</div>
+      </div>
+      <div class="field" id="ladder-apy-wrap-1"><label for="ladder-apy-1">Rung 1 APY (%)</label><input type="number" id="ladder-apy-1" value="4.0" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-2"><label for="ladder-apy-2">Rung 2 APY (%)</label><input type="number" id="ladder-apy-2" value="4.1" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-3"><label for="ladder-apy-3">Rung 3 APY (%)</label><input type="number" id="ladder-apy-3" value="4.2" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-4"><label for="ladder-apy-4">Rung 4 APY (%)</label><input type="number" id="ladder-apy-4" value="4.3" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-5"><label for="ladder-apy-5">Rung 5 APY (%)</label><input type="number" id="ladder-apy-5" value="4.4" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-6"><label for="ladder-apy-6">Rung 6 APY (%)</label><input type="number" id="ladder-apy-6" value="4.5" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-7"><label for="ladder-apy-7">Rung 7 APY (%)</label><input type="number" id="ladder-apy-7" value="4.6" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-8"><label for="ladder-apy-8">Rung 8 APY (%)</label><input type="number" id="ladder-apy-8" value="4.7" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-9"><label for="ladder-apy-9">Rung 9 APY (%)</label><input type="number" id="ladder-apy-9" value="4.8" min="0" step="any" inputmode="decimal"></div>
+<div class="field" id="ladder-apy-wrap-10"><label for="ladder-apy-10">Rung 10 APY (%)</label><input type="number" id="ladder-apy-10" value="4.9" min="0" step="any" inputmode="decimal"></div>
+      <button class="calc-btn" id="ladder-btn" type="button">Build my ladder</button>
+      <p class="small">Each rung is the same size: total ÷ rungs. APY already includes compounding, so no compounding choice is needed.</p>
+    </form>
+    <div class="results" aria-live="polite">
+      <h2 class="res-h">Total interest from the ladder</h2>
+      <div class="net-big" id="ladder-interest">$3,393.47</div>
+      <div class="net-sub" id="ladder-sub">total interest if every rung is held to maturity · $5,000.00 in each of 5 rungs · blended APY 4.20%</div>
+      <div class="estimate-note"><strong>Estimate only — not financial advice.</strong> Example APYs, held to maturity, interest left in each CD. Your bank's rates, minimum deposits and early-withdrawal penalties will differ. CD interest is taxed as income in the year you earn it.</div>
+    </div>
+  </div>
+  <h2 class="res-h">Your ladder, rung by rung</h2>
+  <table class="data"><thead><tr><th>Rung</th><th>Deposit</th><th>Term</th><th>Matures</th><th>APY</th><th>Interest</th><th>Value at maturity</th></tr></thead><tbody id="ladder-body"><tr><td>Rung 1</td><td>$5,000.00</td><td>1 year</td><td>—</td><td>4.00%</td><td>$200.00</td><td>$5,200.00</td></tr><tr><td>Rung 2</td><td>$5,000.00</td><td>2 years</td><td>—</td><td>4.10%</td><td>$418.40</td><td>$5,418.41</td></tr><tr><td>Rung 3</td><td>$5,000.00</td><td>3 years</td><td>—</td><td>4.20%</td><td>$656.83</td><td>$5,656.83</td></tr><tr><td>Rung 4</td><td>$5,000.00</td><td>4 years</td><td>—</td><td>4.30%</td><td>$917.08</td><td>$5,917.08</td></tr><tr><td>Rung 5</td><td>$5,000.00</td><td>5 years</td><td>—</td><td>4.40%</td><td>$1,201.15</td><td>$6,201.15</td></tr><tr class="total"><td>Whole ladder</td><td>$25,000.00</td><td></td><td></td><td></td><td>$3,393.47</td><td>$28,393.47</td></tr></tbody></table>
+</section>
+
+<div class="card">
+<h2 style="margin-top:.2em">Why build a ladder instead of one CD?</h2>
+<p>One long CD forces an all-or-nothing choice. Lock $25,000 away for five years and the rate is usually the best on the board — but if the roof leaks in year two, breaking the CD can cost months of interest in penalties, and you break the whole deposit, not just the part you need. Keep everything in a savings account instead and the money is free, but the rate is lower and can fall at any time.</p>
+<p>A ladder is the middle path. Split the $25,000 into five CDs of $5,000 maturing in one, two, three, four and five years. After the first year, $5,000 plus interest comes free every year with no penalty at all. Meanwhile four-fifths of the money is always in longer terms earning longer rates. You give up a little interest in the early years — the one-year rung pays a one-year rate — and in exchange you never face a penalty just to reach part of your own savings.</p>
+<p>Ladders suit money with a staggered job: a house deposit you might use within a few years, a tax bill reserve, or an emergency fund's second layer behind instant-access cash. They suit money you need all at once on a known date much less — that money belongs in a single CD maturing just before the date, which our <a href="/cd-calculator">CD calculator</a> models directly.</p>
+
+<h2>How the reinvestment cycle works</h2>
+<p>The ladder's real power starts at the first maturity. Say rung one matures after a year: $5,000 has become $5,200 at a 4.00% APY. If you do not need the cash, you roll the whole $5,200 into a new five-year CD. Now your ladder holds CDs maturing in one, two, three, four and five years again — but every rung is a long-term CD bought at long-term rates. Repeat each year and, after the build-up phase, you hold a portfolio that pays the five-year rate on everything while still freeing a fifth of it annually.</p>
+<p>Two habits make the cycle work. First, diarise every maturity date: banks commonly allow a grace period of about 7 to 10 days, after which the CD may renew automatically for the same term at whatever rate applies that day — fine if that is what you wanted, wasteful if a better rate was available elsewhere. Second, decide the rule in advance — always roll into the longest rung, or spend maturities in retirement — so each maturity is a one-minute decision, not a research project.</p>
+<p>Rates at reinvestment are unknown, and that cuts both ways. If rates rise, each maturing rung captures the higher rate sooner than one long CD would. If rates fall, the rungs you locked earlier protect you. A ladder does not beat the market; it spreads your timing risk across years instead of betting everything on one day's rate.</p>
+
+<h2>Choosing rungs, intervals and sizes</h2>
+<p>Five yearly rungs is the classic shape because five-year CDs usually carry the strongest rates and a yearly maturity is easy to manage. But the right shape follows your cash needs. Saving for spending every six months? Ten rungs at six-month intervals, or five rungs maturing every six months over two and a half years. Expecting one known expense in three years and nothing before? A three-rung ladder still frees money yearly if plans change.</p>
+<p>Equal rungs keep the maths and the cash flow simple, and this calculator assumes them. Unequal ladders exist — bigger short rungs when near-term spending is likely — but every dollar moved to a short rung earns the short rate, so weight rungs only for spending you can actually name. Also check minimum deposits: many banks want $500 or $1,000 per CD, so a $5,000 ladder across five rungs may fail minimums that a three-rung ladder passes.</p>
+<p>Finally, mind the insurance limit. CDs at an FDIC-insured bank are covered up to $250,000 per depositor, per bank, per ownership category — and all your CDs at that bank count together, ladder or not. Credit union share certificates carry the same limit through the NCUA. Above that level, split the ladder across banks.</p>
+
+<h2>The worked example, rung by rung</h2>
+<p>The calculator opens on a $25,000 ladder: five rungs of $5,000 at example APYs of 4.00%, 4.10%, 4.20%, 4.30% and 4.40%. The one-year rung earns $200.00. The two-year rung, compounding at 4.10%, earns $418.40. By the five-year rung at 4.40%, $5,000 has grown by $1,201.15 to $6,201.15. Held to maturity, the whole ladder earns $3,393.47 of interest on the original $25,000.</p>
+<p>Compare that with putting all $25,000 into the five-year CD at 4.40%: it would earn about $6,005.77 — more interest, but nothing is reachable for five years without a penalty. The ladder's lower total is not a flaw in the maths; it is the price of yearly access, paid only during the build-up years. Once every rung has been rolled into a five-year term, the ladder earns close to the long rate on the full amount. Our <a href="/cd-rates">CD rates guide</a> shows how to compare the APYs you feed into each rung, and the <a href="/blog/how-does-a-cd-work">guide to how CDs work</a> covers penalties, renewal traps and tax in plain English.</p>
+
+<h2>Common ladder mistakes</h2>
+<p>The first mistake is laddering money that is really emergency money. A ladder frees cash on a schedule, not on demand, so the first layer of an emergency fund belongs in instant-access savings; the ladder is for the layer behind it. The second mistake is ignoring minimum deposits and opening rungs so small that the best APYs are unavailable — three rungs at a strong rate beat five rungs at a weak one. The third is letting maturities auto-renew without checking the new rate: renewal rates are often well below the rates advertised to new customers, and the grace period is your one free exit.</p>
+<p>The fourth mistake is building the whole ladder at one bank on one day at whatever rates that bank posts. Rates differ between banks by enough to matter on five figures, and online banks and credit unions frequently lead the table. Compare APYs for each rung term before opening — our <a href="/cd-rates">CD rates guide</a> shows the comparison method — and remember every rung at the same bank shares one $250,000 insurance limit. Finally, do not break a rung for a slightly better rate elsewhere: the penalty usually eats the gain. Ladders reward patience; the reinvestment cycle does the work if you let maturities arrive.</p>
+
+<h2>How this calculator works</h2>
+<p>Each rung is sized equally — total ÷ rungs — and matures one interval after the rung before it. A rung's value at maturity is deposit × (1 + APY)<sup>years</sup>, because APY already includes compounding; there is no separate compounding choice to make. The <strong>blended APY</strong> shown with the result is the average of the rung APYs, which for equal rungs is also the deposit-weighted average — one number that summarises the ladder's starting yield. It is a starting yield, not a promise: when rungs are reinvested, the new rates will be whatever banks offer then.</p>
+<p>Assumptions, stated plainly: all rungs open on the start date, interest stays inside each CD until maturity, no rung is broken early, and taxes, fees and minimum-deposit rules are not modelled. Variants exist — a <em>barbell</em> holds only the shortest and longest terms, a <em>bullet</em> times several CDs to mature together for one known expense — but the equal-rung ladder above is the shape most savers mean, and the one whose reinvestment cycle keeps working year after year.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-certificate-of-deposit-cd-en-917/" rel="noopener">Consumer Financial Protection Bureau — What is a certificate of deposit?</a></li>
+<li><a href="https://www.fdic.gov/resources/deposit-insurance/" rel="noopener">FDIC — Deposit insurance coverage</a></li>
+<li><a href="https://ncua.gov/consumers/share-insurance" rel="noopener">NCUA — Share insurance</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-int" rel="noopener">IRS — About Form 1099-INT (interest income)</a></li>
+</ul>
+
+<h2>Frequently asked questions about CD ladders</h2>
+<h3>What is a CD ladder?</h3>
+<p>A CD ladder splits one lump sum across several certificates of deposit that mature at different times — for example five CDs maturing in one, two, three, four and five years. Part of your money comes free every year, while the rest keeps earning the usually higher rates paid on longer terms. When a rung matures you can spend it or roll it into a new longest-term CD, which keeps the ladder going.</p>
+<h3>How much should I put in each rung?</h3>
+<p>Equal rungs are the simple default: divide the total by the number of rungs, so $25,000 across five rungs is $5,000 each. Equal rungs make the yearly cash flow predictable. Some savers weight the short rungs heavier when they expect to need cash soon, but that gives up some of the longer-term rate, so only do it for money you genuinely expect to spend.</p>
+<h3>How many rungs should a CD ladder have?</h3>
+<p>Three to five rungs suit most savers. A five-rung ladder with yearly maturities is the classic shape: after the first year, one CD matures every year and each reinvestment goes into a new five-year term, so you always hold the long rate on most of the money. Shorter ladders — three rungs, or rungs every six months — free cash more often but usually earn a little less.</p>
+<h3>What happens when a rung matures?</h3>
+<p>You get a grace period, commonly about 7 to 10 days, to withdraw the money, move it or change the term. If you do nothing, many banks renew the CD automatically for the same term at that day's rate. Ladder builders usually roll the matured rung into a new CD at the longest term in the ladder, which restores the pattern: one maturity every interval, always at the long end.</p>
+<h3>Is a CD ladder better than one long CD?</h3>
+<p>It depends what you value. One five-year CD locks everything at the long rate but charges an early-withdrawal penalty if you need any of it early. A ladder earns slightly less in the first years because the short rungs pay short rates, but a fifth of the money comes free every year with no penalty. For money you may need in pieces, the flexibility is usually worth the small rate difference.</p>
+<h3>Are CD ladders safe?</h3>
+<p>CDs at FDIC-insured banks are insured up to $250,000 per depositor, per bank, per ownership category, and credit union share certificates carry the same limit through the NCUA. A ladder spread across several CDs at one bank still counts toward that single limit, so very large ladders may need more than one bank. Insurance covers bank failure, not early-withdrawal penalties or inflation.</p>
+
+<h2>More calculators</h2>
+<div class="state-cards">
+  <a class="state-card" href="/cd-calculator"><h3>CD Calculator</h3><p>One CD, modelled in full: end balance, interest, APY and a year-by-year accumulation schedule.</p></a>
+  <a class="state-card" href="/cd-rates"><h3>CD Rates Guide</h3><p>How to compare CD rates by APY and term — with an example comparison table you can edit.</p></a>
+  <a class="state-card" href="/blog/how-does-a-cd-work"><h3>How Does a CD Work?</h3><p>Terms, APY, penalties and renewal traps explained before you lock money away.</p></a>
+</div>
+</div>
+
+</div></main>
+
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Calculators</h3><ul>
+<li><a href="/">Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator">Paycheck Calculator by State</a></li>
+<li><a href="/paycheck-calculator/texas">Texas Paycheck Calculator</a></li>
+<li><a href="/paycheck-calculator/california">California Paycheck Calculator</a></li>
+<li><a href="/overtime-calculator">Overtime Calculator</a></li>
+<li><a href="/hourly-to-salary">Hourly to Salary Calculator</a></li>
+<li><a href="/salary-to-hourly">Salary to Hourly Calculator</a></li>
+<li><a href="/loan-payment-calculator">Loan Payment Calculator</a></li>
+<li><a href="/cd-calculator">CD Calculator</a></li>
+</ul></div>
+<div><h3>About this site</h3><ul>
+<li><a href="/about">About Us</a></li>
+<li><a href="/author/talal-babar">Talal Babar, Founder &amp; Editor</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/how-we-calculate">How We Calculate</a></li>
+<li><a href="/blog">Blog</a></li>
+</ul></div>
+<div><h3>Legal</h3><ul>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="/disclaimer">Disclaimer</a></li>
+</ul></div>
+</div>
+<div class="footer-fine">
+<p>© 2026 PaychecksCalculators.com — All calculations are estimates only and are not tax, legal or financial advice. Tax figures use 2026 tables from the IRS, the Social Security Administration and state tax agencies. This site is not affiliated with the IRS or any government agency.</p>
+</div>
+</div></footer>
+<script>(function(){function setup(inputSel,listSel,noneSel,match){var i=document.querySelector(inputSel);if(!i)return;var links=[].slice.call(document.querySelectorAll(listSel+" a"));var none=document.querySelector(noneSel);function f(){var q=i.value.trim().toLowerCase(),n=0;links.forEach(function(a){var s=q?match(a,q):a.hasAttribute("data-default");a.style.display=s?"block":"none";if(s)n++;});none.hidden=!(q&&!n);}i.addEventListener("input",f);i.addEventListener("keydown",function(e){if(e.key==="Enter"&&i.value.trim()){var m=links.filter(function(a){return a.style.display==="block";})[0];if(m){e.preventDefault();location.href=m.href;}}if(e.key==="Escape"){i.value="";f();}});}setup(".state-search-input",".state-list",".state-none",function(a,q){return a.textContent.toLowerCase().indexOf(q)>-1;});setup(".rate-search-input",".rate-list",".rate-none",function(a,q){var d=q.replace(/[^0-9]/g,"");if(d){var r=a.textContent.replace(/[^0-9]/g,"");return r.indexOf(d)===0;}return a.textContent.toLowerCase().indexOf(q)>-1;});})();</script>
+<script src="/assets/js/cd-ladder-calculator.js"></script>
+</body>
+</html>

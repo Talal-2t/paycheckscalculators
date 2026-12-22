@@ -283,6 +283,8 @@ ul.tight li{margin:.3em 0}
 <a href="/loan-payment-calculator">Loan Payment Calculator</a>
 <a href="/cd-calculator">CD Calculator</a>
 <a href="/bonus-tax-calculator">Bonus Tax Calculator</a>
+<a href="/cd-ladder-calculator">CD Ladder Calculator</a>
+<a href="/cd-rates">CD Rates</a>
 <span class="nav-drop-label">Hourly to Salary</span>
 <span class="rate-search"><input type="search" class="rate-search-input" placeholder="Search rates… e.g. 25" aria-label="Search hourly rates" autocomplete="off"></span>
 <span class="rate-list">
@@ -428,6 +430,9 @@ ul.tight li{margin:.3em 0}
 
 <h2>The bonus tax calculator</h2>
 <p>The <a href="/bonus-tax-calculator">bonus tax calculator</a> models a bonus paid separately from regular wages. Federal withholding uses the IRS Publication 15 supplemental-wage rate: a flat 22%, with 37% on supplemental wages above $1,000,000 in the year (the calculator treats the entered bonus as the year's supplemental wages). Social Security is 6.2% only on the part of the bonus still under the $184,500 wage base, Medicare is 1.45% on the whole bonus, and the 0.9% Additional Medicare Tax withholding applies to the part that takes year-to-date wages over $200,000 — which is why the calculator asks for year-to-date wages, and states its assumption plainly when that box is left blank. California uses its official 10.23% bonus rate plus 1.3% SDI; New York uses 11.70% plus Paid Family Leave at 0.432% capped at $411.91 a year, and New York City adds 4.25% (New York DBL, at most $0.60 a week, is not modelled). Every other state is an estimate: the marginal state tax, plus employee payroll premiums our engine models, on the bonus on top of year-to-date wages or a $65,000 salary, single filer, county and city taxes excluded. The aggregate withholding method some employers use instead of the flat 22% is explained on the calculator page but not modelled.</p>
+
+<h2>The CD ladder and CD rates calculators</h2>
+<p>The <a href="/cd-ladder-calculator">CD ladder calculator</a> splits the entered total into equal rungs maturing at the chosen interval. Each rung grows at its own entered APY — value = deposit × (1 + APY)<sup>years</sup> — because APY already includes compounding. Maturity dates count calendar months from the start date. The <a href="/cd-rates">CD rates comparison</a> applies the same formula to one deposit at five example APYs (6 months to 5 years) and reports interest earned, value at maturity and interest per year. Those APYs are editable examples, never live bank rates; neither tool models early-withdrawal penalties, minimum deposits or tax, and both assume interest stays in the CD until maturity.</p>
 
 <h2>Update cycle</h2>
 <p>Tax tables change every year. We rebuild this site's single tax-data file every <strong>January</strong> with the new year's IRS, SSA and state figures, and we correct it sooner whenever an official source changes mid-year (as happened in Ohio in 2026, when new withholding guidance took effect during the year). Every calculator page states the tax year it uses. If you spot a figure that disagrees with an official source, please <a href="/contact">tell us</a> — corrections are our highest priority.</p>
