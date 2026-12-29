@@ -5,19 +5,19 @@
  * calendar year (this calculator treats the entered bonus as the year's
  * supplemental wages; earlier supplemental pay is not entered).
  * FICA: Social Security 6.2% only on the part of the bonus still under
- * the 2026 wage base of $184,500; Medicare 1.45% on the whole bonus,
+ * the 2027 wage base of $192,300; Medicare 1.45% on the whole bonus,
  * plus 0.9% Additional Medicare Tax withholding on the part that takes
  * year-to-date wages over $200,000. Year-to-date wages are optional:
  * left blank, the calculator assumes the bonus is fully under the Social
  * Security wage base and does not cross $200,000.
  * State: California uses the official 10.23% bonus supplemental rate
- * plus 1.3% SDI (no cap). New York uses the official 11.70% supplemental
- * rate plus Paid Family Leave at 0.432%, capped at $411.91 for 2026;
+ * plus 1.4% SDI (no cap). New York uses the official 11.70% supplemental
+ * rate plus Paid Family Leave at 0.452%, capped at $451.81 for 2027;
  * New York City residents add the 4.25% city supplemental rate. New
  * York DBL (at most $0.60 a week) is not modelled. Every other state is
  * an ESTIMATE: the marginal state income tax (plus employee payroll
  * premiums our engine models, e.g. WA Cares) on the bonus, worked out
- * with the same 2026 engine as the paycheck calculators, single filer,
+ * with the same 2027 engine as the paycheck calculators, single filer,
  * no pre-tax deductions, from year-to-date wages when entered or from
  * a $65,000 salary when not. County and city taxes (other than NYC)
  * are not included. States with no income tax show $0 state income
@@ -112,7 +112,7 @@
 
     // FICA, using year-to-date wages when entered.
     var ssTaxable = hasYtd
-      ? Math.max(0, Math.min(bonus, 184500 - ytd))
+      ? Math.max(0, Math.min(bonus, 192300 - ytd))
       : bonus;
     var socialSecurity = ssTaxable * 0.062;
     var medicare = bonus * 0.0145;
@@ -126,24 +126,24 @@
     var note = "";
     if (code === "CA") {
       state = bonus * 0.1023;
-      premium = bonus * 0.013;
+      premium = bonus * 0.014;
       stateLabel = "California bonus withholding (10.23%)";
-      premiumLabel = "California SDI (1.3%, no cap)";
-      note = "California withholds 10.23% on bonuses — its official supplemental rate — plus 1.3% SDI on the whole bonus, with no wage cap.";
+      premiumLabel = "California SDI (1.4%, no cap)";
+      note = "California withholds 10.23% on bonuses — its official supplemental rate — plus 1.4% SDI on the whole bonus, with no wage cap.";
     } else if (code === "NY" || code === "NYC") {
       state = bonus * 0.117;
       stateLabel = "New York bonus withholding (11.70%)";
       var pflRoom = hasYtd
-        ? Math.max(0, 411.91 - ytd * 0.00432)
-        : 411.91;
-      premium = Math.min(bonus * 0.00432, pflRoom);
-      premiumLabel = "NY Paid Family Leave (0.432%, capped at $411.91/yr)";
-      note = "New York withholds 11.70% on supplemental wages, plus Paid Family Leave at 0.432% up to the $411.91 yearly cap. New York DBL (at most $0.60 a week) is not included.";
+        ? Math.max(0, 451.81 - ytd * 0.00452)
+        : 451.81;
+      premium = Math.min(bonus * 0.00452, pflRoom);
+      premiumLabel = "NY Paid Family Leave (0.452%, capped at $451.81/yr)";
+      note = "New York withholds 11.70% on supplemental wages, plus Paid Family Leave at 0.452% up to the $451.81 yearly cap. New York DBL (at most $0.60 a week) is not included.";
       if (code === "NYC") {
         var city = bonus * 0.0425;
         state += city;
         stateLabel = "NY State (11.70%) + NYC (4.25%) bonus withholding";
-        note = "New York State withholds 11.70% on supplemental wages and New York City adds 4.25% for residents, plus Paid Family Leave at 0.432% up to the $411.91 yearly cap. New York DBL (at most $0.60 a week) is not included.";
+        note = "New York State withholds 11.70% on supplemental wages and New York City adds 4.25% for residents, plus Paid Family Leave at 0.452% up to the $451.81 yearly cap. New York DBL (at most $0.60 a week) is not included.";
       }
     } else {
       var base = hasYtd ? ytd : 65000;
@@ -154,8 +154,8 @@
       stateLabel = name + " income tax (estimate)";
       premiumLabel = name + " employee payroll premiums (estimate)";
       note = hasYtd
-        ? "The " + name + " line is an estimate: the extra state tax (and employee payroll premiums) our 2026 engine puts on this bonus on top of your year-to-date wages, single filer. Your employer's actual state withholding may use a flat supplemental rate instead, and county or city taxes are not included."
-        : "The " + name + " line is an estimate: the extra state tax (and employee payroll premiums) our 2026 engine puts on this bonus on top of a $65,000 salary, single filer. Enter your year-to-date wages for a closer figure. Your employer's actual state withholding may use a flat supplemental rate instead, and county or city taxes are not included.";
+        ? "The " + name + " line is an estimate: the extra state tax (and employee payroll premiums) our 2027 engine puts on this bonus on top of your year-to-date wages, single filer. Your employer's actual state withholding may use a flat supplemental rate instead, and county or city taxes are not included."
+        : "The " + name + " line is an estimate: the extra state tax (and employee payroll premiums) our 2027 engine puts on this bonus on top of a $65,000 salary, single filer. Enter your year-to-date wages for a closer figure. Your employer's actual state withholding may use a flat supplemental rate instead, and county or city taxes are not included.";
       if (state === 0 && premium === 0) {
         note = name + " has no state income tax on wages, so the state line is $0. " + note;
       } else if (state === 0) {
@@ -164,11 +164,11 @@
     }
 
     if (!hasYtd) {
-      note += " Year-to-date wages were left blank, so Social Security is charged on the whole bonus (assumed under the $184,500 wage base) and no Additional Medicare Tax is added.";
+      note += " Year-to-date wages were left blank, so Social Security is charged on the whole bonus (assumed under the $192,300 wage base) and no Additional Medicare Tax is added.";
     } else if (ssTaxable === 0 && bonus > 0) {
-      note += " Your year-to-date wages are already past the $184,500 Social Security wage base, so no Social Security tax is taken from this bonus.";
+      note += " Your year-to-date wages are already past the $192,300 Social Security wage base, so no Social Security tax is taken from this bonus.";
     } else if (ssTaxable < bonus) {
-      note += " Only " + money(round2(ssTaxable)) + " of this bonus is under the $184,500 Social Security wage base, so Social Security tax applies to that part only.";
+      note += " Only " + money(round2(ssTaxable)) + " of this bonus is under the $192,300 Social Security wage base, so Social Security tax applies to that part only.";
     }
     if (addlMedicare > 0) {
       note += " The part of the bonus above $200,000 of year-to-date wages also carries the 0.9% Additional Medicare Tax withholding.";

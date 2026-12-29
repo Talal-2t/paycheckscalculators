@@ -92,28 +92,28 @@
       ["State income tax", -p.state, -a.state, "var(--state)"]
     ];
     if (a.sdi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasSdi)) {
-      rows.push(["California SDI (1.3%)", -p.sdi, -a.sdi, "var(--state)"]);
+      rows.push(["California SDI (1.4%)", -p.sdi, -a.sdi, "var(--state)"]);
     }
     if (a.uc > 0 || (TAX.states[input.state] && TAX.states[input.state].hasUc)) {
       rows.push(["Pennsylvania UC (0.07%)", -p.uc, -a.uc, "var(--state)"]);
     }
     if (a.pfl > 0 || (TAX.states[input.state] && TAX.states[input.state].hasPfl)) {
-      rows.push(["New York Paid Family Leave (0.432%)", -p.pfl, -a.pfl, "var(--state)"]);
+      rows.push(["New York Paid Family Leave (0.452%)", -p.pfl, -a.pfl, "var(--state)"]);
     }
     if (a.waCares > 0 || (TAX.states[input.state] && TAX.states[input.state].hasWaCares)) {
       rows.push(["WA Cares Fund (0.58%)", -p.waCares, -a.waCares, "var(--state)"]);
     }
     if (a.waPaidLeave > 0 || (TAX.states[input.state] && TAX.states[input.state].hasPaidLeave)) {
-      rows.push(["WA Paid Leave (0.8072%)", -p.waPaidLeave, -a.waPaidLeave, "var(--state)"]);
+      rows.push(["WA Paid Leave (0.8484%)", -p.waPaidLeave, -a.waPaidLeave, "var(--state)"]);
     }
     if (a.njUi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasNjUi)) {
       rows.push(["NJ Unemployment & Workforce (0.425%)", -p.njUi, -a.njUi, "var(--state)"]);
     }
     if (a.njTdi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasNjTdi)) {
-      rows.push(["NJ Temporary Disability (0.19%)", -p.njTdi, -a.njTdi, "var(--state)"]);
+      rows.push(["NJ Temporary Disability (0.24%)", -p.njTdi, -a.njTdi, "var(--state)"]);
     }
     if (a.njFli > 0 || (TAX.states[input.state] && TAX.states[input.state].hasNjFli)) {
-      rows.push(["NJ Family Leave Insurance (0.23%)", -p.njFli, -a.njFli, "var(--state)"]);
+      rows.push(["NJ Family Leave Insurance (0.24%)", -p.njFli, -a.njFli, "var(--state)"]);
     }
     if (a.orTransit > 0 || (TAX.states[input.state] && TAX.states[input.state].hasOrTransit)) {
       rows.push(["Oregon statewide transit tax (0.1%)", -p.orTransit, -a.orTransit, "var(--state)"]);
@@ -122,13 +122,13 @@
       rows.push(["Paid Leave Oregon (0.6%)", -p.orPaidLeave, -a.orPaidLeave, "var(--state)"]);
     }
     if (a.coFamli > 0 || (TAX.states[input.state] && TAX.states[input.state].hasFamli)) {
-      rows.push(["Colorado FAMLI (0.44%)", -p.coFamli, -a.coFamli, "var(--state)"]);
+      rows.push([(TAX.states[input.state] && TAX.states[input.state].famliLabel) || "FAMLI", -p.coFamli, -a.coFamli, "var(--state)"]);
     }
     if (a.akUi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasAkUi)) {
       rows.push(["Alaska Unemployment Insurance (0.5%)", -p.akUi, -a.akUi, "var(--state)"]);
     }
     if (a.riTdi > 0 || (TAX.states[input.state] && TAX.states[input.state].hasRiTdi)) {
-      rows.push(["Rhode Island TDI (1.1%)", -p.riTdi, -a.riTdi, "var(--state)"]);
+      rows.push(["Rhode Island TDI (1.2%)", -p.riTdi, -a.riTdi, "var(--state)"]);
     }
     if (a.maPfml > 0 || (TAX.states[input.state] && TAX.states[input.state].hasPfml)) {
       rows.push([(TAX.states[input.state] && TAX.states[input.state].pfmlLabel) || "PFML", -p.maPfml, -a.maPfml, "var(--state)"]);

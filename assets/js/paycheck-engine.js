@@ -755,7 +755,7 @@
       // Colorado standard deduction or personal exemption on top,
       // and no TABOR rate cut for 2026. The FAMLI employee
       // premium is computed below as its own "coFamli" line.
-      stateTax = federalTaxable * stateCfg.rate;
+      stateTax = bracketTax(federalTaxable, stateCfg.brackets[input.filingStatus]);
     }
     if (stateCfg && stateCfg.incomeTax && input.state === "IA") {
       // Iowa: flat 3.8% of FEDERAL TAXABLE income (Iowa DOR,

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Paychecks Calculators — TAX DATA CONFIG (Tax Year 2026)
+ * Paychecks Calculators — TAX DATA CONFIG (Tax Year 2027)
  * ============================================================================
  * ALL tax numbers for the site live in this ONE file. Every January, update
  * the figures here (and the "lastUpdated" label) — no other file needs to
@@ -441,30 +441,30 @@
   "use strict";
 
   var TAX_DATA = {
-    taxYear: 2026,
-    lastUpdated: "November 2026",
+    taxYear: 2027,
+    lastUpdated: "December 2026 (2027 tables)",
 
     /* ---- Federal income tax (IRS Rev. Proc. 2025-32) -------------------- */
     federal: {
       standardDeduction: {
-        single: 16100,
-        married: 32200, // married filing jointly
-        head: 24150 // head of household
+        single: 16600,
+        married: 33200, // married filing jointly
+        head: 24925 // head of household
       },
       // Brackets are [upper limit of taxable income, marginal rate].
       // The last bracket has no upper limit (Infinity).
       brackets: {
         single: [
-          [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
-          [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+          [12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24],
+          [264550, 0.32], [661375, 0.35], [Infinity, 0.37]
         ],
         married: [
-          [24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24],
-          [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
+          [25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24],
+          [529100, 0.32], [793650, 0.35], [Infinity, 0.37]
         ],
         head: [
-          [17700, 0.10], [67450, 0.12], [105700, 0.22], [201775, 0.24],
-          [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+          [18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24],
+          [264550, 0.32], [661350, 0.35], [Infinity, 0.37]
         ]
       }
     },
@@ -472,7 +472,7 @@
     /* ---- FICA (Social Security + Medicare) ------------------------------ */
     fica: {
       socialSecurityRate: 0.062,
-      socialSecurityWageBase: 184500, // SSA 2026 contribution & benefit base
+      socialSecurityWageBase: 192300, // SSA 2027 contribution & benefit base
       medicareRate: 0.0145,
       additionalMedicareRate: 0.009,
       // Employers must withhold the additional 0.9% on wages over $200,000
@@ -568,7 +568,7 @@
         // 2026, no wage cap since January 1, 2024 (SB 951). It is an
         // employee payroll deduction, not an income tax, so the engine
         // returns it as its own line ("sdi"), not inside the state tax.
-        sdiRate: 0.013,
+        sdiRate: 0.014,
         hasSdi: true
       },
       IL: {
@@ -587,7 +587,7 @@
         // ($1,000 each, for age 65+, blindness and deductions) and
         // dependent allowances are not modelled.
         rate: 0.0495,
-        exemptionAllowance: 2925,
+        exemptionAllowance: 3025,
         exemptionCount: { single: 1, married: 2, head: 1 },
         // The exemption is not allowed AT ALL when federal AGI is over
         // $250,000 ($500,000 married filing jointly) — it disappears
@@ -682,18 +682,18 @@
         },
         brackets: {
           single: [
-            [8500, 0.039], [11700, 0.044], [13900, 0.0515],
-            [80650, 0.054], [215400, 0.059], [1077550, 0.0685],
+            [8500, 0.038], [11700, 0.043], [13900, 0.0505],
+            [80650, 0.053], [215400, 0.058], [1077550, 0.0685],
             [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]
           ],
           married: [
-            [17150, 0.039], [23600, 0.044], [27900, 0.0515],
-            [161550, 0.054], [323200, 0.059], [2155350, 0.0685],
+            [17150, 0.038], [23600, 0.043], [27900, 0.0505],
+            [161550, 0.053], [323200, 0.058], [2155350, 0.0685],
             [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]
           ],
           head: [
-            [12800, 0.039], [17650, 0.044], [20900, 0.0515],
-            [107650, 0.054], [269300, 0.059], [1616450, 0.0685],
+            [12800, 0.038], [17650, 0.043], [20900, 0.0505],
+            [107650, 0.053], [269300, 0.058], [1616450, 0.0685],
             [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]
           ]
         },
@@ -731,8 +731,8 @@
         // annual employee contribution of $411.91. An employee
         // insurance deduction, not an income tax — the engine returns
         // it as its own line ("pfl"), like CA SDI and PA UC.
-        pflRate: 0.00432,
-        pflCap: 411.91,
+        pflRate: 0.00452,
+        pflCap: 451.81,
         hasPfl: true
         // Not modelled (disclosed on the page): the $1,000 dependent
         // exemption, the benefit recapture / tax computation
@@ -767,9 +767,9 @@
         // the Washington page). An employee insurance premium, not an
         // income tax, so the engine returns it as its own line
         // ("waPaidLeave").
-        paidLeaveRate: 0.0113,
-        paidLeaveEmployeeShare: 0.7143,
-        paidLeaveWageCap: 184500,
+        paidLeaveRate: 0.012,
+        paidLeaveEmployeeShare: 0.707,
+        paidLeaveWageCap: 192300,
         hasPaidLeave: true
         // No local income tax anywhere in Washington (Seattle's
         // payroll expense tax is paid by employers, not withheld
@@ -797,9 +797,9 @@
         // joint) are NOT modelled — disclosed on the Arizona page.
         rate: 0.025,
         standardDeduction: {
-          single: 16100,
-          married: 32200, // married filing jointly
-          head: 24150 // head of household
+          single: 16600,
+          married: 33200, // married filing jointly
+          head: 24925 // head of household
         }
         // No local wage income tax anywhere in Arizona (no city
         // or county income tax is withheld from wages), no SDI
@@ -818,9 +818,9 @@
         // pre-tax deductions minus the Virginia standard deduction
         // and the $930 personal exemption per exemption.
         standardDeduction: {
-          single: 8750,
-          married: 17500, // married filing jointly
-          head: 8750 // head of household
+          single: 9200,
+          married: 18400, // married filing jointly
+          head: 9200 // head of household
         },
         brackets: {
           single: [
@@ -879,7 +879,7 @@
         // adopted the 2025–2028 federal deductions for tips and
         // overtime premium pay — tips and overtime are taxed in
         // full.
-        rate: 0.0399,
+        rate: 0.0349,
         standardDeduction: {
           single: 12750,
           married: 25500, // married filing jointly
@@ -945,20 +945,20 @@
         // ("njUi"). Charged on gross wages: 401(k) deferrals do
         // not reduce it.
         uiRate: 0.00425,
-        uiWageBase: 44800,
+        uiWageBase: 46400,
         hasNjUi: true,
         // Employee Temporary Disability Insurance, TDI (NJDOL):
         // 0.19% of gross wages up to $171,100 — maximum $325.09 a
         // year for 2026 (0.23% in 2025). Own line ("njTdi").
-        tdiRate: 0.0019,
-        tdiWageBase: 171100,
+        tdiRate: 0.0024,
+        tdiWageBase: 177100,
         hasNjTdi: true,
         // Employee Family Leave Insurance, FLI (NJDOL): 0.23% of
         // gross wages up to $171,100 — maximum $393.53 a year for
         // 2026 (0.33% in 2025), funded entirely by employees. Own
         // line ("njFli").
-        fliRate: 0.0023,
-        fliWageBase: 171100,
+        fliRate: 0.0024,
+        fliWageBase: 177100,
         hasNjFli: true
         // No local wage income tax anywhere in New Jersey.
       },
@@ -1094,7 +1094,7 @@
         // like WA Paid Leave.
         paidLeaveRate: 0.01,
         paidLeaveEmployeeShare: 0.6,
-        paidLeaveWageCap: 184500,
+        paidLeaveWageCap: 192300,
         hasOrPaidLeave: true
         // Oregon has no local income tax on wages for employees
         // (the Portland / Multnomah County income taxes apply to
@@ -1201,6 +1201,10 @@
         // January 1, 2027 (0.9% total, up to 0.45% withheld from
         // employees), so there is no 2026 deduction line.
         hasCountySelect: true,
+        famliRate: 0.0045,
+        famliWageCap: 192300,
+        famliLabel: "Maryland FAMLI (0.45%)",
+        hasFamli: true,
         defaultCounty: "montgomery",
         counties: [
           { code: "allegany", name: "Allegany County", rate: 0.032 },
@@ -1263,7 +1267,7 @@
         // first-time dependent exemption ($1,500) and the
         // adopted-child exemption ($3,000 each, Table C) are NOT
         // modelled.
-        rate: 0.0295,
+        rate: 0.029,
         exemptionAllowance: 1000,
         exemptionCount: { single: 1, married: 2, head: 1 },
         // County income tax — Indiana's Local Income Tax (LIT)
@@ -1389,7 +1393,11 @@
         // exemption — the engine applies the rate to the federal
         // taxable income it has already computed. No TABOR rate cut
         // for 2026. No city or county income tax in Colorado.
-        rate: 0.044,
+        brackets: {
+          single: [[25000,0.037],[100000,0.042],[500000,0.044],[750000,0.074],[1000000,0.079],[Infinity,0.084]],
+          married: [[25000,0.037],[100000,0.042],[500000,0.044],[750000,0.074],[1000000,0.079],[Infinity,0.084]],
+          head: [[25000,0.037],[100000,0.042],[500000,0.044],[750000,0.074],[1000000,0.079],[Infinity,0.084]]
+        },
         // Colorado FAMLI (paid family and medical leave insurance,
         // CDLE FAMLI Division): the 2026 premium is 0.88% of wages
         // in total (SB 25-144); the EMPLOYEE share — the part
@@ -1402,8 +1410,9 @@
         // than 10 employees owe no employer share but must still
         // withhold the employee share; an employer may pay the
         // employee share as a perk (not modelled).
-        famliRate: 0.0044,
-        famliWageCap: 184500,
+        famliRate: 0.0043,
+        famliLabel: "Colorado FAMLI (0.43%)",
+        famliWageCap: 192300,
         hasFamli: true
       },
       UT: {
@@ -1619,7 +1628,7 @@
         // in Massachusetts levies an income tax. The rental
         // deduction (50% of rent, max $4,000) is not modelled.
         pfmlRate: 0.0046,
-        pfmlWageCap: 184500,
+        pfmlWageCap: 192300,
         pfmlLabel: "Massachusetts PFML (0.46%)",
         hasPfml: true
       },
@@ -1655,16 +1664,16 @@
         // Brackets are [upper limit, marginal rate].
         brackets: {
           single: [
-            [1348, 0], [2696, 0.02], [4044, 0.025], [5392, 0.03],
-            [6740, 0.035], [8088, 0.04], [9436, 0.045], [Infinity, 0.047]
+            [1392, 0], [2784, 0.02], [4176, 0.025], [5568, 0.03],
+            [6960, 0.035], [8352, 0.04], [9744, 0.045], [Infinity, 0.047]
           ],
           married: [
-            [1348, 0], [2696, 0.02], [4044, 0.025], [5392, 0.03],
-            [6740, 0.035], [8088, 0.04], [9436, 0.045], [Infinity, 0.047]
+            [1392, 0], [2784, 0.02], [4176, 0.025], [5568, 0.03],
+            [6960, 0.035], [8352, 0.04], [9744, 0.045], [Infinity, 0.047]
           ],
           head: [
-            [1348, 0], [2696, 0.02], [4044, 0.025], [5392, 0.03],
-            [6740, 0.035], [8088, 0.04], [9436, 0.045], [Infinity, 0.047]
+            [1392, 0], [2784, 0.02], [4176, 0.025], [5568, 0.03],
+            [6960, 0.035], [8352, 0.04], [9744, 0.045], [Infinity, 0.047]
           ]
         },
         // Missouri's standard deduction FOLLOWS THE FEDERAL amount
@@ -1672,9 +1681,9 @@
         // filing jointly, $24,150 head of household for 2026 — the most
         // generous standard deduction in the region.
         standardDeduction: {
-          single: 16100,
-          married: 32200, // married filing jointly
-          head: 24150 // head of household
+          single: 16600,
+          married: 33200, // married filing jointly
+          head: 24925 // head of household
         },
         // Personal exemption (Form MO W-4): $2,100 single, $4,200
         // married filing jointly (combined), $3,500 head of household.
@@ -1760,21 +1769,21 @@
         // levies an income tax on wages. Brackets are [upper
         // limit of taxable income, marginal rate].
         standardDeduction: {
-          single: 15300,
-          married: 30600, // married filing jointly
-          head: 23000 // head of household
+          single: 15800,
+          married: 31600, // married filing jointly
+          head: 23750 // head of household
         },
         brackets: {
           single: [
-            [33310, 0.0535], [109430, 0.068], [203150, 0.0785],
+            [34390, 0.0535], [112980, 0.068], [209740, 0.0785],
             [Infinity, 0.0985]
           ],
           married: [
-            [48700, 0.0535], [193480, 0.068], [337930, 0.0785],
+            [50280, 0.0535], [199750, 0.068], [348890, 0.0785],
             [Infinity, 0.0985]
           ],
           head: [
-            [41010, 0.0535], [164800, 0.068], [270060, 0.0785],
+            [42340, 0.0535], [170140, 0.068], [278810, 0.0785],
             [Infinity, 0.0985]
           ]
         },
@@ -1795,7 +1804,7 @@
         // and Massachusetts PFML. Charged on gross wages:
         // 401(k) deferrals do not reduce it.
         mnPaidLeaveRate: 0.0044,
-        mnPaidLeaveWageCap: 184500,
+        mnPaidLeaveWageCap: 192300,
         hasMnPaidLeave: true
       },
       IA: {
@@ -1948,9 +1957,9 @@
         // the annual liability this engine models.
         rate: 0.053,
         standardDeduction: {
-          single: 16100,
-          married: 32200, // married filing jointly
-          head: 24150 // head of household
+          single: 16600,
+          married: 33200, // married filing jointly
+          head: 24925 // head of household
         },
         zeroBracket: {
           single: 4938,
@@ -2034,9 +2043,9 @@
         // back for the local base (KRS 67.750).
         rate: 0.035,
         standardDeduction: {
-          single: 3360,
-          married: 3360, // married filing jointly — NOT doubled
-          head: 3360 // head of household
+          single: 3470,
+          married: 3470, // married filing jointly — NOT doubled
+          head: 3470 // head of household
         },
         hasLocalTaxInput: true
       },
@@ -2081,22 +2090,22 @@
         exemptionCount: { single: 1, married: 2, head: 1 },
         brackets: {
           single: [
-            [9600, 0.014], [14400, 0.032], [19200, 0.055],
+            [9600, 0.014], [14400, 0.025], [19200, 0.05],
             [24000, 0.064], [36000, 0.068], [48000, 0.072],
             [125000, 0.076], [175000, 0.079], [225000, 0.0825],
-            [275000, 0.09], [325000, 0.10], [Infinity, 0.11]
+            [275000, 0.09], [325000, 0.10], [500000, 0.11], [Infinity, 0.13]
           ],
           married: [
-            [19200, 0.014], [28800, 0.032], [38400, 0.055],
+            [19200, 0.014], [28800, 0.025], [38400, 0.05],
             [48000, 0.064], [72000, 0.068], [96000, 0.072],
             [250000, 0.076], [350000, 0.079], [450000, 0.0825],
-            [550000, 0.09], [650000, 0.10], [Infinity, 0.11]
+            [550000, 0.09], [650000, 0.10], [1000000, 0.11], [Infinity, 0.13]
           ],
           head: [
-            [14400, 0.014], [21600, 0.032], [28800, 0.055],
+            [14400, 0.014], [21600, 0.025], [28800, 0.05],
             [36000, 0.064], [54000, 0.068], [72000, 0.072],
             [187500, 0.076], [262500, 0.079], [337500, 0.0825],
-            [412500, 0.09], [487500, 0.10], [Infinity, 0.11]
+            [412500, 0.09], [487500, 0.10], [750000, 0.11], [Infinity, 0.13]
           ]
         }
       },
@@ -2134,9 +2143,9 @@
           head: 12950 // head of household
         },
         brackets: {
-          single: [[4130, 0.0246], [24760, 0.0351], [Infinity, 0.0455]],
-          married: [[8250, 0.0246], [49530, 0.0351], [Infinity, 0.0455]],
-          head: [[7700, 0.0246], [39620, 0.0351], [Infinity, 0.0455]]
+          single: [[4130, 0.0246], [24760, 0.0351], [Infinity, 0.0399]],
+          married: [[8250, 0.0246], [49530, 0.0351], [Infinity, 0.0399]],
+          head: [[7700, 0.0246], [39620, 0.0351], [Infinity, 0.0399]]
         },
         exemptionCreditPerExemption: 176,
         exemptionCount: { single: 1, married: 2, head: 1 }
@@ -2173,25 +2182,25 @@
         // No Maine city or county taxes wages, and there is no
         // reciprocity with New Hampshire or any other state.
         standardDeduction: {
-          single: 15700,
-          married: 31400, // married filing jointly
-          head: 23550 // head of household
+          single: 16600,
+          married: 33200, // married filing jointly
+          head: 24925 // head of household
         },
         deductionPhaseOut: {
           start: { single: 102250, married: 204550, head: 153400 },
           range: { single: 75000, married: 150000, head: 112500 }
         },
-        exemptionAllowance: 5300,
+        exemptionAllowance: 5450,
         exemptionCount: { single: 1, married: 2, head: 1 },
         brackets: {
-          single: [[27400, 0.058], [64850, 0.0675], [Infinity, 0.0715]],
-          married: [[54850, 0.058], [129750, 0.0675], [Infinity, 0.0715]],
+          single: [[28250, 0.058], [66850, 0.0675], [Infinity, 0.0715]],
+          married: [[56500, 0.058], [133750, 0.0675], [Infinity, 0.0715]],
           head: [[41100, 0.058], [97300, 0.0675], [Infinity, 0.0715]]
         },
         surchargeThreshold: { single: 1000000, married: 1500000, head: 1500000 },
         surchargeRate: 0.02,
         pfmlRate: 0.005,
-        pfmlWageCap: 184500,
+        pfmlWageCap: 192300,
         pfmlLabel: "Maine PFML (0.5%)",
         hasPfml: true
       },
@@ -2257,9 +2266,9 @@
         // tax, no employee premium and no state sales tax.
         // Reciprocity with North Dakota only.
         brackets: {
-          single: [[47500, 0.047], [Infinity, 0.0565]],
-          married: [[95000, 0.047], [Infinity, 0.0565]],
-          head: [[71250, 0.047], [Infinity, 0.0565]]
+          single: [[65000, 0.047], [Infinity, 0.054]],
+          married: [[130000, 0.047], [Infinity, 0.054]],
+          head: [[97500, 0.047], [Infinity, 0.054]]
         }
       },
       NM: {
@@ -2342,7 +2351,7 @@
         // no employee premium, unemployment insurance is
         // employer-paid only.
         zeroBracketTop: 10000,
-        rate: 0.04,
+        rate: 0.0375,
         standardDeduction: {
           single: 2300,
           married: 4600, // married filing jointly
@@ -2405,7 +2414,7 @@
         exemptionCreditPerExemption: 110,
         exemptionCount: { single: 1, married: 2, head: 1 },
         pfmlRate: 0.004,
-        pfmlWageCap: 184500,
+        pfmlWageCap: 192300,
         pfmlLabel: "Delaware Paid Leave (0.4%)",
         hasPfml: true,
         hasLocalTaxInput: true
@@ -2461,19 +2470,19 @@
         // property-tax relief credit are not modelled.
         // A 1% surtax over $1,000,000 starts TY2027.
         standardDeduction: {
-          single: 11200,
-          married: 22400,
-          head: 16800
+          single: 11550,
+          married: 23150,
+          head: 17350
         },
         brackets: {
-          single: [[82050, 0.0375], [186450, 0.0475], [Infinity, 0.0599]],
-          married: [[82050, 0.0375], [186450, 0.0475], [Infinity, 0.0599]],
-          head: [[82050, 0.0375], [186450, 0.0475], [Infinity, 0.0599]]
+          single: [[84700, 0.0375], [192550, 0.0475], [1000000, 0.0599], [Infinity, 0.0699]],
+          married: [[84700, 0.0375], [192550, 0.0475], [1000000, 0.0599], [Infinity, 0.0699]],
+          head: [[84700, 0.0375], [192550, 0.0475], [1000000, 0.0599], [Infinity, 0.0699]]
         },
-        exemptionAllowance: 5250,
+        exemptionAllowance: 5400,
         exemptionCount: { single: 1, married: 2, head: 1 },
         phaseOut: { start: 261000, end: 290800, increment: 7450 },
-        tdiRate: 0.011,
+        tdiRate: 0.012,
         tdiWageBase: 100000,
         hasRiTdi: true
       },
@@ -2539,7 +2548,7 @@
           head: [[24000, 0.75], [24500, 0.7], [25000, 0.65], [25500, 0.6], [26000, 0.55], [26500, 0.5], [27000, 0.45], [27500, 0.4], [34000, 0.35], [34500, 0.3], [35000, 0.25], [35500, 0.2], [44000, 0.15], [44500, 0.14], [45000, 0.13], [45500, 0.12], [46000, 0.11], [74000, 0.1], [74500, 0.09], [75000, 0.08], [75500, 0.07], [76000, 0.06], [76500, 0.05], [77000, 0.04], [77500, 0.03], [78000, 0.02], [78500, 0.01], [Infinity, 0]]
         },
         pfmlRate: 0.005,
-        pfmlWageCap: 184500,
+        pfmlWageCap: 192300,
         pfmlLabel: "CT Paid Leave (0.5%)",
         hasPfml: true
       },
