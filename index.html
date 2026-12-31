@@ -260,6 +260,56 @@ figure{margin:0}address{font-style:normal}</style>
   .sticky-dl button{margin-left:auto;background:#ffc61a;border:0;border-radius:10px;padding:11px 14px;font-weight:800;color:#3d2c00;cursor:pointer;white-space:nowrap}
   body{padding-bottom:78px}
 }
+
+/* Talal order fix 2026-12-31: intent first, full-width hero, labels visible */
+main{padding-top:0;padding-bottom:0}
+.home-hero{border-radius:0;margin:0;padding:14px 0 24px;box-shadow:none}
+.hero-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.hero-top h1{margin:0;font-size:2rem}
+.hero-top h1::after{margin-top:8px}
+.home-hero .calculator{color:var(--ink);padding:18px}
+.home-hero .field label,.home-hero details.advanced summary{color:var(--ink)}
+.home-hero .field .hint,.home-hero form .small{color:var(--muted)}
+.home-hero .field{margin-bottom:11px}
+.home-hero .field input,.home-hero .field select{min-height:48px}
+.home-hero form{display:flex;flex-direction:column}
+.home-hero .calc-btn{margin-top:auto;min-height:52px}
+.home-hero form .small{margin-bottom:0}
+.hero-after{margin-top:20px}
+.hero-after .lede{margin-top:0}
+.hero-after .hero-stats{margin-bottom:0}
+.home-hero table.breakdown th,.home-hero table.breakdown td{white-space:nowrap;padding:8px}
+.home-hero table.breakdown td.lbl{white-space:normal}
+.home-hero .bar-legend span{white-space:nowrap}
+.home-hero .dl-btn{margin-top:14px;min-height:52px}
+.home-hero .dl-2{min-height:48px}
+@media(min-width:700px){.state-cards .state-card:last-child{grid-column:span 2}}
+.section-mint{display:flow-root;overflow:hidden}
+.stub-fig{transform:none;margin-right:4px}
+.author-band{margin:18px 0}
+.site-footer{margin-top:20px}
+@media(max-width:860px){
+  .home-hero{padding:12px 0 20px;border-radius:0}
+  .hero-top{gap:8px 12px;margin-bottom:10px}
+  .hero-top h1{font-size:1.7rem}
+  .home-hero .calculator{padding:14px;border-radius:16px}
+  .home-hero .calc-grid{gap:16px}
+  .home-hero .field input,.home-hero .field select{font-size:16px;padding:11px 12px;min-width:0;text-overflow:ellipsis}
+  .home-hero .input-row{gap:8px}
+  .home-hero .input-row>div{min-width:0}
+  .home-hero .results{padding:16px 14px}
+  .home-hero .net-big{font-size:2.15rem}
+  .home-hero table.breakdown{font-size:.88rem}
+  .home-hero table.breakdown th,.home-hero table.breakdown td{padding:7px 5px}
+  .home-hero .dl-btn{font-size:1rem;padding:14px 10px}
+  .hero-after{margin-top:16px}
+  .hero-after .trust-list{gap:8px 16px;font-size:.92rem;margin-top:14px}
+  .hero-after .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hero-after .hero-stat{padding:8px 10px}
+  .hero-after .hero-stat b{font-size:1.05rem}
+  .hero-after .hero-stat small{font-size:.72rem;line-height:1.3;display:block}
+  .sticky-dl button{min-height:44px}
+}
 @media print{.sticky-dl,.dl-btn,.dl-row,.dl-note{display:none!important}}
 </style>
 
@@ -439,15 +489,8 @@ figure{margin:0}address{font-style:normal}</style>
 <a href="/contact">Contact</a>
 </nav></div></header>
 
-<main><article class="wrap">
-<section class="home-hero" aria-label="Paycheck calculator">
-<span class="hero-badge">2027 tax tables · All 50 states</span>
-<h1>Paycheck Calculator</h1>
-<p class="lede">Your salary is not what lands in your bank account. Enter your pay below and see a realistic estimate of your <strong>take-home pay for 2027</strong> — after federal income tax, Social Security, Medicare and your state tax — in seconds, for free, with no sign-up.</p>
-
-<ul class="trust-list"><li>Official IRS &amp; state sources</li><li>Every state&rsquo;s real rules</li><li>100% free, no sign-up</li></ul>
-<div class="hero-stats"><div class="hero-stat"><b>51</b><small>state calculators</small></div><div class="hero-stat"><b>105</b><small>tools &amp; guides</small></div><div class="hero-stat"><b>2027</b><small>verified tables</small></div></div>
-
+<main><section class="home-hero" aria-label="Paycheck calculator"><div class="wrap">
+<div class="hero-top"><h1>Paycheck Calculator</h1><span class="hero-badge">2027 tax tables · All 50 states</span></div>
 <section class="calculator" id="paycheck-calculator" data-state="TX" data-lock-state="false" aria-label="Paycheck calculator">
   <div class="calc-grid">
     <form id="calc-form" novalidate>
@@ -570,9 +613,6 @@ figure{margin:0}address{font-style:normal}</style>
       <div class="net-big" id="res-net-period">$2,095.21</div>
       <div class="net-sub"><span id="res-freq-label">bi-weekly (every 2 weeks)</span> · <span id="res-net-annual">$54,475.50 per year</span></div>
       <p class="keep-line" id="res-keep">You keep 83.8% of your gross pay</p>
-      <button class="dl-btn" id="dl-pdf" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>Download pay stub PDF</button>
-      <div class="dl-note">Free · one-page PDF · no signup</div>
-      <div class="dl-row"><button class="dl-2" id="dl-print" type="button">Print</button><button class="dl-2" id="dl-share" type="button">Share result</button></div>
       <div class="bar" role="img" aria-label="Breakdown of gross pay">
         <div id="bar-net" title="Take-home: $54,475.50 (83.8%)" style="background:var(--net);width:83.80846153846154%"></div>
         <div id="bar-fed" title="Federal tax: $5,552.00 (8.5%)" style="background:var(--fed);width:8.541538461538462%"></div>
@@ -583,11 +623,21 @@ figure{margin:0}address{font-style:normal}</style>
       </div>
       <div class="bar-legend" id="bar-legend"><span>Take-home 83.8%</span><span>Federal tax 8.5%</span><span>Social Security 6.2%</span><span>Medicare 1.4%</span></div>
       <table class="breakdown"><thead><tr><th>Item</th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody id="breakdown-body"><tr><td>Gross pay</td><td>$2,500.00</td><td>$65,000.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--pretax)"></span>Pre-tax deductions (401(k) etc.)</td><td>$0.00</td><td>$0.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--fed)"></span>Federal income tax</td><td>−$213.54</td><td>−$5,552.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--ss)"></span>Social Security (6.2%)</td><td>−$155.00</td><td>−$4,030.00</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--med)"></span>Medicare (1.45%)</td><td>−$36.25</td><td>−$942.50</td></tr><tr><td class="lbl"><span class="dot" style="background:var(--state)"></span>State income tax</td><td>$0.00</td><td>$0.00</td></tr><tr class="total"><td>Take-home (net) pay</td><td>$2,095.21</td><td>$54,475.50</td></tr></tbody></table>
+      <button class="dl-btn" id="dl-pdf" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>Download pay stub PDF</button>
+      <div class="dl-note">Free · one-page PDF · no signup</div>
+      <div class="dl-row"><button class="dl-2" id="dl-print" type="button">Print</button><button class="dl-2" id="dl-share" type="button">Share result</button></div>
       <div class="estimate-note"><strong>Estimate only — not tax advice.</strong> Calculated with 2027 tax tables using the annualized method described on our <a href="/how-we-calculate">How We Calculate</a> page. Your actual withholding may differ.</div>
     </div>
   </div>
 </section>
-</section>
+<div class="hero-after">
+<p class="lede">Your salary is not what lands in your bank account. Enter your pay below and see a realistic estimate of your <strong>take-home pay for 2027</strong> — after federal income tax, Social Security, Medicare and your state tax — in seconds, for free, with no sign-up.</p>
+
+<ul class="trust-list"><li>Official IRS &amp; state sources</li><li>Every state&rsquo;s real rules</li><li>100% free, no sign-up</li></ul>
+<div class="hero-stats"><div class="hero-stat"><b>51</b><small>state calculators</small></div><div class="hero-stat"><b>105</b><small>tools &amp; guides</small></div><div class="hero-stat"><b>2027</b><small>verified tables</small></div></div>
+</div>
+</div></section>
+<article class="wrap">
 
 <h2>Paycheck calculators by state</h2>
 <p>State tax is the biggest reason two people with the same salary take home different pay. Pick your state for a calculator and guide built around that state's exact 2027 rules:</p>

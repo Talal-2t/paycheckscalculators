@@ -36,6 +36,7 @@
     return isNaN(v) || v < 0 ? 0 : v;
   }
   function money(n) {
+    if (Math.abs(n) < 0.005) n = 0; // avoid "$-0.00" for zero deductions
     return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
